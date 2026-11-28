@@ -36,7 +36,6 @@ import yancey.chelper.data.logging.ClientLog as Log
 import yancey.chelper.domain.library.*
 import yancey.chelper.domain.library.LibraryFunction
 import yancey.chelper.domain.library.model.*
-import yancey.chelper.ui.platform.ClientDiagnostics as MonitorUtil
 import yancey.chelper.ui.platform.ClientMessages
 
 class LibraryUploadViewModel(private val libraries: LibraryContentRepository) : ViewModel() {
@@ -102,7 +101,6 @@ class LibraryUploadViewModel(private val libraries: LibraryContentRepository) : 
                 throw cancelled
             } catch (e: Exception) {
                 Log.e("LibraryUploadViewModel", "加载本地内容失败", e)
-                MonitorUtil.generateCustomLog(e, "LoadLocalLibraryError")
                 ClientMessages.show("加载内容失败: ${e.message}")
             }
         }
@@ -173,7 +171,6 @@ class LibraryUploadViewModel(private val libraries: LibraryContentRepository) : 
                 throw e
             } catch (e: Exception) {
                 Log.e("LibraryUploadViewModel", "上传命令库失败", e)
-                MonitorUtil.generateCustomLog(e, "UploadLibraryError")
                 ClientMessages.show(e.message ?: "上传失败")
             } finally {
                 isLoading = false

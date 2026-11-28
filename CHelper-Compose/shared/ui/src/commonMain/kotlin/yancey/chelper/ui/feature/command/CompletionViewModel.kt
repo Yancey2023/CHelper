@@ -36,7 +36,6 @@ import yancey.chelper.domain.command.CommandAnalysisRequest
 import yancey.chelper.domain.command.CommandDraft
 import yancey.chelper.domain.command.CommandDraftRepository
 import yancey.chelper.domain.command.CommandSession
-import yancey.chelper.ui.platform.ClientDiagnostics as MonitorUtil
 import yancey.chelper.ui.platform.ClientServices
 
 class CompletionViewModel
@@ -56,7 +55,6 @@ constructor(
     private val completion =
         CommandCompletionController(session, viewModelScope, ::currentInput) { error ->
             Log.w("CompletionViewModel", "Unable to analyze command", error)
-            MonitorUtil.generateCustomLog(error, "CommandAnalysisException")
         }
     val structure
         get() = if (completion.failure != null) "命令解析失败" else completion.snapshot.analysis.structure

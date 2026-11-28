@@ -35,7 +35,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import yancey.chelper.android.util.MonitorUtil
 import yancey.chelper.data.background.BackgroundRequestState
 import yancey.chelper.data.background.backgroundSampleSize
 
@@ -67,7 +66,6 @@ class BackgroundStore(private val file: File, private val maxEdge: Int = 2048) {
                     bitmap.recycle()
             } catch (e: IOException) {
                 Log.w(TAG, "Unable to load background", e)
-                MonitorUtil.generateCustomLog(e, "BackgroundReadException")
             }
         }
     }

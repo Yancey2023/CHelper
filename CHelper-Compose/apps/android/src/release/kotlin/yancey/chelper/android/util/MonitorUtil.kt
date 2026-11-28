@@ -21,7 +21,6 @@ package yancey.chelper.android.util
 import android.app.Application
 import com.umeng.analytics.MobclickAgent
 import com.umeng.commonsdk.UMConfigure
-import com.umeng.umcrash.UMCrash
 import yancey.chelper.data.policy.PolicyGrantManager
 
 /**
@@ -64,9 +63,5 @@ object MonitorUtil {
             "",
         )
         isInit = true
-    }
-
-    fun generateCustomLog(e: Throwable?, type: String?) {
-        UMCrash.generateCustomLog(e, type)
     }
 }

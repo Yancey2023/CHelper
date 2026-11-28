@@ -99,7 +99,6 @@ open class CHelperApplication : Application() {
             try {
                 network.login.init(EncryptedCredentialStore(this@CHelperApplication)) { throwable ->
                     Log.e("LoginUtil", "Unable to restore protected session", throwable)
-                    MonitorUtil.generateCustomLog(throwable, "ReadUserException")
                 }
             } finally {
                 credentialsReady.complete(Unit)

@@ -43,9 +43,4 @@ object MonitorUtil {
     fun onAgreePolicyGrant() {
         Log.d(TAG, "debug stub onAgreePolicyGrant")
     }
-
-    fun generateCustomLog(e: Throwable?, type: String?) {
-        // 即使是 stub，开发期间该曝光的异常仍然要曝光——只是不上报远端
-        Log.w(TAG, "debug stub generateCustomLog: type=$type", e)
-    }
 }

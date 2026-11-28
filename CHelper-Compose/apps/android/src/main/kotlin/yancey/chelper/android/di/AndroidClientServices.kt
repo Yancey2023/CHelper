@@ -19,7 +19,6 @@ import yancey.chelper.android.networkServices
 import yancey.chelper.android.storage.clientDataStores
 import yancey.chelper.android.ui.AndroidTextClipCodec
 import yancey.chelper.android.ui.captcha.AndroidCaptchaDialog
-import yancey.chelper.android.util.MonitorUtil
 import yancey.chelper.android.window.FloatingWindowManager
 import yancey.chelper.android.window.LoongFlowWindowManager
 import yancey.chelper.android.work.LibrarySyncScheduler
@@ -30,7 +29,6 @@ import yancey.chelper.domain.library.LibraryFunction
 import yancey.chelper.nativecore.command.NativeCommandEngine
 import yancey.chelper.nativecore.enumeration.JvmEnumerationRepository
 import yancey.chelper.ui.feature.home.HomeAction
-import yancey.chelper.ui.platform.ClientDiagnostics
 import yancey.chelper.ui.platform.ClientPlatform
 import yancey.chelper.ui.platform.ClientServices
 import yancey.chelper.ui.platform.FloatingWindowController
@@ -68,7 +66,6 @@ fun rememberAndroidClientServices(
                 }
         }
     DisposableEffect(Unit) { onDispose { pending?.cancel() } }
-    SideEffect { ClientDiagnostics.report = MonitorUtil::generateCustomLog }
     return remember(context, floatingWindowManager) {
         val stores = context.clientDataStores()
         ClientServices(

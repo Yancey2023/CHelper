@@ -102,14 +102,6 @@ interface FloatingWindowController {
 
 data class PickedImage(val bytes: ByteArray, val name: String, val mimeType: String)
 
-object ClientDiagnostics {
-    var report: ((Throwable, String) -> Unit)? = null
-
-    fun generateCustomLog(error: Throwable, category: String) {
-        report?.invoke(error, category) ?: error.printStackTrace()
-    }
-}
-
 @Composable
 fun rememberImagePicker(onResult: (PickedImage) -> Unit): () -> Unit {
     val platform = LocalClientServices.current.platform

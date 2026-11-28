@@ -21,6 +21,7 @@ package yancey.chelper.android.activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -38,7 +39,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import yancey.chelper.android.navigation.NavHost
 import yancey.chelper.android.storage.BackgroundStore
-import yancey.chelper.android.util.MonitorUtil
 import yancey.chelper.android.window.FloatingWindowManager
 import yancey.chelper.ui.navigation.CommandLabDeepLink
 import yancey.chelper.ui.navigation.CommandLabDeepLinkParser
@@ -125,7 +125,7 @@ class HomeActivity : BaseComposeActivity() {
                     throw e
                 } catch (e: Exception) {
                     ClientMessages.show(e.message ?: "背景设置失败")
-                    MonitorUtil.generateCustomLog(e, "BackgroundChangeException")
+                    Log.w("HomeActivity", "Unable to change background", e)
                 } finally {
                     if (currentCoroutineContext().isActive) {
                         isSavingBackground = false
