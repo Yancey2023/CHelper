@@ -53,7 +53,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "将被修改相机视角的玩家"
         },
         "clear": {
@@ -257,7 +256,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "相机视角朝向的实体"
         },
         "<lookAtPosition: x y z>": {
@@ -333,7 +331,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "相机实体"
         },
         "target_center_offset": {

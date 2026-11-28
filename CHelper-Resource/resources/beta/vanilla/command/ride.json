@@ -17,7 +17,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "乘客"
         },
         "start_riding": {
@@ -34,7 +33,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "坐骑"
         },
         "[teleportRules: TeleportRules]": {
@@ -132,7 +130,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "坐骑"
         },
         "evict_riders": {

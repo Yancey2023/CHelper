@@ -13,7 +13,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要杀死/清除的目标实体"
         }
     }

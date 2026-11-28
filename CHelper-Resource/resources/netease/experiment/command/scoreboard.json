@@ -153,7 +153,7 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": true,
+            "wildcardDescription": "所有分数持有者",
             "brief": "表示1个或多个分数持有者"
         },
         "<count: int>": {
@@ -168,7 +168,7 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": true
+            "wildcardDescription": "所有分数持有者"
         },
         "operation": {
             "type": "TEXT",
@@ -184,7 +184,7 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": true,
+            "wildcardDescription": "所有分数持有者",
             "brief": "表示分数持有者"
         },
         "<targetObjective: string>": {
@@ -244,7 +244,7 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": true,
+            "wildcardDescription": "所有分数持有者",
             "brief": "来源分数持有者"
         },
         "random": {
@@ -255,12 +255,24 @@
                 "description": "设置指定分数持有者的随机分数值"
             }
         },
-        "<min: wildcard int>|<min: int>": {
+        "<min: wildcard int>": {
+            "type": "INTEGER",
+            "description": "指定待检测的分数下限",
+            "wildcardDescription": "表示最小分数（-2147483648）",
+            "brief": "最小值"
+        },
+        "<min: int>": {
             "type": "INTEGER",
             "description": "指定分数范围下限",
             "brief": "最小值"
         },
-        "[max: wildcard int]|<max: int>": {
+        "[max: wildcard int]": {
+            "type": "INTEGER",
+            "description": "指定待检测的分数上限",
+            "wildcardDescription": "表示最大分数（2147483647）",
+            "brief": "最大值"
+        },
+        "<max: int>": {
             "type": "INTEGER",
             "description": "指定分数范围上限",
             "brief": "最大值"

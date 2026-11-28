@@ -14,7 +14,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要被伤害的目标实体"
         },
         "<amount: int>": {
@@ -51,7 +50,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "伤害来源实体"
         }
     }

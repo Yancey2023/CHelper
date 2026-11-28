@@ -541,19 +541,11 @@
                 "ignoreLater": false
             },
             {
-                "type": "SINGLE_SYMBOL",
-                "id": "symbol_star",
-                "symbol": "*",
-                "description": "所有正被记分板跟踪的实体",
-                "isAddSpace": false
-            },
-            {
                 "type": "OR",
                 "id": "target_selector_root",
                 "nodes": [
                     "selector_expression",
-                    "player_name",
-                    "symbol_star"
+                    "player_name"
                 ],
                 "isUseFirst": false,
                 "noSuggestion": false

@@ -14,7 +14,7 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": true,
+            "wildcardDescription": "所有正被记分板跟踪的实体",
             "brief": "要操作的实体目标"
         },
         "<add|remove>": {

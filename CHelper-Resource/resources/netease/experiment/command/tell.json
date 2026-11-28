@@ -15,7 +15,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "私聊消息的接收玩家"
         },
         "<message: message>": {

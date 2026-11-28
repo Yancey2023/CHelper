@@ -20,7 +20,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "播放声音的目标"
         },
         "[position: x y z]": {

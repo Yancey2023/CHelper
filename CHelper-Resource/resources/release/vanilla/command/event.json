@@ -21,7 +21,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "事件作用对象"
         },
         "<eventName: string>": {

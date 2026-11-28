@@ -328,13 +328,13 @@
         },
         {
             "old": "在players test中指定待测分数下限。brief: 最小值",
-            "new": "",
+            "new": "指定待检测的分数下限。brief: 最小值",
             "expected_matches": 1,
             "reason": "精简players test的min参数说明，保留待测分数下限用途。"
         },
         {
             "old": "在players test中指定待测分数上限。brief: 最大值",
-            "new": "",
+            "new": "指定待检测的分数上限。brief: 最大值",
             "expected_matches": 1,
             "reason": "精简players test的max参数说明，保留待测分数上限用途。"
         },

@@ -22,7 +22,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要给予或剥夺配方的玩家"
         },
         "<recipe: string>": {
@@ -30,6 +29,7 @@
             "description": "指定要给予或剥夺的配方",
             "ignoreError": true,
             "key": "recipe",
+            "wildcardDescription": "表示所有配方",
             "brief": "要给予或剥夺的配方"
         },
         "take": {
@@ -38,14 +38,6 @@
             "data": {
                 "name": "take",
                 "description": "锁定玩家的配方"
-            }
-        },
-        "*": {
-            "type": "TEXT",
-            "description": "表示所有配方",
-            "data": {
-                "name": "*",
-                "description": "表示所有配方"
             }
         }
     }

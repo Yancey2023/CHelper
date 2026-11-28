@@ -72,7 +72,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要改变的实体"
         },
         "<slotType: EntityEquipmentSlot>": {

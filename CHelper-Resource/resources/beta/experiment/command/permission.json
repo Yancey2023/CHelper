@@ -22,7 +22,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "目标玩家"
         },
         "[permission: PermissionLevel]": {

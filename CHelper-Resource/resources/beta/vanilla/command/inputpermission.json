@@ -22,7 +22,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "权限的拥有者"
         },
         "<permission: permission>": {

@@ -22,7 +22,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要施以视野摇晃效果的玩家"
         },
         "[intensity: float]": {

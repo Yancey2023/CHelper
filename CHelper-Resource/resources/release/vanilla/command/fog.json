@@ -14,7 +14,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "修改玩家迷雾效果的目标"
         },
         "<mode: delete>": {

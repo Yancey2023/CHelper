@@ -42,6 +42,27 @@ namespace CHelper::AutoSuggestion {
     };
 
     template<>
+    struct AutoSuggestion<Node::NodeWildcardArgument> {
+        static void addSymbolSuggestion(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
+            const auto &node = *static_cast<const Node::NodeWildcardArgument *>(astNode.node.data);
+            if (node.wildcard && astNode.tokens.isEmpty()) {
+                suggestions.addSymbolSuggestion({index, index, node.wildcard->isAddSpace, node.wildcard->normalId});
+            }
+        }
+
+        static bool collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
+            addSymbolSuggestion(astNode, index, suggestions);
+            return false;
+        }
+    };
+
+    template<>
+    struct AutoSuggestion<Node::NodeInteger> : AutoSuggestion<Node::NodeWildcardArgument> {};
+
+    template<>
+    struct AutoSuggestion<Node::NodeTargetSelector> : AutoSuggestion<Node::NodeWildcardArgument> {};
+
+    template<>
     struct AutoSuggestion<Node::NodeBlock> {
         static bool collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
             if (astNode.id == ASTNodeId::NODE_BLOCK_BLOCK_AND_BLOCK_STATE && !astNode.isError() &&
@@ -255,8 +276,9 @@ namespace CHelper::AutoSuggestion {
     };
 
     template<>
-    struct AutoSuggestion<Node::NodeNormalId> {
+    struct AutoSuggestion<Node::NodeNormalId> : AutoSuggestion<Node::NodeWildcardArgument> {
         static bool collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
+            addSymbolSuggestion(astNode, index, suggestions);
             const auto &node = *reinterpret_cast<const Node::NodeNormalId *>(astNode.node.data);
             KMPMatcher kmpMatcher(astNode.tokens.string().substr(0, index - astNode.tokens.startIndex));
             std::vector<std::shared_ptr<NormalId>> nameStartOf, nameContain, descriptionContain;

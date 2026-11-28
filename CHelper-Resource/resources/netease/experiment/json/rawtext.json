@@ -34,17 +34,19 @@
                     "description": "目标选择器",
                     "isMustPlayer": false,
                     "isOnlyOne": false,
-                    "isMustNPC": false,
-                    "isWildcard": false
-                },
+                    "isMustNPC": false
+                }
+            ]
+        },
+        {
+            "type": "JSON_STRING",
+            "id": "SCORE_NAME",
+            "description": "选定要显示分数的目标",
+            "data": [
                 {
-                    "type": "TEXT",
-                    "id": "ALL_TARGET",
-                    "description": "目标选择器",
-                    "data": {
-                        "name": "*",
-                        "description": "选择全部实体"
-                    }
+                    "type": "TARGET_SELECTOR",
+                    "description": "选定要显示分数的目标",
+                    "wildcardDescription": "显示阅读者自己的分数"
                 }
             ]
         },
@@ -67,7 +69,7 @@
                     "key": "name",
                     "description": "选定要显示分数的目标",
                     "value": [
-                        "TARGET_SELECTOR"
+                        "SCORE_NAME"
                     ]
                 },
                 {

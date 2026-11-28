@@ -127,6 +127,24 @@ namespace CHelper::Parser {
     };
 
     template<>
+    struct Parser<Node::NodeWildcardArgument> {
+        static std::optional<ASTNode> tryParseWildcard(const Node::NodeWildcardArgument &node, TokenReader &tokenReader,
+                                                       bool allowQuoted = false) {
+            if (!node.wildcard) {
+                return std::nullopt;
+            }
+            const auto start = tokenReader.index;
+            auto tokens = tokenReader.readTokenView();
+            const auto literal = tokens.string();
+            if (literal == u"*" || (allowQuoted && literal == u"\"*\"")) {
+                return ASTNode::simpleNode(*node.wildcard, std::move(tokens));
+            }
+            tokenReader.index = start;
+            return std::nullopt;
+        }
+    };
+
+    template<>
     struct Parser<Node::NodeWrapped> {
         static ASTNode getASTNodeWithIsMustAfterSpace(const Node::NodeWrapped &node, TokenReader &tokenReader, bool isMustAfterSpace) {
             //空格检测
@@ -479,8 +497,11 @@ namespace CHelper::Parser {
     };
 
     template<>
-    struct Parser<Node::NodeNormalId> {
+    struct Parser<Node::NodeNormalId> : Parser<Node::NodeWildcardArgument> {
         static ASTNode getASTNode(const Node::NodeNormalId &node, TokenReader &tokenReader) {
+            if (auto wildcard = tryParseWildcard(node, tokenReader, true)) {
+                return std::move(*wildcard);
+            }
             tokenReader.push();
             size_t index = tokenReader.indexStack.size();
             ASTNode result = node.getNormalIdASTNode(node, tokenReader);
@@ -744,8 +765,11 @@ namespace CHelper::Parser {
     };
 
     template<>
-    struct Parser<Node::NodeTargetSelector> {
+    struct Parser<Node::NodeTargetSelector> : Parser<Node::NodeWildcardArgument> {
         static ASTNode getASTNode(const Node::NodeTargetSelector &node, TokenReader &tokenReader) {
+            if (auto wildcard = tryParseWildcard(node, tokenReader)) {
+                return std::move(*wildcard);
+            }
             return parseByChildNode(node, tokenReader, node.nodeTargetSelector);
         }
     };
@@ -1068,6 +1092,16 @@ namespace CHelper::Parser {
             } else {
                 return tokenReader.readFloatASTNode(node);
             }
+        }
+    };
+
+    template<>
+    struct Parser<Node::NodeInteger> : Parser<Node::NodeWildcardArgument> {
+        static ASTNode getASTNode(const Node::NodeInteger &node, TokenReader &tokenReader) {
+            if (auto wildcard = tryParseWildcard(node, tokenReader)) {
+                return std::move(*wildcard);
+            }
+            return tokenReader.readIntegerASTNode(node);
         }
     };
 

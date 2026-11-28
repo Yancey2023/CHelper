@@ -101,6 +101,12 @@ netease 相对指定的 release 版本**只多不少**。多出的 ID 放在
 
 命令正文与参数说明仍从`data/wiki_patches`应用后的中文Wiki提取，ID译文沿用既有`translations`入口。
 
+需要支持 `*` 的参数在节点内填写 `wildcardDescription`。非空字符串同时启用星号解析，
+并用作星号补全说明。字段省略、为 `null` 或为空字符串时禁用星号解析和补全。
+目前支持 `NORMAL_ID`、`INTEGER` 和 `TARGET_SELECTOR`。其中 `NORMAL_ID` 也识别带引号的 `"*"`。
+参数沿用原来的语法路径，例如 `/recipe give <player: target> <recipe: string>`。
+如果共用节点的多个语法位置对星号的支持不同，应按参数用途拆分节点。
+
 ## 已知限制
 
 - 只支持公开仓库：caidlist 与 bedrock-samples 均为公开仓库，无需任何令牌。

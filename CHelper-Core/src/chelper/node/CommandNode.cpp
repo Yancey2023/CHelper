@@ -85,7 +85,7 @@ namespace CHelper::Node {
             bool ignoreError,
             bool allowMissingID,
             const std::function<ASTNode(const NodeWithType &node, TokenReader &tokenReader)> &getNormalIdASTNode)
-        : NodeSerializable(id, description, false),
+        : NodeWildcardArgument(id, description, false),
           key(std::pmr::string(key.data(), key.size(), CPackMemoryRouter::getAllocationResource())),
           ignoreError(ignoreError),
           allowMissingID(allowMissingID),
@@ -98,7 +98,7 @@ namespace CHelper::Node {
             bool ignoreError,
             bool allowMissingID,
             const std::function<ASTNode(const NodeWithType &node, TokenReader &tokenReader)> &getNormalIdASTNode)
-        : NodeSerializable(id, description, false),
+        : NodeWildcardArgument(id, description, false),
           contents(contents),
           ignoreError(ignoreError),
           allowMissingID(allowMissingID),

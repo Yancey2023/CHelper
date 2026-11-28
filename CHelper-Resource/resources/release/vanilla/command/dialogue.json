@@ -22,7 +22,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": true,
-            "isWildcard": false,
             "brief": "要打开或改变的NPC目标"
         },
         "<sceneName: string>|[sceneName: string]": {
@@ -38,7 +37,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "对话玩家"
         },
         "open": {
@@ -55,7 +53,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "对话玩家"
         }
     }

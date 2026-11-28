@@ -294,6 +294,22 @@ namespace CHelper::Test {
         ASSERT_NE(root, nullptr);
         EXPECT_TRUE(Parser::parse(u"@e[type=minecraft:zombie]", *root).errorReasons.empty());
         std::filesystem::remove(binaryPath, error);
+
+        const std::shared_ptr<const CPack> pack(std::move(restored));
+        const std::u16string_view recipe = u"/recipe give @s ";
+        const CommandContext incomplete(pack, recipe);
+        const auto suggestions = incomplete.getSuggestions(recipe.size());
+        const auto wildcard = std::ranges::find_if(suggestions, [](const auto &item) {
+            return item.content->name == u"*";
+        });
+        ASSERT_NE(wildcard, suggestions.end());
+        EXPECT_EQ(wildcard->content->description, u"表示所有配方");
+        EXPECT_TRUE(CommandContext(pack, u"/scoreboard players test @s points * *").getErrorReasons().empty());
+        EXPECT_TRUE(CommandContext(pack, uR"(/tellraw @s {"rawtext":[{"score":{"name":"*","objective":"points"}}]})")
+                            .getErrorReasons()
+                            .empty());
+        EXPECT_FALSE(CommandContext(pack, u"/kill *").getErrorReasons().empty());
+        EXPECT_FALSE(CommandContext(pack, u"/scoreboard players random @s points * 1").getErrorReasons().empty());
     }
 
     TEST(CPackValidationTest, PeekNodeTypeName) {

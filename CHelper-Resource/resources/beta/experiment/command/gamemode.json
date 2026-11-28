@@ -21,7 +21,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要被修改游戏模式的玩家"
         }
     }

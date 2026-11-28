@@ -236,7 +236,11 @@ namespace {
 
     [[nodiscard]] std::filesystem::path binaryPack(std::string_view prefix) {
         std::filesystem::path selected;
-        for (const auto &entry: std::filesystem::directory_iterator(resourceDir() / "generated" / "cpack")) {
+        const auto packDir = resourceDir().parent_path() / "build" / "artifacts" / "resources" / "cpack";
+        if (!std::filesystem::exists(packDir)) {
+            throw std::runtime_error("Run mise run resources:pack to generate benchmark resource packs");
+        }
+        for (const auto &entry: std::filesystem::directory_iterator(packDir)) {
             const auto name = entry.path().filename().string();
             if (entry.path().extension() == ".cpack" && name.starts_with(prefix) && entry.path() > selected) selected = entry.path();
         }

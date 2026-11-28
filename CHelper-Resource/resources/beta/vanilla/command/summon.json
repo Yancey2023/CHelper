@@ -62,7 +62,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "朝向实体"
         },
         "<lookAtPosition: x y z>": {

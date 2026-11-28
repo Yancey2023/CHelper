@@ -41,7 +41,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "接收物品的玩家"
         },
         "kill": {
@@ -58,8 +57,7 @@
             "description": "kill时指定被模拟杀死的实体； replace entity时指定要修改物品栏的实体",
             "isOnlyOne": false,
             "isMustPlayer": false,
-            "isMustNPC": false,
-            "isWildcard": false
+            "isMustNPC": false
         },
         "[<tool>|mainhand|offhand: string]": {
             "type": "STRING",

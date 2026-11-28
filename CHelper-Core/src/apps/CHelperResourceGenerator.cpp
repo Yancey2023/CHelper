@@ -117,7 +117,8 @@ int main(int argc, char **argv) {
 
 [[maybe_unused]] void testBin() {
     std::filesystem::path resourceDir(RESOURCE_DIR);
-    for (const auto &cpackPath: std::filesystem::directory_iterator(resourceDir / "generated" / "cpack")) {
+    const auto packDir = resourceDir.parent_path() / "build" / "artifacts" / "resources" / "cpack";
+    for (const auto &cpackPath: std::filesystem::directory_iterator(packDir)) {
         std::string fileName = cpackPath.path().filename().string();
         if (fileName.find("beta-experiment-") != std::string::npos) {
             CHelper::Test::testBin(cpackPath, resourceDir / "test" / "test.txt", true);

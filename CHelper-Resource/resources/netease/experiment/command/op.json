@@ -13,7 +13,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要被授予管理员权限的玩家"
         }
     }

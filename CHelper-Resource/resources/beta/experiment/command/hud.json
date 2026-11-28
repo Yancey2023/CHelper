@@ -13,7 +13,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "玩家"
         },
         "<visible: HudVisibility>": {

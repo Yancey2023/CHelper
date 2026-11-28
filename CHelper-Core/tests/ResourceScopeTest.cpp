@@ -118,14 +118,6 @@ namespace CHelper::Test {
                 audit(serialization::createCPackByBinary(bytes));
             }
         }
-        const auto generated = resource / "generated" / "cpack";
-        if (std::filesystem::exists(generated))
-            for (const auto &entry: std::filesystem::directory_iterator(generated)) {
-                if (entry.path().extension() != ".cpack") continue;
-                SCOPED_TRACE(entry.path().string());
-                const auto bytes = readFileToString(entry.path());
-                audit(serialization::createCPackByBinary(bytes));
-            }
         const auto pack = serialization::createCPackByDirectory(resource / "resources" / "beta" / "vanilla");
         const auto json = pack->toJson();
         audit(serialization::createCPackByJson(json));

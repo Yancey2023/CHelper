@@ -14,7 +14,6 @@
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "将被修改瞄准辅助的玩家"
         },
         "clear": {

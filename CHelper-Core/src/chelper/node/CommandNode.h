@@ -105,6 +105,16 @@ namespace CHelper {
             [[nodiscard]] NodeSerializable &getNodeSerializable() const;
         };
 
+        class NodeSingleSymbol;
+
+        class NodeWildcardArgument : public NodeSerializable {
+        public:
+            using NodeSerializable::NodeSerializable;
+
+            std::optional<std::pmr::u16string> wildcardDescription;
+            std::unique_ptr<NodeSingleSymbol> wildcard;
+        };
+
         template<bool isJson>
         class NodeTemplateBoolean : public NodeSerializable {
         public:
@@ -126,7 +136,10 @@ namespace CHelper {
         using NodeJsonBoolean = NodeTemplateBoolean<true>;
 
         template<class T, bool isJson>
-        class NodeTemplateNumber : public NodeSerializable {
+        class NodeTemplateNumber
+            : public std::conditional_t<std::is_same_v<T, int32_t> && !isJson, NodeWildcardArgument, NodeSerializable> {
+            using Base = std::conditional_t<std::is_same_v<T, int32_t> && !isJson, NodeWildcardArgument, NodeSerializable>;
+
         public:
             static constexpr NodeTypeId::NodeTypeId nodeTypeId = isJson ? (std::is_same<T, int32_t>() ? NodeTypeId::JSON_INTEGER : NodeTypeId::JSON_FLOAT)
                                                                         : (std::is_same<T, int32_t>() ? NodeTypeId::INTEGER : NodeTypeId::FLOAT);
@@ -138,7 +151,7 @@ namespace CHelper {
                                const std::optional<std::u16string> &description,
                                const std::optional<T> &min,
                                const std::optional<T> &max)
-                : NodeSerializable(id, description, false),
+                : Base(id, description, false),
                   min(min),
                   max(max) {}
 
@@ -225,7 +238,7 @@ namespace CHelper {
             EqualData() = default;
         };
 
-        class NodeNormalId : public NodeSerializable {
+        class NodeNormalId : public NodeWildcardArgument {
         public:
             static constexpr NodeTypeId::NodeTypeId nodeTypeId = NodeTypeId::NORMAL_ID;
             std::optional<std::pmr::string> key;
@@ -558,10 +571,10 @@ namespace CHelper {
                        bool ignoreLater);
         };
 
-        class NodeTargetSelector : public NodeSerializable {
+        class NodeTargetSelector : public NodeWildcardArgument {
         public:
             static constexpr NodeTypeId::NodeTypeId nodeTypeId = NodeTypeId::TARGET_SELECTOR;
-            bool isMustPlayer = false, isMustNPC = false, isOnlyOne = false, isWildcard = false;
+            bool isMustPlayer = false, isMustNPC = false, isOnlyOne = false;
             NodeWithType nodeTargetSelector;
 
             NodeTargetSelector() = default;

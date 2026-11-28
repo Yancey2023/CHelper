@@ -53,6 +53,18 @@ namespace CHelper::Node {
     };
 
     template<>
+    struct NodeInitialization<NodeWildcardArgument> {
+        static void init(NodeWildcardArgument &node, const CPack &) {
+            if (!node.wildcard && node.wildcardDescription.has_value() && !node.wildcardDescription->empty()) {
+                node.wildcard = std::make_unique<NodeSingleSymbol>(u'*', std::u16string(*node.wildcardDescription));
+            }
+        }
+    };
+
+    template<>
+    struct NodeInitialization<NodeInteger> : NodeInitialization<NodeWildcardArgument> {};
+
+    template<>
     struct NodeInitialization<NodeBlock> {
         static void init(NodeBlock &node, const CPack &cpack) {
             node.blockIds = cpack.blockIds;
@@ -137,6 +149,7 @@ namespace CHelper::Node {
     template<>
     struct NodeInitialization<NodeNormalId> {
         static void init(NodeNormalId &node, const CPack &cpack) {
+            NodeInitialization<NodeWildcardArgument>::init(node, cpack);
             if (node.getNormalIdASTNode == nullptr) [[unlikely]] {
                 node.getNormalIdASTNode = [](const NodeWithType &node, TokenReader &tokenReader) -> ASTNode {
                     return tokenReader.readUntilSpace(node);
@@ -204,6 +217,7 @@ namespace CHelper::Node {
     template<>
     struct NodeInitialization<NodeTargetSelector> {
         static void init(NodeTargetSelector &node, const CPack &cpack) {
+            NodeInitialization<NodeWildcardArgument>::init(node, cpack);
             const auto *grammar = cpack.getGrammar("target_selector");
             if (grammar == nullptr || grammar->data == nullptr) [[unlikely]] {
                 throw std::runtime_error("target selector grammar is not loaded");

@@ -28,7 +28,6 @@
             "isOnlyOne": true,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要被传送到的实体"
         },
         "[yRot: value]": {
@@ -64,7 +63,6 @@
             "isMustPlayer": false,
             "isOnlyOne": true,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "实体传送后朝向的实体"
         },
         "<lookAtPosition: x y z>": {
@@ -78,7 +76,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "要被传送的实体"
         },
         "[forceProvidedPositionOnDimensionChange: Boolean]": {

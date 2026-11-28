@@ -37,7 +37,6 @@
             "isOnlyOne": false,
             "isMustPlayer": false,
             "isMustNPC": false,
-            "isWildcard": false,
             "brief": "需要随机传送的目标"
         },
         "[maxHeight: value]": {

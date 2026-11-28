@@ -17,6 +17,7 @@
  */
 
 #include "CpackTestHelper.h"
+#include <algorithm>
 #include <chelper/CHelperCore.h>
 #include <chelper/parser/Parser.h>
 #include <cstddef>
@@ -70,6 +71,66 @@ namespace CHelper::Test {
             }
         }
         return false;
+    }
+
+    TEST(AutoSuggestionTest, WildcardDescriptionOptsInPerArgument) {
+        const auto json = makeCpackJson("[]", "[]", R"([
+            {
+                "name": ["allowwildcard"],
+                "syntax": ["/allowwildcard <v>"],
+                "node": {"<v>": {"type": "INTEGER", "wildcardDescription": "any score"}}
+            },
+            {
+                "name": ["missingwildcard"],
+                "syntax": ["/missingwildcard <v>"],
+                "node": {"<v>": {"type": "INTEGER"}}
+            },
+            {
+                "name": ["emptywildcard"],
+                "syntax": ["/emptywildcard <v>"],
+                "node": {"<v>": {"type": "INTEGER", "wildcardDescription": ""}}
+            },
+            {
+                "name": ["nullwildcard"],
+                "syntax": ["/nullwildcard <v>"],
+                "node": {"<v>": {"type": "INTEGER", "wildcardDescription": null}}
+            },
+            {
+                "name": ["wildcardid"],
+                "syntax": ["/wildcardid <v>"],
+                "node": {"<v>": {"type": "NORMAL_ID", "contents": [{"name": "recipe"}], "wildcardDescription": "all recipes"}}
+            }
+        ])");
+        std::unique_ptr<CPack> cpack;
+        ASSERT_TRUE(tryCreateCpack(json, cpack));
+        CHelperCore core(std::shared_ptr<const CPack>(serialization::createCPackByJson(cpack->toJson())));
+
+        const std::u16string input = u"/allowwildcard ";
+        const std::unique_ptr<CommandContext> context(core.createContext(input));
+        const auto suggestions = context->getSuggestions(input.size());
+        const auto wildcard = std::ranges::find_if(suggestions, [](const auto &suggestion) {
+            return suggestion.content->name == u"*";
+        });
+        ASSERT_NE(wildcard, suggestions.end());
+        ASSERT_TRUE(wildcard->content->description.has_value());
+        EXPECT_EQ(*wildcard->content->description, u"any score");
+        EXPECT_EQ(context->applySuggestion(*wildcard).first, u"/allowwildcard *");
+
+        for (const std::u16string_view command: {u"/missingwildcard ", u"/emptywildcard ", u"/nullwildcard "}) {
+            const std::unique_ptr<CommandContext> incomplete(core.createContext(command));
+            EXPECT_FALSE(hasSuggestionWithContent(incomplete->getSuggestions(command.size()), u"*"));
+            const std::unique_ptr<CommandContext> invalid(core.createContext(std::u16string(command) + u"*"));
+            EXPECT_FALSE(invalid->getErrorReasons().empty());
+        }
+        const std::u16string_view idCommand = u"/wildcardid ";
+        const std::unique_ptr<CommandContext> idContext(core.createContext(idCommand));
+        EXPECT_TRUE(hasSuggestionWithContent(idContext->getSuggestions(idCommand.size()), u"recipe"));
+        for (const std::u16string_view command: {u"/allowwildcard 42", u"/allowwildcard *", u"/wildcardid \"*\""}) {
+            const std::unique_ptr<CommandContext> parsed(core.createContext(command));
+            EXPECT_TRUE(parsed->getErrorReasons().empty()) << utf8::utf16to8(command);
+        }
+        const std::unique_ptr<CommandContext> quotedInteger(core.createContext(u"/allowwildcard \"*\""));
+        EXPECT_FALSE(quotedInteger->getErrorReasons().empty());
     }
 
     //只有当前输入是"null"的前缀时才应该建议null

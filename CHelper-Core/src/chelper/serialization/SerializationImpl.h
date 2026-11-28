@@ -276,7 +276,8 @@ template<>
 struct glz::meta<CHelper::Node::NodeInteger> {
     using T = CHelper::Node::NodeInteger;
     static constexpr auto value = glz::object("id", &T::id, "brief", &T::brief, "description", &T::description,
-                                              "isMustAfterSpace", &T::isMustAfterSpace, "min", &T::min, "max", &T::max);
+                                              "isMustAfterSpace", &T::isMustAfterSpace, "min", &T::min, "max", &T::max,
+                                              "wildcardDescription", &T::wildcardDescription);
 };
 template<>
 struct glz::meta<CHelper::Node::NodeIntegerWithUnit> {
@@ -357,7 +358,7 @@ struct glz::meta<CHelper::Node::NodeNormalId> {
     using T = CHelper::Node::NodeNormalId;
     static constexpr auto value = glz::object("id", &T::id, "brief", &T::brief, "description", &T::description,
                                               "isMustAfterSpace", &T::isMustAfterSpace, "key", &T::key, "ignoreError",
-                                              &T::ignoreError, "contents", &T::contents);
+                                              &T::ignoreError, "contents", &T::contents, "wildcardDescription", &T::wildcardDescription);
 };
 template<>
 struct glz::meta<CHelper::Node::NodePosition> {
@@ -397,7 +398,8 @@ struct glz::meta<CHelper::Node::NodeTargetSelector> {
     using T = CHelper::Node::NodeTargetSelector;
     static constexpr auto value = glz::object("id", &T::id, "brief", &T::brief, "description", &T::description,
                                               "isMustAfterSpace", &T::isMustAfterSpace, "isMustPlayer", &T::isMustPlayer,
-                                              "isMustNPC", &T::isMustNPC, "isOnlyOne", &T::isOnlyOne, "isWildcard", &T::isWildcard);
+                                              "isMustNPC", &T::isMustNPC, "isOnlyOne", &T::isOnlyOne,
+                                              "wildcardDescription", &T::wildcardDescription);
 };
 template<>
 struct glz::meta<CHelper::Node::NodeText> {
