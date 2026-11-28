@@ -6,18 +6,25 @@
     "syntax": [
         "/loot give <players: target> kill <entity: target> [<tool>|mainhand|offhand: string]",
         "/loot give <players: target> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot give <players: target> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]",
         "/loot insert <position: x y z> kill <entity: target> [<tool>|mainhand|offhand: string]",
         "/loot insert <position: x y z> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot insert <position: x y z> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]",
         "/loot replace block <position: x y z> slot.container <slotId: int> <count: int> kill <entity: target> [<tool>|mainhand|offhand: string]",
         "/loot replace block <position: x y z> slot.container <slotId: int> <count: int> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot replace block <position: x y z> slot.container <slotId: int> <count: int> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]",
         "/loot replace block <position: x y z> slot.container <slotId: int> kill <entity: target> [<tool>|mainhand|offhand: string]",
         "/loot replace block <position: x y z> slot.container <slotId: int> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot replace block <position: x y z> slot.container <slotId: int> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]",
         "/loot replace entity <entity: target> <slotType: EntityEquipmentSlot> <slotId: int> <count: int> kill <entity: target> [<tool>|mainhand|offhand: string]",
         "/loot replace entity <entity: target> <slotType: EntityEquipmentSlot> <slotId: int> <count: int> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot replace entity <entity: target> <slotType: EntityEquipmentSlot> <slotId: int> <count: int> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]",
         "/loot replace entity <entity: target> <slotType: EntityEquipmentSlot> <slotId: int> kill <entity: target> [<tool>|mainhand|offhand: string]",
         "/loot replace entity <entity: target> <slotType: EntityEquipmentSlot> <slotId: int> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot replace entity <entity: target> <slotType: EntityEquipmentSlot> <slotId: int> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]",
         "/loot spawn <position: x y z> kill <entity: target> [<tool>|mainhand|offhand: string]",
-        "/loot spawn <position: x y z> loot <loot_table: string> [<tool>|mainhand|offhand: string]"
+        "/loot spawn <position: x y z> loot <loot_table: string> [<tool>|mainhand|offhand: string]",
+        "/loot spawn <position: x y z> mine <TargetBlockPosition: x y z> [<tool>|mainhand|offhand: string]"
     ],
     "node": {
         "give": {
@@ -76,6 +83,19 @@
             "ignoreError": true,
             "key": "lootTable"
         },
+        "mine": {
+            "type": "TEXT",
+            "description": "模拟使用指定工具挖掘指定位置的方块",
+            "data": {
+                "name": "mine",
+                "description": "模拟使用指定工具挖掘指定位置的方块"
+            }
+        },
+        "<TargetBlockPosition: x y z>": {
+            "type": "POSITION",
+            "brief": "方块坐标",
+            "description": "指定方块坐标"
+        },
         "insert": {
             "type": "TEXT",
             "description": "将物品发放到容器方块中",
@@ -125,10 +145,10 @@
         },
         "entity": {
             "type": "TEXT",
-            "description": "kill时指定被模拟杀死的实体； replace entity时指定要修改物品栏的实体",
+            "description": "从指定槽位起按序替换实体物品栏槽位",
             "data": {
                 "name": "entity",
-                "description": "kill时指定被模拟杀死的实体； replace entity时指定要修改物品栏的实体"
+                "description": "从指定槽位起按序替换实体物品栏槽位"
             }
         },
         "<slotType: EntityEquipmentSlot>": {

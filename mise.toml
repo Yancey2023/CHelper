@@ -270,6 +270,11 @@ run = [
   ] },
 ]
 
+[tasks."resources:sync"]
+description = "Sync reviewed generated resource packs to the built-in snapshot"
+lock = "chelper-resource-generation"
+run = "cargo run --locked --release --manifest-path CHelper-Resource/Cargo.toml -- --project CHelper-Resource sync-snapshot --source output/chelper"
+
 [tasks."android:gradle"]
 description = "Run Android Gradle tasks with the generated JNI library and resources"
 depends = ["core:android", "resources:pack"]

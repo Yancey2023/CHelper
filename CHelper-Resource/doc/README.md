@@ -61,7 +61,7 @@ output/chelper/{release,beta,netease}/{vanilla,experiment}/
 
 生成时读取已复核命令结构，`command` 中的说明和 brief 根据原始Wiki及少量原文
 patch自动提取。`grammer`、`json`、`repeat` 的规范数据源为
-`data/resource_definitions`，生成器直接读取并刷新对应`resources`快照，不能靠修改快照维护。
+`data/resource_definitions`，生成器从这些定义导出静态数据。
 `execute`命令入口仍应用既有固定patch。ID和版本清单来自本次数据生成。
 CHelper-Core 可直接打包这份完整产物：
 
@@ -69,14 +69,13 @@ CHelper-Core 可直接打包这份完整产物：
 CHelperResourceGenerator.exe CHelper-Resource/output/chelper CHelper-Resource/generated
 ```
 
-在仓库根目录运行以下命令。
+在仓库根目录按以下顺序更新内置快照。
 
-```bash
-mise run resources:pack
-mise run resources:update
-```
+1. 运行 `mise run resources:update`，按 `config.toml` 抓取上游并验证命令说明，生成 `CHelper-Resource/output/chelper` 下的 JSON 和 `build/artifacts/resources-updated` 下的预览包。完整生成会同时写出文件清单和 SHA-256 摘要。
+2. 复核 `CHelper-Resource/output/chelper` 中的生成内容。
+3. 运行 `mise run resources:sync`。校验文件清单和摘要通过后，命令会将六套已复核的资源 JSON 和 `old2new` 同步到 `CHelper-Resource/resources`，移除已不再生成的文件。需要修改译文时，编辑来源文件后重新生成。
 
-`resources:pack` 使用仓库中的 `CHelper-Resource/resources`，将当前版本打包到 `build/artifacts/resources` 供 Web 和 Compose 构建消费。`resources:update` 按 `config.toml` 抓取上游版本并验证命令原文和复核补丁，生成的包放在 `build/artifacts/resources-updated`。复核生成的资源源文件后再更新仓库内置快照。
+运行 `mise run resources:pack` 可从内置快照生成客户端使用的 `build/artifacts/resources`。
 
 `output/command_wiki/<命令>/page.wiki` 保存原始页面 wikitext，`source.json` 保存来源链接、
 重定向链和抓取状态。`index.json` 列出所有命令，`overview` 缓存命令总览。
@@ -87,11 +86,9 @@ release / beta 每分支生成一个 `manifest.json` 和 29 个 ID 文件，包�
 `block.json`、`item.json`、`entity.json`、`gameRuleInteger/Boolean.json` 等，
 以及本工具新增的 `gameMode.json`（手工数据）与 `particleEmitter.json`（wiki 抓取）。
 
-netease 数据取自 1.21.50.07 时代（`config.toml` 的 `[netease] commit` 指定），
-常规生成受国际版特性门控影响为 26 个 ID 文件，另外从已复核的中国版资源保留
-`feature.json` 和 `featureRule.json` 两个扩展目录。国际版旧快照不包含中国版既有
-`place` 扩展，保留这些目录可确保其命令依赖完整；不会伪造新 ID。`controlScheme`
-仍按旧版本门控处理。
+netease 默认使用基岩版 26.52（`1.26.52.3`）的 `version/release` 数据，由
+`config.toml` 的 `[netease] commit` 指定。`feature`、`featureRule` 和 `controlScheme`
+随该版本数据生成，中国版扩展按各分支叠加。
 
 `output/chelper/old2new` 同时导出旧方块转换数据，供 Core 生成 `old2new.dat`。
 
@@ -124,7 +121,7 @@ netease 数据取自 1.21.50.07 时代（`config.toml` 的 `[netease] commit` �
 | 事项 | 旧流程 | 本工具 |
 | --- | --- | --- |
 | release/beta ID | 本地 APK 静态分析 + 真机 OCR + Script API | 直接读取 caidlist 仓库 `version/` 提交数据 |
-| netease ID | netease_dev 启动器 APK（已停更） | 指定 caidlist master 历史上的 commit（release 数据停留在 1.21.50.07 的最后提交）+ 手工维护多出内容 |
+| netease ID | netease_dev 启动器 APK（已停更） | caidlist 固定提交中的基岩版 26.52 release 数据 + 中国版扩展 |
 | 翻译 | translation 目录 + ST/lang 自动匹配回写 | 四级优先级（已复核 > wiki > caidlist translation > 未复核 AI），引用资源自行抓取 |
 | 外部下载 | `cachedOutput` JSONC 缓存 | tarball + 内容寻址 HTTP 缓存（TTL，失败回退旧缓存） |
 | gameMode / particleEmitter | 手工维护 | 工具直接生成 |

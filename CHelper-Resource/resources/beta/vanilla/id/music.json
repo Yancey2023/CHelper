@@ -127,10 +127,12 @@
             "description": "繁花森林背景音乐"
         },
         {
-            "name": "music.overworld.forest"
+            "name": "music.overworld.forest",
+            "description": "森林背景音乐（AI翻译，仅供参考）"
         },
         {
-            "name": "music.overworld.frozen_peaks"
+            "name": "music.overworld.frozen_peaks",
+            "description": "冰封山峰背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "music.overworld.grove",
@@ -153,14 +155,16 @@
             "description": "繁茂洞穴背景音乐"
         },
         {
-            "name": "music.overworld.meadow"
+            "name": "music.overworld.meadow",
+            "description": "草甸背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "music.overworld.mesa",
             "description": "恶地背景音乐"
         },
         {
-            "name": "music.overworld.old_growth_taiga"
+            "name": "music.overworld.old_growth_taiga",
+            "description": "原始针叶林背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "music.overworld.snowy_slopes",
@@ -171,10 +175,12 @@
             "description": "裸岩山峰背景音乐"
         },
         {
-            "name": "music.overworld.sulfur_caves"
+            "name": "music.overworld.sulfur_caves",
+            "description": "硫黄洞穴背景音乐（AI翻译，仅供参考）"
         },
         {
-            "name": "music.overworld.swamp_music"
+            "name": "music.overworld.swamp_music",
+            "description": "沼泽背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "record.11",
@@ -215,6 +221,10 @@
         {
             "name": "record.far",
             "description": "音乐唱片（C418 - far）"
+        },
+        {
+            "name": "record.flurry",
+            "description": "音乐唱片（Hyper Potions - Flurry）（AI翻译，仅供参考）"
         },
         {
             "name": "record.lava_chicken",

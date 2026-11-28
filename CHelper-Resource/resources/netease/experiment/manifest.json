@@ -1,12 +1,11 @@
 {
     "name": "[内置] 中国版实验性玩法",
     "description": "CHelper内置资源包",
-    "version": "1.21.50.07",
+    "version": "1.26.52.3",
     "versionType": "netease",
     "branch": "experiment",
     "author": "Yancey",
-    "updateDate": "2026-10-06",
-    "packId": "BasicPack-1.21.50.07-experiment",
+    "packId": "BasicPack-1.26.52.3-experiment",
     "versionCode": 1,
     "isBasicPack": true,
     "isDefault": true

@@ -451,6 +451,10 @@
             "description": "黑色挽具"
         },
         {
+            "name": "black_pocket_jukebox",
+            "description": "黑色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "black_shulker_box",
             "description": "黑色潜影盒"
         },
@@ -497,6 +501,10 @@
         {
             "name": "blade_pottery_sherd",
             "description": "利刃纹样陶片"
+        },
+        {
+            "name": "blank_disc",
+            "description": "空白唱片（AI翻译，仅供参考）"
         },
         {
             "name": "blast_furnace",
@@ -569,6 +577,10 @@
         {
             "name": "blue_orchid",
             "description": "兰花"
+        },
+        {
+            "name": "blue_pocket_jukebox",
+            "description": "蓝色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "blue_shulker_box",
@@ -755,6 +767,10 @@
             "description": "棕色蘑菇方块"
         },
         {
+            "name": "brown_pocket_jukebox",
+            "description": "棕色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "brown_shulker_box",
             "description": "棕色潜影盒"
         },
@@ -833,6 +849,22 @@
         {
             "name": "calcite",
             "description": "方解石"
+        },
+        {
+            "name": "calcite_pillar",
+            "description": "方解石柱"
+        },
+        {
+            "name": "calcite_slab",
+            "description": "方解石台阶"
+        },
+        {
+            "name": "calcite_stairs",
+            "description": "方解石楼梯"
+        },
+        {
+            "name": "calcite_wall",
+            "description": "方解石墙"
         },
         {
             "name": "calibrated_sculk_sensor",
@@ -1019,6 +1051,10 @@
             "description": "雕纹下界砖块"
         },
         {
+            "name": "chiseled_packed_ice",
+            "description": "雕纹浮冰"
+        },
+        {
             "name": "chiseled_polished_blackstone",
             "description": "雕纹磨制黑石"
         },
@@ -1037,6 +1073,10 @@
         {
             "name": "chiseled_sandstone",
             "description": "雕纹砂岩"
+        },
+        {
+            "name": "chiseled_soulshale",
+            "description": "雕纹灵魂页岩"
         },
         {
             "name": "chiseled_stone_bricks",
@@ -1547,6 +1587,10 @@
             "description": "青色挽具"
         },
         {
+            "name": "cyan_pocket_jukebox",
+            "description": "青色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "cyan_shulker_box",
             "description": "青色潜影盒"
         },
@@ -1907,6 +1951,10 @@
             "description": "唱片残片 Samuel Åberg - 5"
         },
         {
+            "name": "disc_press",
+            "description": "唱片压制机（AI翻译，仅供参考）"
+        },
+        {
             "name": "dispenser",
             "description": "发射器"
         },
@@ -2251,7 +2299,8 @@
             "description": "青蛙刷怪蛋"
         },
         {
-            "name": "frostbite_spawn_egg"
+            "name": "frostbite_spawn_egg",
+            "description": "冻尸刷怪蛋"
         },
         {
             "name": "frosted_ice",
@@ -2482,6 +2531,10 @@
             "description": "灰色挽具"
         },
         {
+            "name": "gray_pocket_jukebox",
+            "description": "灰色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "gray_shulker_box",
             "description": "灰色潜影盒"
         },
@@ -2552,6 +2605,10 @@
         {
             "name": "green_harness",
             "description": "绿色挽具"
+        },
+        {
+            "name": "green_pocket_jukebox",
+            "description": "绿色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "green_shulker_box",
@@ -3090,6 +3147,10 @@
             "description": "淡蓝色挽具"
         },
         {
+            "name": "light_blue_pocket_jukebox",
+            "description": "淡蓝色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "light_blue_shulker_box",
             "description": "淡蓝色潜影盒"
         },
@@ -3156,6 +3217,10 @@
         {
             "name": "light_gray_harness",
             "description": "淡灰色挽具"
+        },
+        {
+            "name": "light_gray_pocket_jukebox",
+            "description": "淡灰色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "light_gray_shulker_box",
@@ -3244,6 +3309,10 @@
         {
             "name": "lime_harness",
             "description": "黄绿色挽具"
+        },
+        {
+            "name": "lime_pocket_jukebox",
+            "description": "黄绿色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "lime_shulker_box",
@@ -3393,6 +3462,10 @@
         {
             "name": "magenta_harness",
             "description": "品红色挽具"
+        },
+        {
+            "name": "magenta_pocket_jukebox",
+            "description": "品红色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "magenta_shulker_box",
@@ -3669,6 +3742,10 @@
         {
             "name": "music_disc_far",
             "description": "音乐唱片 C418 - far"
+        },
+        {
+            "name": "music_disc_flurry",
+            "description": "音乐唱片"
         },
         {
             "name": "music_disc_lava_chicken",
@@ -3987,6 +4064,10 @@
             "description": "橙色挽具"
         },
         {
+            "name": "orange_pocket_jukebox",
+            "description": "橙色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "orange_poplar_leaves",
             "description": "橙色杨树树叶"
         },
@@ -4089,6 +4170,22 @@
         {
             "name": "packed_ice",
             "description": "浮冰"
+        },
+        {
+            "name": "packed_ice_brick_slab",
+            "description": "浮冰砖台阶"
+        },
+        {
+            "name": "packed_ice_brick_stairs",
+            "description": "浮冰砖楼梯"
+        },
+        {
+            "name": "packed_ice_brick_wall",
+            "description": "浮冰砖墙"
+        },
+        {
+            "name": "packed_ice_bricks",
+            "description": "浮冰砖"
         },
         {
             "name": "packed_mud",
@@ -4291,6 +4388,10 @@
             "description": "粉红色花簇"
         },
         {
+            "name": "pink_pocket_jukebox",
+            "description": "粉红色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "pink_shulker_box",
             "description": "粉红色潜影盒"
         },
@@ -4341,6 +4442,10 @@
         {
             "name": "plenty_pottery_sherd",
             "description": "富饶纹样陶片"
+        },
+        {
+            "name": "pocket_jukebox",
+            "description": "便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "podzol",
@@ -4413,6 +4518,38 @@
         {
             "name": "polished_blackstone_wall",
             "description": "磨制黑石墙"
+        },
+        {
+            "name": "polished_calcite",
+            "description": "磨制方解石"
+        },
+        {
+            "name": "polished_calcite_brick_slab",
+            "description": "磨制方解石砖台阶"
+        },
+        {
+            "name": "polished_calcite_brick_stairs",
+            "description": "磨制方解石砖楼梯"
+        },
+        {
+            "name": "polished_calcite_brick_wall",
+            "description": "磨制方解石砖墙"
+        },
+        {
+            "name": "polished_calcite_bricks",
+            "description": "磨制方解石砖"
+        },
+        {
+            "name": "polished_calcite_slab",
+            "description": "磨制方解石台阶"
+        },
+        {
+            "name": "polished_calcite_stairs",
+            "description": "磨制方解石楼梯"
+        },
+        {
+            "name": "polished_calcite_wall",
+            "description": "磨制方解石墙"
         },
         {
             "name": "polished_cinnabar",
@@ -4756,6 +4893,10 @@
             "description": "紫色挽具"
         },
         {
+            "name": "purple_pocket_jukebox",
+            "description": "紫色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "purple_shulker_box",
             "description": "紫色潜影盒"
         },
@@ -4954,6 +5095,10 @@
         {
             "name": "red_nether_brick_wall",
             "description": "红色下界砖墙"
+        },
+        {
+            "name": "red_pocket_jukebox",
+            "description": "红色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "red_poplar_leaves",
@@ -5346,6 +5491,22 @@
         {
             "name": "snow",
             "description": "雪块"
+        },
+        {
+            "name": "snow_brick_slab",
+            "description": "雪砖台阶"
+        },
+        {
+            "name": "snow_brick_stairs",
+            "description": "雪砖楼梯"
+        },
+        {
+            "name": "snow_brick_wall",
+            "description": "雪砖墙"
+        },
+        {
+            "name": "snow_bricks",
+            "description": "雪砖"
         },
         {
             "name": "snow_golem_spawn_egg",
@@ -6449,6 +6610,10 @@
             "description": "白色挽具"
         },
         {
+            "name": "white_pocket_jukebox",
+            "description": "白色便携唱片机（AI翻译，仅供参考）"
+        },
+        {
             "name": "white_shulker_box",
             "description": "白色潜影盒"
         },
@@ -6603,6 +6768,10 @@
         {
             "name": "yellow_harness",
             "description": "黄色挽具"
+        },
+        {
+            "name": "yellow_pocket_jukebox",
+            "description": "黄色便携唱片机（AI翻译，仅供参考）"
         },
         {
             "name": "yellow_poplar_leaves",

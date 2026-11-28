@@ -155,7 +155,8 @@
             "description": "下界荒地"
         },
         {
-            "name": "minecraft:ice_caves"
+            "name": "minecraft:ice_caves",
+            "description": "冰封洞穴"
         },
         {
             "name": "minecraft:ice_mountains",

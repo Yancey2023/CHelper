@@ -3,1375 +3,1968 @@
     "type": "normal",
     "content": [
         {
-            "name": "abort_sheltering"
+            "name": "abort_sheltering",
+            "description": "停止寻找庇护所（AI翻译，仅供参考）"
         },
         {
-            "name": "admire_item_started_event"
+            "name": "admire_item_started_event",
+            "description": "开始欣赏物品（AI翻译，仅供参考）"
         },
         {
-            "name": "admire_item_stopped_event"
+            "name": "admire_item_stopped_event",
+            "description": "停止欣赏物品（AI翻译，仅供参考）"
         },
         {
-            "name": "ageable_grow_up"
+            "name": "ageable_grow_up",
+            "description": "成长为成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "attack_cooldown_complete_event"
+            "name": "attack_cooldown_complete_event",
+            "description": "攻击冷却完成（AI翻译，仅供参考）"
         },
         {
-            "name": "attacked"
+            "name": "attacked",
+            "description": "受到攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "be_sheared"
+            "name": "be_sheared",
+            "description": "受到剪切（AI翻译，仅供参考）"
         },
         {
-            "name": "become_angry"
+            "name": "become_angry",
+            "description": "变为愤怒（AI翻译，仅供参考）"
         },
         {
-            "name": "become_angry_event"
+            "name": "become_angry_event",
+            "description": "变为愤怒（AI翻译，仅供参考）"
         },
         {
-            "name": "become_calm_event"
+            "name": "become_calm_event",
+            "description": "变为平静（AI翻译，仅供参考）"
         },
         {
-            "name": "become_cow"
+            "name": "become_cow",
+            "description": "变为牛（AI翻译，仅供参考）"
         },
         {
-            "name": "become_pregnant"
+            "name": "become_pregnant",
+            "description": "变为怀孕（AI翻译，仅供参考）"
         },
         {
-            "name": "become_stray_event"
+            "name": "become_stray_event",
+            "description": "变为流浪者（AI翻译，仅供参考）"
         },
         {
-            "name": "become_witch"
+            "name": "become_witch",
+            "description": "变为女巫（AI翻译，仅供参考）"
         },
         {
-            "name": "become_zombie"
+            "name": "become_zombie",
+            "description": "变为僵尸（AI翻译，仅供参考）"
         },
         {
-            "name": "become_zombie_event"
+            "name": "become_zombie_event",
+            "description": "变为僵尸（AI翻译，仅供参考）"
         },
         {
-            "name": "calmed_down"
+            "name": "calmed_down",
+            "description": "恢复平静（AI翻译，仅供参考）"
         },
         {
-            "name": "change_to_skeleton"
+            "name": "change_to_skeleton",
+            "description": "变为骷髅（AI翻译，仅供参考）"
         },
         {
-            "name": "collected_nectar"
+            "name": "collected_nectar",
+            "description": "已采集花蜜（AI翻译，仅供参考）"
         },
         {
-            "name": "countdown_to_perish_event"
+            "name": "countdown_to_perish_event",
+            "description": "进入消亡倒计时（AI翻译，仅供参考）"
         },
         {
-            "name": "dried_out"
+            "name": "dried_out",
+            "description": "脱水（AI翻译，仅供参考）"
         },
         {
-            "name": "enter_water"
+            "name": "enter_water",
+            "description": "进入水（AI翻译，仅供参考）"
         },
         {
-            "name": "escaped_event"
+            "name": "escaped_event",
+            "description": "已逃离（AI翻译，仅供参考）"
         },
         {
-            "name": "fed_open_eyeblossom"
+            "name": "fed_open_eyeblossom",
+            "description": "被喂食张开的眼眸花（AI翻译，仅供参考）"
         },
         {
-            "name": "fed_wither_rose"
+            "name": "fed_wither_rose",
+            "description": "被喂食凋灵玫瑰（AI翻译，仅供参考）"
         },
         {
-            "name": "find_flower_timeout"
+            "name": "find_flower_timeout",
+            "description": "寻找花朵超时（AI翻译，仅供参考）"
         },
         {
-            "name": "find_hive_event"
+            "name": "find_hive_event",
+            "description": "寻找蜂巢（AI翻译，仅供参考）"
         },
         {
-            "name": "find_hive_timeout"
+            "name": "find_hive_timeout",
+            "description": "寻找蜂巢超时（AI翻译，仅供参考）"
         },
         {
-            "name": "from_egg"
+            "name": "from_egg",
+            "description": "来自鸡蛋（AI翻译，仅供参考）"
         },
         {
-            "name": "from_explosion"
+            "name": "from_explosion",
+            "description": "来自爆炸（AI翻译，仅供参考）"
         },
         {
-            "name": "from_village"
+            "name": "from_village",
+            "description": "来自村庄（AI翻译，仅供参考）"
         },
         {
-            "name": "go_back_to_spawn_failed"
+            "name": "go_back_to_spawn_failed",
+            "description": "返回生成点失败（AI翻译，仅供参考）"
         },
         {
-            "name": "got_in_powder_snow"
+            "name": "got_in_powder_snow",
+            "description": "进入细雪（AI翻译，仅供参考）"
         },
         {
-            "name": "got_out_of_powder_snow"
+            "name": "got_out_of_powder_snow",
+            "description": "离开细雪（AI翻译，仅供参考）"
         },
         {
-            "name": "grow_up"
+            "name": "grow_up",
+            "description": "长大（AI翻译，仅供参考）"
         },
         {
-            "name": "hive_destroyed"
+            "name": "hive_destroyed",
+            "description": "蜂巢被破坏（AI翻译，仅供参考）"
         },
         {
-            "name": "important_block_destroyed_event"
+            "name": "important_block_destroyed_event",
+            "description": "重要方块被破坏（AI翻译，仅供参考）"
         },
         {
-            "name": "in_desert"
+            "name": "in_desert",
+            "description": "位于沙漠（AI翻译，仅供参考）"
         },
         {
-            "name": "in_snow"
+            "name": "in_snow",
+            "description": "位于雪中（AI翻译，仅供参考）"
         },
         {
-            "name": "killed_enemy_event"
+            "name": "killed_enemy_event",
+            "description": "击杀敌人（AI翻译，仅供参考）"
         },
         {
-            "name": "laid_egg"
+            "name": "laid_egg",
+            "description": "产卵（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:add_attributes"
+            "name": "minecraft:add_attributes",
+            "description": "添加属性（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:add_biome_and_skin"
+            "name": "minecraft:add_biome_and_skin",
+            "description": "设置生物群系和皮肤（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:add_can_ride"
+            "name": "minecraft:add_can_ride",
+            "description": "设为可骑乘（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:add_damage_timer"
+            "name": "minecraft:add_damage_timer",
+            "description": "启动伤害计时器（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:add_periodic_damage"
+            "name": "minecraft:add_periodic_damage",
+            "description": "启用周期性伤害（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ageable_grow_up"
+            "name": "minecraft:ageable_grow_up",
+            "description": "成长为成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ageable_set_baby"
+            "name": "minecraft:ageable_set_baby",
+            "description": "切换为幼年状态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:all_riders_dismounted"
+            "name": "minecraft:all_riders_dismounted",
+            "description": "所有骑乘者已离开（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ambient_night"
+            "name": "minecraft:ambient_night",
+            "description": "环境夜间（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ambient_normal"
+            "name": "minecraft:ambient_normal",
+            "description": "环境普通（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ambient_sleep"
+            "name": "minecraft:ambient_sleep",
+            "description": "环境睡眠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:as_adult"
+            "name": "minecraft:as_adult",
+            "description": "切换为成年形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:as_baby"
+            "name": "minecraft:as_baby",
+            "description": "切换为幼年形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:as_baby_jockey"
+            "name": "minecraft:as_baby_jockey",
+            "description": "切换为幼年骑士形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:as_ranged_adult"
+            "name": "minecraft:as_ranged_adult",
+            "description": "切换为成年远程形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:as_rider"
+            "name": "minecraft:as_ranged_baby",
+            "description": "切换为幼年远程形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_allium"
+            "name": "minecraft:as_ranged_baby_jockey",
+            "description": "切换为幼年远程骑士形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_bluet"
+            "name": "minecraft:as_rider",
+            "description": "切换为骑乘者（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_closed_eyeblossom"
+            "name": "minecraft:ate_allium",
+            "description": "吃下绒球葱（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_cornflower"
+            "name": "minecraft:ate_bluet",
+            "description": "吃下蓝花萤石草（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_daisy"
+            "name": "minecraft:ate_closed_eyeblossom",
+            "description": "吃下闭合的眼眸花（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_dandelion"
+            "name": "minecraft:ate_cornflower",
+            "description": "吃下矢车菊（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_lily"
+            "name": "minecraft:ate_daisy",
+            "description": "吃下滨菊（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_open_eyeblossom"
+            "name": "minecraft:ate_dandelion",
+            "description": "吃下蒲公英（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_orchid"
+            "name": "minecraft:ate_lily",
+            "description": "吃下铃兰（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_poppy"
+            "name": "minecraft:ate_open_eyeblossom",
+            "description": "吃下张开的眼眸花（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_rose"
+            "name": "minecraft:ate_orchid",
+            "description": "吃下兰花（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_torchflower"
+            "name": "minecraft:ate_poppy",
+            "description": "吃下虞美人（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ate_tulip"
+            "name": "minecraft:ate_rose",
+            "description": "吃下玫瑰（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:baby_on_calm"
+            "name": "minecraft:ate_torchflower",
+            "description": "吃下火把花（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_aggressive"
+            "name": "minecraft:ate_tulip",
+            "description": "吃下郁金香（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_aggro"
+            "name": "minecraft:baby_on_calm",
+            "description": "幼年个体恢复平静（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_anenonme"
+            "name": "minecraft:become_aggressive",
+            "description": "变为有攻击性（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_angry"
+            "name": "minecraft:become_aggro",
+            "description": "变为主动攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_armorable"
+            "name": "minecraft:become_anenonme",
+            "description": "变为海葵鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_armorer"
+            "name": "minecraft:become_angry",
+            "description": "变为愤怒（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_black_tang"
+            "name": "minecraft:become_armorable",
+            "description": "变为可装备护甲（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_blue_dory"
+            "name": "minecraft:become_armorer",
+            "description": "变为盔甲匠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_brown"
+            "name": "minecraft:become_black_tang",
+            "description": "变为黑刺尾鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_brown_adult"
+            "name": "minecraft:become_blue_dory",
+            "description": "变为拟刺尾鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_butcher"
+            "name": "minecraft:become_bouncy",
+            "description": "变为高弹性（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_butterfly_fish"
+            "name": "minecraft:become_brown",
+            "description": "变为棕色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_calm"
+            "name": "minecraft:become_brown_adult",
+            "description": "切换为棕色成年形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_cartographer"
+            "name": "minecraft:become_butcher",
+            "description": "变为屠夫（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_cc_betta"
+            "name": "minecraft:become_butterfly_fish",
+            "description": "变为蝶鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_charged"
+            "name": "minecraft:become_calm",
+            "description": "变为平静（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_cichlid"
+            "name": "minecraft:become_cartographer",
+            "description": "变为制图师（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_cleric"
+            "name": "minecraft:become_cc_betta",
+            "description": "变为五彩搏鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_clownfish"
+            "name": "minecraft:become_charged",
+            "description": "变为充能（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_dog_fish"
+            "name": "minecraft:become_cichlid",
+            "description": "变为慈鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_e_red_snapper"
+            "name": "minecraft:become_cleric",
+            "description": "变为牧师（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_farmer"
+            "name": "minecraft:become_clownfish",
+            "description": "变为小丑鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_fisherman"
+            "name": "minecraft:become_dog_fish",
+            "description": "变为拟雀鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_fletcher"
+            "name": "minecraft:become_e_red_snapper",
+            "description": "变为川纹笛鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_goat_fish"
+            "name": "minecraft:become_explosive",
+            "description": "变为爆炸性（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_hostile"
+            "name": "minecraft:become_farmer",
+            "description": "变为农民（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_immobile"
+            "name": "minecraft:become_fast_flat",
+            "description": "切换为快速扁平形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_leatherworker"
+            "name": "minecraft:become_fast_sliding",
+            "description": "切换为快速滑行形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_librarian"
+            "name": "minecraft:become_fisherman",
+            "description": "变为渔夫（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_mason"
+            "name": "minecraft:become_fletcher",
+            "description": "变为制箭师（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_mobile"
+            "name": "minecraft:become_goat_fish",
+            "description": "变为拟羊鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_moorish_idol"
+            "name": "minecraft:become_high_resistance",
+            "description": "切换为高抗性形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_neutral"
+            "name": "minecraft:become_hostile",
+            "description": "变为敌对（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_ornate_butterfly"
+            "name": "minecraft:become_hot",
+            "description": "变为炎热（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_parrot_fish"
+            "name": "minecraft:become_immobile",
+            "description": "变为无法移动（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_pregnant"
+            "name": "minecraft:become_leatherworker",
+            "description": "变为皮匠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_queen_angel_fish"
+            "name": "minecraft:become_librarian",
+            "description": "变为图书管理员（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_red"
+            "name": "minecraft:become_light",
+            "description": "变为光照（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_red_adult"
+            "name": "minecraft:become_mason",
+            "description": "变为石匠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_red_cichlid"
+            "name": "minecraft:become_mobile",
+            "description": "变为可移动（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_red_lipped_benny"
+            "name": "minecraft:become_moorish_idol",
+            "description": "变为镰鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_red_snapper"
+            "name": "minecraft:become_neutral",
+            "description": "变为中立（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_scared"
+            "name": "minecraft:become_ornate_butterfly",
+            "description": "变为华丽蝴蝶鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_sheperd"
+            "name": "minecraft:become_parrot_fish",
+            "description": "变为鹦嘴鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_statue"
+            "name": "minecraft:become_pregnant",
+            "description": "变为怀孕（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_stunned"
+            "name": "minecraft:become_queen_angel_fish",
+            "description": "变为额斑刺蝶鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_threadfin"
+            "name": "minecraft:become_red",
+            "description": "变为红色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_tomato_clown"
+            "name": "minecraft:become_red_adult",
+            "description": "切换为红色成年形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_toolsmith"
+            "name": "minecraft:become_red_cichlid",
+            "description": "变为红慈鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_triggerfish"
+            "name": "minecraft:become_red_lipped_benny",
+            "description": "变为红唇鳚鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_unskilled"
+            "name": "minecraft:become_red_snapper",
+            "description": "变为红边笛鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_weaponsmith"
+            "name": "minecraft:become_regular",
+            "description": "变为普通（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_yellow_tail_parrot"
+            "name": "minecraft:become_scared",
+            "description": "变为受惊（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:become_yellow_tang"
+            "name": "minecraft:become_sheperd",
+            "description": "变为牧羊人（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:begin_oxidizing"
+            "name": "minecraft:become_slow_bouncy",
+            "description": "切换为慢速弹跳形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:born_default"
+            "name": "minecraft:become_slow_flat",
+            "description": "切换为慢速扁平形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:born_screamer"
+            "name": "minecraft:become_slow_sliding",
+            "description": "切换为慢速滑行形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:calm"
+            "name": "minecraft:become_statue",
+            "description": "变为雕像（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:camel_husk_saddled"
+            "name": "minecraft:become_sticky",
+            "description": "变为黏性（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:camel_husk_unsaddled"
+            "name": "minecraft:become_stunned",
+            "description": "变为眩晕（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:camel_saddled"
+            "name": "minecraft:become_threadfin",
+            "description": "变为马鲅（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:camel_unsaddled"
+            "name": "minecraft:become_tomato_clown",
+            "description": "变为白条双锯鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cat_gifted_owner"
+            "name": "minecraft:become_toolsmith",
+            "description": "变为工具匠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:clear_add_bad_omen"
+            "name": "minecraft:become_triggerfish",
+            "description": "变为鳞鲀（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:clear_add_raid_omen"
+            "name": "minecraft:become_unskilled",
+            "description": "变为不熟练的村民（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cold_color"
+            "name": "minecraft:become_weaponsmith",
+            "description": "变为武器匠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:command_block_activate"
+            "name": "minecraft:become_yellow_tail_parrot",
+            "description": "变为黄尾鹦嘴鱼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:command_block_deactivate"
+            "name": "minecraft:become_yellow_tang",
+            "description": "变为黄刺尾鲷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:convert_to_drowned"
+            "name": "minecraft:begin_oxidizing",
+            "description": "开始氧化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:convert_to_zombie"
+            "name": "minecraft:born_default",
+            "description": "出生默认（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crumble"
+            "name": "minecraft:born_screamer",
+            "description": "出生尖叫型（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crumble_and_notify_creaking_heart"
+            "name": "minecraft:calm",
+            "description": "平静（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crystal_explode"
+            "name": "minecraft:camel_husk_saddled",
+            "description": "骆驼尸壳：装备鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:damaged_by_entity"
+            "name": "minecraft:camel_husk_unsaddled",
+            "description": "骆驼尸壳：卸下鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:damaged_by_player"
+            "name": "minecraft:camel_saddled",
+            "description": "骆驼：装备鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:defend_wandering_trader"
+            "name": "minecraft:camel_unsaddled",
+            "description": "骆驼：卸下鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:donkey_saddled"
+            "name": "minecraft:cat_gifted_owner",
+            "description": "猫已给主人送礼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:donkey_unsaddled"
+            "name": "minecraft:clear_add_bad_omen",
+            "description": "清除添加不祥之兆的状态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:dried_out"
+            "name": "minecraft:clear_add_raid_omen",
+            "description": "清除添加袭击之兆的状态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:emerged"
+            "name": "minecraft:cold_color",
+            "description": "寒冷颜色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:end_roar"
+            "name": "minecraft:command_block_activate",
+            "description": "命令方块激活（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entered_bubble_column_down"
+            "name": "minecraft:command_block_deactivate",
+            "description": "命令方块停用（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entered_bubble_column_up"
+            "name": "minecraft:convert_to_drowned",
+            "description": "转化为溺尸（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_born"
+            "name": "minecraft:convert_to_zombie",
+            "description": "转化为僵尸（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_born_wild"
+            "name": "minecraft:crumble",
+            "description": "崩解（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_spawned"
+            "name": "minecraft:crumble_and_notify_creaking_heart",
+            "description": "崩解并通知嘎枝之心（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_spawned_by_creaking_heart"
+            "name": "minecraft:crystal_explode",
+            "description": "水晶爆炸（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_spawned_with_biome_specific_jockey"
+            "name": "minecraft:damaged_by_entity",
+            "description": "受到实体伤害（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_spawned_with_default_jockey"
+            "name": "minecraft:damaged_by_player",
+            "description": "受到玩家伤害（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:entity_transformed"
+            "name": "minecraft:defend_wandering_trader",
+            "description": "保护流浪商人（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:exited_bubble_column"
+            "name": "minecraft:donkey_saddled",
+            "description": "驴：装备鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:exited_disturbed_hive"
+            "name": "minecraft:donkey_unsaddled",
+            "description": "驴：卸下鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:exited_hive"
+            "name": "minecraft:dried_out",
+            "description": "脱水（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:exited_hive_on_fire"
+            "name": "minecraft:emerged",
+            "description": "已钻出（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:explode"
+            "name": "minecraft:end_roar",
+            "description": "结束咆哮（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:flowerless"
+            "name": "minecraft:entered_bubble_column_down",
+            "description": "进入向下的气泡柱（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fox_configure_day"
+            "name": "minecraft:entered_bubble_column_up",
+            "description": "进入向上的气泡柱（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fox_configure_defending"
+            "name": "minecraft:entity_born",
+            "description": "实体出生（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fox_configure_docile_day"
+            "name": "minecraft:entity_born_wild",
+            "description": "野生个体出生（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fox_configure_docile_night"
+            "name": "minecraft:entity_spawned",
+            "description": "实体生成（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fox_configure_night"
+            "name": "minecraft:entity_spawned_by_creaking_heart",
+            "description": "由嘎枝之心生成（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fox_configure_thunderstorm"
+            "name": "minecraft:entity_spawned_with_biome_specific_jockey",
+            "description": "生成并搭配对应生物群系的骑士（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_full_puff"
+            "name": "minecraft:entity_spawned_with_default_jockey",
+            "description": "生成并搭配默认骑士（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_player"
+            "name": "minecraft:entity_transformed",
+            "description": "实体完成转化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_player_default"
+            "name": "minecraft:exited_bubble_column",
+            "description": "离开气泡柱（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_player_exposed"
+            "name": "minecraft:exited_disturbed_hive",
+            "description": "离开受惊扰的蜂巢（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_player_oxidized"
+            "name": "minecraft:exited_hive",
+            "description": "离开蜂巢（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_player_spawned"
+            "name": "minecraft:exited_hive_on_fire",
+            "description": "从火的蜂巢离开（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_player_weathered"
+            "name": "minecraft:explode",
+            "description": "爆炸（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_serialized_entity"
+            "name": "minecraft:flowerless",
+            "description": "未找到花（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_village"
+            "name": "minecraft:fox_configure_day",
+            "description": "设置狐狸的白天行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:from_wandering_trader"
+            "name": "minecraft:fox_configure_defending",
+            "description": "设置狐狸的防御行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:gain_bad_omen"
+            "name": "minecraft:fox_configure_docile_day",
+            "description": "设置温顺狐狸的白天行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:gain_raid_omen"
+            "name": "minecraft:fox_configure_docile_night",
+            "description": "设置温顺狐狸的夜间行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:go_lay_egg"
+            "name": "minecraft:fox_configure_night",
+            "description": "设置狐狸的夜间行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:has_target"
+            "name": "minecraft:fox_configure_thunderstorm",
+            "description": "设置狐狸的雷暴行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hatch_cold"
+            "name": "minecraft:from_full_puff",
+            "description": "从完全鼓胀状态恢复（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hatch_warm"
+            "name": "minecraft:from_player",
+            "description": "来自玩家（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hive_full"
+            "name": "minecraft:from_player_default",
+            "description": "来自玩家默认（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hopper_activate"
+            "name": "minecraft:from_player_exposed",
+            "description": "来自玩家斑驳（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hopper_deactivate"
+            "name": "minecraft:from_player_oxidized",
+            "description": "来自玩家氧化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:horse_saddled"
+            "name": "minecraft:from_player_spawned",
+            "description": "由玩家生成（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:horse_unsaddled"
+            "name": "minecraft:from_player_weathered",
+            "description": "来自玩家锈蚀（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hostile_dismounted"
+            "name": "minecraft:from_serialized_entity",
+            "description": "从序列化数据恢复实体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hostile_mounted"
+            "name": "minecraft:from_village",
+            "description": "来自村庄（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:increase_max_health"
+            "name": "minecraft:from_wandering_trader",
+            "description": "来自流浪商人（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:increment_swaying_ticks"
+            "name": "minecraft:gain_bad_omen",
+            "description": "获得不祥之兆（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:join_caravan"
+            "name": "minecraft:gain_raid_omen",
+            "description": "获得袭击之兆（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:laid_egg"
+            "name": "minecraft:go_lay_egg",
+            "description": "前往产卵（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:leave_caravan"
+            "name": "minecraft:has_target",
+            "description": "已锁定目标（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lost_target"
+            "name": "minecraft:hatch_cold",
+            "description": "孵化寒冷（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mad_at_wolf"
+            "name": "minecraft:hatch_warm",
+            "description": "孵化温暖（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_black"
+            "name": "minecraft:hive_full",
+            "description": "蜂巢已满（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_brown"
+            "name": "minecraft:hopper_activate",
+            "description": "漏斗激活（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_chestnut"
+            "name": "minecraft:hopper_deactivate",
+            "description": "漏斗停用（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_creamy"
+            "name": "minecraft:horse_saddled",
+            "description": "马：装备鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_darkbrown"
+            "name": "minecraft:horse_unsaddled",
+            "description": "马：卸下鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_gray"
+            "name": "minecraft:hostile_dismounted",
+            "description": "敌对已下坐骑（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:make_white"
+            "name": "minecraft:hostile_mounted",
+            "description": "敌对已骑乘（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:maximum_oxidation"
+            "name": "minecraft:increase_max_health",
+            "description": "提高生命值上限（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:melee_mode"
+            "name": "minecraft:increment_swaying_ticks",
+            "description": "增加摇摆计时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mule_saddled"
+            "name": "minecraft:join_caravan",
+            "description": "加入羊驼商队（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mule_unsaddled"
+            "name": "minecraft:laid_egg",
+            "description": "产卵（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:navigation_off_land"
+            "name": "minecraft:leave_caravan",
+            "description": "离开羊驼商队（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:navigation_on_land"
+            "name": "minecraft:lost_target",
+            "description": "失去目标（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:no_threat_detected"
+            "name": "minecraft:mad_at_wolf",
+            "description": "对狼发怒（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_anger"
+            "name": "minecraft:make_black",
+            "description": "设为黑色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_calm"
+            "name": "minecraft:make_brown",
+            "description": "设为棕色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_chest"
+            "name": "minecraft:make_chestnut",
+            "description": "设为栗色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_deflate"
+            "name": "minecraft:make_creamy",
+            "description": "设为奶油色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_dismount"
+            "name": "minecraft:make_darkbrown",
+            "description": "设为深棕色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_drowned_dismount"
+            "name": "minecraft:make_gray",
+            "description": "设为灰色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_drowned_mount"
+            "name": "minecraft:make_white",
+            "description": "设为白色（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_eat_block"
+            "name": "minecraft:maximum_oxidation",
+            "description": "达到最高氧化程度（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_full_puff"
+            "name": "minecraft:melee_mode",
+            "description": "启用近战模式（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_half_puff"
+            "name": "minecraft:mule_saddled",
+            "description": "骡：装备鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_harnessed"
+            "name": "minecraft:mule_unsaddled",
+            "description": "骡：卸下鞍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_hurt_event"
+            "name": "minecraft:navigation_off_land",
+            "description": "切换为离岸寻路（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_instant_prime"
+            "name": "minecraft:navigation_on_land",
+            "description": "切换为陆上寻路（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_leash"
+            "name": "minecraft:no_threat_detected",
+            "description": "未检测到威胁（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_mount"
+            "name": "minecraft:on_anger",
+            "description": "愤怒时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_normal_puff"
+            "name": "minecraft:on_armor_equip",
+            "description": "装备盔甲时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_not_riding_player"
+            "name": "minecraft:on_block_absorbed",
+            "description": "吸收方块时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_passenger_dismount"
+            "name": "minecraft:on_block_ejected",
+            "description": "弹出方块时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_passenger_mount"
+            "name": "minecraft:on_calm",
+            "description": "平静时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_player_dismount"
+            "name": "minecraft:on_chest",
+            "description": "箱子时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_player_mount"
+            "name": "minecraft:on_deflate",
+            "description": "缩回身体时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_prime"
+            "name": "minecraft:on_dismount",
+            "description": "下坐骑时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_riding_player"
+            "name": "minecraft:on_drowned_dismount",
+            "description": "溺尸下坐骑时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_saddled"
+            "name": "minecraft:on_drowned_mount",
+            "description": "溺尸骑上时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_saddled_in_water"
+            "name": "minecraft:on_eat_block",
+            "description": "进食方块时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_saddled_out_of_water"
+            "name": "minecraft:on_full_puff",
+            "description": "完全鼓起身体时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_scared"
+            "name": "minecraft:on_gain_target",
+            "description": "获得目标时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_sheared"
+            "name": "minecraft:on_half_puff",
+            "description": "部分鼓起身体时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_start_riding_camel_husk"
+            "name": "minecraft:on_harnessed",
+            "description": "装上挽具时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_start_riding_zombie_horse"
+            "name": "minecraft:on_hurt_event",
+            "description": "受伤时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_stop_riding_camel_husk"
+            "name": "minecraft:on_instant_prime",
+            "description": "立即引燃时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_stop_riding_zombie_horse"
+            "name": "minecraft:on_leash",
+            "description": "系上拴绳时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_stop_tempting"
+            "name": "minecraft:on_lose_target",
+            "description": "失去目标时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_take_flower"
+            "name": "minecraft:on_mount",
+            "description": "骑上时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_tame"
+            "name": "minecraft:on_normal_puff",
+            "description": "恢复正常体形时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_target_start_looking"
+            "name": "minecraft:on_not_riding_player",
+            "description": "未骑乘玩家时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_target_stop_looking"
+            "name": "minecraft:on_passenger_dismount",
+            "description": "乘客离开时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_trust"
+            "name": "minecraft:on_passenger_mount",
+            "description": "乘客骑上时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_unharnessed"
+            "name": "minecraft:on_pickup_timeout",
+            "description": "拾取超时时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_unleash"
+            "name": "minecraft:on_player_dismount",
+            "description": "玩家下坐骑时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_unleashed"
+            "name": "minecraft:on_player_mount",
+            "description": "玩家骑上时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:on_unsaddled"
+            "name": "minecraft:on_prime",
+            "description": "引燃时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:oxidize_copper"
+            "name": "minecraft:on_riding_player",
+            "description": "骑乘玩家时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:panda_aggressive"
+            "name": "minecraft:on_saddled",
+            "description": "装备鞍时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:panda_brown"
+            "name": "minecraft:on_saddled_in_water",
+            "description": "装备鞍入水时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:panda_lazy"
+            "name": "minecraft:on_saddled_out_of_water",
+            "description": "装备鞍离开水面时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:panda_playful"
+            "name": "minecraft:on_scared",
+            "description": "受惊时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:panda_weak"
+            "name": "minecraft:on_sheared",
+            "description": "已被剪毛时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:panda_worried"
+            "name": "minecraft:on_start_riding_camel_husk",
+            "description": "开始骑乘骆驼尸壳时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pet_slept_with_owner"
+            "name": "minecraft:on_start_riding_zombie_horse",
+            "description": "开始骑乘僵尸马时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:promote_to_illager_captain"
+            "name": "minecraft:on_stop_riding_camel_husk",
+            "description": "停止骑乘骆驼尸壳时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:promote_to_patrol_captain"
+            "name": "minecraft:on_stop_riding_zombie_horse",
+            "description": "停止骑乘僵尸马时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:raid_expired"
+            "name": "minecraft:on_stop_tempting",
+            "description": "停止受物品引诱时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:randomize_sound_variant"
+            "name": "minecraft:on_take_flower",
+            "description": "取花时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ranged_mode"
+            "name": "minecraft:on_tame",
+            "description": "已驯服时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:remove_oxidation_layer"
+            "name": "minecraft:on_target_start_looking",
+            "description": "目标开始注视时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:remove_persistence"
+            "name": "minecraft:on_target_stop_looking",
+            "description": "目标停止注视时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:remove_raid_trigger"
+            "name": "minecraft:on_trust",
+            "description": "信任时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:reset_swaying_ticks"
+            "name": "minecraft:on_unharnessed",
+            "description": "卸下挽具时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:restart_oxidation_timer"
+            "name": "minecraft:on_unleash",
+            "description": "解开拴绳时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:resupply_trades"
+            "name": "minecraft:on_unleashed",
+            "description": "解开拴绳时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:rider_mounted"
+            "name": "minecraft:on_unsaddled",
+            "description": "卸下鞍时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:roll_up"
+            "name": "minecraft:oxidize_copper",
+            "description": "使铜氧化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_bed_villager"
+            "name": "minecraft:panda_aggressive",
+            "description": "熊猫变种（有攻击性）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_gather_villager"
+            "name": "minecraft:panda_brown",
+            "description": "熊猫变种（棕色）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_home_villager"
+            "name": "minecraft:panda_lazy",
+            "description": "熊猫变种（懒惰）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_play_villager"
+            "name": "minecraft:panda_playful",
+            "description": "熊猫变种（好动）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_wander_villager"
+            "name": "minecraft:panda_weak",
+            "description": "熊猫变种（虚弱）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_work_farmer"
+            "name": "minecraft:panda_worried",
+            "description": "熊猫变种（忧虑）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_work_fisher"
+            "name": "minecraft:pet_slept_with_owner",
+            "description": "宠物与主人一同入睡（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_work_librarian"
+            "name": "minecraft:promote_to_illager_captain",
+            "description": "晋升为袭击队长（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:schedule_work_pro_villager"
+            "name": "minecraft:promote_to_patrol_captain",
+            "description": "晋升为巡逻队队长（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scheduled"
+            "name": "minecraft:raid_expired",
+            "description": "袭击结束（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:serialize_entity_succeeded"
+            "name": "minecraft:randomize_sound_variant",
+            "description": "随机选取音效变种（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:set_trap"
+            "name": "minecraft:ranged_mode",
+            "description": "远程模式（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sink"
+            "name": "minecraft:remove_oxidation_layer",
+            "description": "去除一层氧化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_adult"
+            "name": "minecraft:remove_persistence",
+            "description": "移除持久保留（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_adult_with_rider"
+            "name": "minecraft:remove_raid_trigger",
+            "description": "移除袭击触发状态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_armorer"
+            "name": "minecraft:reset_swaying_ticks",
+            "description": "重置摇摆计时（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_as_illager_captain"
+            "name": "minecraft:restart_oxidation_timer",
+            "description": "重启氧化计时器（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_as_patrol_follower"
+            "name": "minecraft:resupply_trades",
+            "description": "补充交易库存（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_as_rider"
+            "name": "minecraft:rider_mounted",
+            "description": "骑乘者已骑乘（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_as_strider_jockey"
+            "name": "minecraft:roll_up",
+            "description": "蜷缩（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_baby"
+            "name": "minecraft:schedule_bed_villager",
+            "description": "安排村民睡觉（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_baby_strider_jockey"
+            "name": "minecraft:schedule_gather_villager",
+            "description": "安排村民集合（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_butcher"
+            "name": "minecraft:schedule_home_villager",
+            "description": "安排村民回家（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_cleric"
+            "name": "minecraft:schedule_play_villager",
+            "description": "安排村民玩耍（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_cold"
+            "name": "minecraft:schedule_wander_villager",
+            "description": "安排村民闲逛（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_emerging"
+            "name": "minecraft:schedule_work_farmer",
+            "description": "安排农民工作（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_farmer"
+            "name": "minecraft:schedule_work_fisher",
+            "description": "安排渔夫工作（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_for_raid"
+            "name": "minecraft:schedule_work_librarian",
+            "description": "安排图书管理员工作（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_for_raid_with_evoker_rider"
+            "name": "minecraft:schedule_work_pro_villager",
+            "description": "安排有职业的村民工作（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_for_raid_with_pillager_rider"
+            "name": "minecraft:scheduled",
+            "description": "已安排（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_from_village"
+            "name": "minecraft:serialize_entity_succeeded",
+            "description": "实体序列化成功（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_librarian"
+            "name": "minecraft:set_trap",
+            "description": "设置陷阱（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_midnight_cat"
+            "name": "minecraft:sink",
+            "description": "下沉（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_skilled_adult"
+            "name": "minecraft:spawn_adult",
+            "description": "生成成年形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_tame_adult"
+            "name": "minecraft:spawn_adult_with_rider",
+            "description": "生成携带骑乘者的成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_tame_baby"
+            "name": "minecraft:spawn_armorer",
+            "description": "生成盔甲匠（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_temperate"
+            "name": "minecraft:spawn_as_illager_captain",
+            "description": "生成袭击队长（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_warm"
+            "name": "minecraft:spawn_as_patrol_follower",
+            "description": "生成巡逻队队员（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_adult"
+            "name": "minecraft:spawn_as_rider",
+            "description": "生成骑乘者（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_ashen"
+            "name": "minecraft:spawn_as_strider_jockey",
+            "description": "生成作为炽足兽骑士（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_baby"
+            "name": "minecraft:spawn_baby",
+            "description": "生成幼年形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_baby_or_adult"
+            "name": "minecraft:spawn_baby_strider_jockey",
+            "description": "生成幼年炽足兽骑士（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_black"
+            "name": "minecraft:spawn_butcher",
+            "description": "生成屠夫（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_chestnut"
+            "name": "minecraft:spawn_cleric",
+            "description": "生成牧师（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_pale"
+            "name": "minecraft:spawn_cold",
+            "description": "生成寒冷形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_rusty"
+            "name": "minecraft:spawn_emerging",
+            "description": "生成正在钻出（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_snowy"
+            "name": "minecraft:spawn_farmer",
+            "description": "生成农民（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_spotted"
+            "name": "minecraft:spawn_for_raid",
+            "description": "为袭击生成（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_striped"
+            "name": "minecraft:spawn_for_raid_with_evoker_rider",
+            "description": "为袭击生成并搭载唤魔者（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_wild_woods"
+            "name": "minecraft:spawn_for_raid_with_pillager_rider",
+            "description": "为袭击生成并搭载掠夺者（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_with_pillager_captain_rider"
+            "name": "minecraft:spawn_from_village",
+            "description": "生成来自村庄（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_with_pillager_rider"
+            "name": "minecraft:spawn_librarian",
+            "description": "生成图书管理员（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_with_rider"
+            "name": "minecraft:spawn_medium",
+            "description": "生成中型形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_with_vindicator_captain_rider"
+            "name": "minecraft:spawn_midnight_cat",
+            "description": "生成午夜猫（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spawn_with_vindicator_rider"
+            "name": "minecraft:spawn_skilled_adult",
+            "description": "生成有职业的成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spring_trap"
+            "name": "minecraft:spawn_small",
+            "description": "生成小型形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_celebrating"
+            "name": "minecraft:spawn_tame",
+            "description": "生成已驯服（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_charge"
+            "name": "minecraft:spawn_tame_adult",
+            "description": "生成已驯服的成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_death"
+            "name": "minecraft:spawn_tame_baby",
+            "description": "生成已驯服的幼年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_despawn"
+            "name": "minecraft:spawn_temperate",
+            "description": "生成温带形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_dryingout"
+            "name": "minecraft:spawn_warm",
+            "description": "生成温暖形态（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_exploding"
+            "name": "minecraft:spawn_wild",
+            "description": "生成野生（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_exploding_forced"
+            "name": "minecraft:spawn_wild_adult",
+            "description": "生成野生成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_fly"
+            "name": "minecraft:spawn_wild_ashen",
+            "description": "生成野生灰狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_full_puff"
+            "name": "minecraft:spawn_wild_baby",
+            "description": "生成野生幼年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_half_puff"
+            "name": "minecraft:spawn_wild_baby_or_adult",
+            "description": "生成野生幼年或成年个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_johnny"
+            "name": "minecraft:spawn_wild_black",
+            "description": "生成野生黑狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_land"
+            "name": "minecraft:spawn_wild_chestnut",
+            "description": "生成野生栗色狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_peeking"
+            "name": "minecraft:spawn_wild_pale",
+            "description": "生成野生苍狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_playing_idle_ground_sound"
+            "name": "minecraft:spawn_wild_rusty",
+            "description": "生成野生赭红狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_roar"
+            "name": "minecraft:spawn_wild_snowy",
+            "description": "生成野生雪狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_sitting"
+            "name": "minecraft:spawn_wild_spotted",
+            "description": "生成野生斑点狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_transforming"
+            "name": "minecraft:spawn_wild_striped",
+            "description": "生成野生条纹狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_twitching"
+            "name": "minecraft:spawn_wild_woods",
+            "description": "生成野生森林狼（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:start_unrolling"
+            "name": "minecraft:spawn_with_pillager_captain_rider",
+            "description": "生成并搭载掠夺者队长（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:started_riding"
+            "name": "minecraft:spawn_with_pillager_rider",
+            "description": "生成带有掠夺者骑乘者（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_aggro"
+            "name": "minecraft:spawn_with_rider",
+            "description": "生成携带骑乘者的个体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_celebrating"
+            "name": "minecraft:spawn_with_vindicator_captain_rider",
+            "description": "生成并搭载卫道士队长（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_charge"
+            "name": "minecraft:spawn_with_vindicator_rider",
+            "description": "生成带有卫道士骑乘者（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_dryingout"
+            "name": "minecraft:spring_trap",
+            "description": "触发陷阱（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_exploding"
+            "name": "minecraft:start_celebrating",
+            "description": "开始庆祝（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_johnny"
+            "name": "minecraft:start_charge",
+            "description": "开始蓄力（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_peeking"
+            "name": "minecraft:start_death",
+            "description": "开始死亡（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_playing_idle_ground_sound"
+            "name": "minecraft:start_despawn",
+            "description": "开始消失（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_sitting"
+            "name": "minecraft:start_dryingout",
+            "description": "开始脱水（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stop_transforming"
+            "name": "minecraft:start_exploding",
+            "description": "开始引爆（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stopped_riding"
+            "name": "minecraft:start_exploding_forced",
+            "description": "开始引爆强制（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:switch_to_ai_controlled"
+            "name": "minecraft:start_fly",
+            "description": "开始飞行（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:switch_to_melee"
+            "name": "minecraft:start_full_puff",
+            "description": "开始完全鼓起身体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:switch_to_player_controlled"
+            "name": "minecraft:start_half_puff",
+            "description": "开始部分鼓起身体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:switch_to_ranged"
+            "name": "minecraft:start_johnny",
+            "description": "启用Johnny攻击行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:target_far_enough"
+            "name": "minecraft:start_land",
+            "description": "开始陆地（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:target_too_close"
+            "name": "minecraft:start_peeking",
+            "description": "开始探头（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:temperate_color"
+            "name": "minecraft:start_playing_idle_ground_sound",
+            "description": "开始播放地面待机音效（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:threat_detected"
+            "name": "minecraft:start_roar",
+            "description": "开始咆哮（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:to_full_puff"
+            "name": "minecraft:start_sitting",
+            "description": "开始坐下（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:transport_items.start_place_fail"
+            "name": "minecraft:start_sitting_adult",
+            "description": "成年个体开始坐下（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:transport_items.start_place_succeed"
+            "name": "minecraft:start_sitting_baby",
+            "description": "幼年个体开始坐下（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:transport_items.start_take_fail"
+            "name": "minecraft:start_transforming",
+            "description": "开始转化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:transport_items.start_take_succeed"
+            "name": "minecraft:start_transforming_into_drowned",
+            "description": "开始转化为溺尸（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:transport_items.stop_interaction"
+            "name": "minecraft:start_transforming_into_zombie",
+            "description": "开始转化为僵尸（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:trigger_raid"
+            "name": "minecraft:start_twitching",
+            "description": "开始抽动（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_black"
+            "name": "minecraft:start_unrolling",
+            "description": "开始展开身体（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_blue"
+            "name": "minecraft:started_riding",
+            "description": "开始骑乘（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_brown"
+            "name": "minecraft:stop_aggro",
+            "description": "停止主动攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_cyan"
+            "name": "minecraft:stop_celebrating",
+            "description": "停止庆祝（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_gray"
+            "name": "minecraft:stop_charge",
+            "description": "停止蓄力（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_green"
+            "name": "minecraft:stop_dryingout",
+            "description": "停止脱水（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_light_blue"
+            "name": "minecraft:stop_exploding",
+            "description": "停止引爆（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_lime"
+            "name": "minecraft:stop_johnny",
+            "description": "停用Johnny攻击行为（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_magenta"
+            "name": "minecraft:stop_peeking",
+            "description": "停止探头（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_orange"
+            "name": "minecraft:stop_playing_idle_ground_sound",
+            "description": "停止播放地面待机音效（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_pink"
+            "name": "minecraft:stop_sitting",
+            "description": "结束坐姿（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_purple"
+            "name": "minecraft:stop_sitting_adult",
+            "description": "成年个体结束坐姿（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_red"
+            "name": "minecraft:stop_sitting_baby",
+            "description": "幼年个体结束坐姿（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_silver"
+            "name": "minecraft:stop_transforming",
+            "description": "停止转化（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_white"
+            "name": "minecraft:stopped_riding",
+            "description": "停止骑乘（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:turn_yellow"
+            "name": "minecraft:switch_to_ai_controlled",
+            "description": "切换为AI控制（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:unroll"
+            "name": "minecraft:switch_to_hard_ranged",
+            "description": "切换为困难远程（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:upgrade_to_1_21_100"
+            "name": "minecraft:switch_to_melee",
+            "description": "切换为近战（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:upgrade_to_1_21_130"
+            "name": "minecraft:switch_to_normal_ranged",
+            "description": "切换为普通远程（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warm_color"
+            "name": "minecraft:switch_to_player_controlled",
+            "description": "切换为玩家控制（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:wax_off"
+            "name": "minecraft:switch_to_ranged",
+            "description": "切换为远程（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:wax_on"
+            "name": "minecraft:target_far_enough",
+            "description": "目标已离开近距离范围（AI翻译，仅供参考）"
         },
         {
-            "name": "navigation_off_land"
+            "name": "minecraft:target_too_close",
+            "description": "目标距离过近（AI翻译，仅供参考）"
         },
         {
-            "name": "navigation_on_land"
+            "name": "minecraft:temperate_color",
+            "description": "温带颜色（AI翻译，仅供参考）"
         },
         {
-            "name": "on_calm"
+            "name": "minecraft:threat_detected",
+            "description": "检测到威胁（AI翻译，仅供参考）"
         },
         {
-            "name": "on_digging_event"
+            "name": "minecraft:to_full_puff",
+            "description": "切换为完全鼓胀状态（AI翻译，仅供参考）"
         },
         {
-            "name": "on_digging_start"
+            "name": "minecraft:transport_items.start_place_fail",
+            "description": "搬运物品时放置失败（AI翻译，仅供参考）"
         },
         {
-            "name": "on_egg_spawned"
+            "name": "minecraft:transport_items.start_place_succeed",
+            "description": "搬运物品时成功放置（AI翻译，仅供参考）"
         },
         {
-            "name": "on_fail_during_digging"
+            "name": "minecraft:transport_items.start_take_fail",
+            "description": "搬运物品时取出失败（AI翻译，仅供参考）"
         },
         {
-            "name": "on_fail_during_searching"
+            "name": "minecraft:transport_items.start_take_succeed",
+            "description": "搬运物品时成功取出（AI翻译，仅供参考）"
         },
         {
-            "name": "on_feeling_happy_end"
+            "name": "minecraft:transport_items.stop_interaction",
+            "description": "搬运物品停止交互（AI翻译，仅供参考）"
         },
         {
-            "name": "on_item_found"
+            "name": "minecraft:trigger_raid",
+            "description": "触发袭击（AI翻译，仅供参考）"
         },
         {
-            "name": "on_not_riding_parent"
+            "name": "minecraft:try_priming",
+            "description": "尝试引燃（AI翻译，仅供参考）"
         },
         {
-            "name": "on_poison_effect_added"
+            "name": "minecraft:try_priming_on_explosion",
+            "description": "在爆炸时尝试引燃（AI翻译，仅供参考）"
         },
         {
-            "name": "on_pregnant"
+            "name": "minecraft:turn_black",
+            "description": "变为黑色（AI翻译，仅供参考）"
         },
         {
-            "name": "on_rising_end"
+            "name": "minecraft:turn_blue",
+            "description": "变为蓝色（AI翻译，仅供参考）"
         },
         {
-            "name": "on_scenting_success"
+            "name": "minecraft:turn_brown",
+            "description": "变为棕色（AI翻译，仅供参考）"
         },
         {
-            "name": "on_search_and_digging_success"
+            "name": "minecraft:turn_cyan",
+            "description": "变为青色（AI翻译，仅供参考）"
         },
         {
-            "name": "on_wither_effect_added"
+            "name": "minecraft:turn_gray",
+            "description": "变为灰色（AI翻译，仅供参考）"
         },
         {
-            "name": "perish_event"
+            "name": "minecraft:turn_green",
+            "description": "变为绿色（AI翻译，仅供参考）"
         },
         {
-            "name": "pickup_item_delay"
+            "name": "minecraft:turn_light_blue",
+            "description": "变为淡蓝色（AI翻译，仅供参考）"
         },
         {
-            "name": "pickup_item_delay_complete"
+            "name": "minecraft:turn_lime",
+            "description": "变为黄绿色（AI翻译，仅供参考）"
         },
         {
-            "name": "recover_after_dried_out"
+            "name": "minecraft:turn_magenta",
+            "description": "变为品红色（AI翻译，仅供参考）"
         },
         {
-            "name": "seek_shelter"
+            "name": "minecraft:turn_orange",
+            "description": "变为橙色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult"
+            "name": "minecraft:turn_pink",
+            "description": "变为粉红色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_melee"
+            "name": "minecraft:turn_purple",
+            "description": "变为紫色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_melee_no_hunting"
+            "name": "minecraft:turn_red",
+            "description": "变为红色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_no_hunting"
+            "name": "minecraft:turn_silver",
+            "description": "变为淡灰色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_parent_jockey"
+            "name": "minecraft:turn_white",
+            "description": "变为白色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_piglin_jockey"
+            "name": "minecraft:turn_yellow",
+            "description": "变为黄色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_ranged"
+            "name": "minecraft:unroll",
+            "description": "展开身体（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_ranged_no_hunting"
+            "name": "minecraft:upgrade_to_1_21_100",
+            "description": "升级到版本1.21.100的数据（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_adult_unhuntable"
+            "name": "minecraft:upgrade_to_1_21_130",
+            "description": "升级到版本1.21.130的数据（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_baby"
+            "name": "minecraft:warm_color",
+            "description": "温暖颜色（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_cold"
+            "name": "minecraft:wax_off",
+            "description": "去除蜡层（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_large"
+            "name": "minecraft:wax_on",
+            "description": "涂上蜡层（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_medium"
+            "name": "navigation_off_land",
+            "description": "切换为离岸寻路（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_small"
+            "name": "navigation_on_land",
+            "description": "切换为陆上寻路（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_temperate"
+            "name": "on_calm",
+            "description": "平静时（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_warm"
+            "name": "on_digging_event",
+            "description": "挖掘时（AI翻译，仅供参考）"
         },
         {
-            "name": "spawn_zombified_piglin_rider"
+            "name": "on_digging_start",
+            "description": "开始挖掘（AI翻译，仅供参考）"
         },
         {
-            "name": "start_drying_out"
+            "name": "on_egg_spawned",
+            "description": "鸡蛋已生成时（AI翻译，仅供参考）"
         },
         {
-            "name": "start_dryingout"
+            "name": "on_fail_during_digging",
+            "description": "挖掘失败时（AI翻译，仅供参考）"
         },
         {
-            "name": "start_event"
+            "name": "on_fail_during_searching",
+            "description": "搜寻失败时（AI翻译，仅供参考）"
         },
         {
-            "name": "start_suffocating"
+            "name": "on_feeling_happy_end",
+            "description": "高兴结束时（AI翻译，仅供参考）"
         },
         {
-            "name": "start_zombification_event"
+            "name": "on_item_found",
+            "description": "找到物品时（AI翻译，仅供参考）"
         },
         {
-            "name": "stop_drying_out"
+            "name": "on_not_riding_parent",
+            "description": "未骑乘亲代时（AI翻译，仅供参考）"
         },
         {
-            "name": "stop_dryingout"
+            "name": "on_poison_effect_added",
+            "description": "获得中毒效果时（AI翻译，仅供参考）"
         },
         {
-            "name": "stop_panicking_after_fire"
+            "name": "on_pregnant",
+            "description": "怀孕时（AI翻译，仅供参考）"
         },
         {
-            "name": "stop_suffocating"
+            "name": "on_rising_end",
+            "description": "起身动作结束时（AI翻译，仅供参考）"
         },
         {
-            "name": "stop_zombification_event"
+            "name": "on_scenting_success",
+            "description": "追踪气味成功时（AI翻译，仅供参考）"
         },
         {
-            "name": "switch_to_melee"
+            "name": "on_search_and_digging_success",
+            "description": "搜寻并挖掘成功时（AI翻译，仅供参考）"
         },
         {
-            "name": "switch_to_ranged"
+            "name": "on_wither_effect_added",
+            "description": "获得凋零效果时（AI翻译，仅供参考）"
         },
         {
-            "name": "villager_converted"
+            "name": "perish_event",
+            "description": "消亡（AI翻译，仅供参考）"
         },
         {
-            "name": "wololo"
+            "name": "pickup_item_delay",
+            "description": "延迟拾取物品（AI翻译，仅供参考）"
+        },
+        {
+            "name": "pickup_item_delay_complete",
+            "description": "拾取物品的延迟结束（AI翻译，仅供参考）"
+        },
+        {
+            "name": "recover_after_dried_out",
+            "description": "从脱水状态恢复（AI翻译，仅供参考）"
+        },
+        {
+            "name": "seek_shelter",
+            "description": "寻找庇护所（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult",
+            "description": "生成成年形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_melee",
+            "description": "生成成年近战个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_melee_no_hunting",
+            "description": "生成不参与狩猎的成年近战个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_no_hunting",
+            "description": "生成不参与狩猎的成年个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_parent_jockey",
+            "description": "生成能载幼年骑士的成年个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_piglin_jockey",
+            "description": "生成成年猪灵骑士（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_ranged",
+            "description": "生成成年远程个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_ranged_no_hunting",
+            "description": "生成不参与狩猎的成年远程个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_adult_unhuntable",
+            "description": "生成不可被狩猎的成年个体（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_baby",
+            "description": "生成幼年形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_cold",
+            "description": "生成寒冷形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_large",
+            "description": "生成大型形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_medium",
+            "description": "生成中型形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_small",
+            "description": "生成小型形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_temperate",
+            "description": "生成温带形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_warm",
+            "description": "生成温暖形态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "spawn_zombified_piglin_rider",
+            "description": "生成僵尸猪灵骑乘者（AI翻译，仅供参考）"
+        },
+        {
+            "name": "start_drying_out",
+            "description": "开始脱水（AI翻译，仅供参考）"
+        },
+        {
+            "name": "start_dryingout",
+            "description": "开始脱水（AI翻译，仅供参考）"
+        },
+        {
+            "name": "start_event",
+            "description": "开始（AI翻译，仅供参考）"
+        },
+        {
+            "name": "start_suffocating",
+            "description": "开始窒息（AI翻译，仅供参考）"
+        },
+        {
+            "name": "start_zombification_event",
+            "description": "开始僵尸化（AI翻译，仅供参考）"
+        },
+        {
+            "name": "stop_drying_out",
+            "description": "停止脱水（AI翻译，仅供参考）"
+        },
+        {
+            "name": "stop_dryingout",
+            "description": "停止脱水（AI翻译，仅供参考）"
+        },
+        {
+            "name": "stop_panicking_after_fire",
+            "description": "从火导致的惊慌中恢复（AI翻译，仅供参考）"
+        },
+        {
+            "name": "stop_suffocating",
+            "description": "停止窒息（AI翻译，仅供参考）"
+        },
+        {
+            "name": "stop_zombification_event",
+            "description": "停止僵尸化（AI翻译，仅供参考）"
+        },
+        {
+            "name": "switch_to_melee",
+            "description": "切换为近战（AI翻译，仅供参考）"
+        },
+        {
+            "name": "switch_to_ranged",
+            "description": "切换为远程（AI翻译，仅供参考）"
+        },
+        {
+            "name": "villager_converted",
+            "description": "村民已完成转化（AI翻译，仅供参考）"
+        },
+        {
+            "name": "wololo",
+            "description": "唤魔者施展羊毛变色法术（AI翻译，仅供参考）"
         }
     ]
 }

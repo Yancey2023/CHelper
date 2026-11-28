@@ -195,7 +195,8 @@
             "description": "青蛙"
         },
         {
-            "name": "frostbite"
+            "name": "frostbite",
+            "description": "冻尸"
         },
         {
             "name": "ghast",

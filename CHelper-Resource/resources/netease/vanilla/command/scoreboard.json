@@ -172,10 +172,10 @@
         },
         "operation": {
             "type": "TEXT",
-            "description": "表示要应用的操作",
+            "description": "对目标分数和来源分数执行指定操作",
             "data": {
                 "name": "operation",
-                "description": "表示要应用的操作"
+                "description": "对目标分数和来源分数执行指定操作"
             }
         },
         "<targetName: target>": {

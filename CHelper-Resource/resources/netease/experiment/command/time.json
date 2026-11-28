@@ -5,6 +5,12 @@
     "description": "控制或查询时间",
     "syntax": [
         "/time add <amount: int>",
+        "/time of <clockName: string> add <amount: int>",
+        "/time of <clockName: string> pause",
+        "/time of <clockName: string> query time",
+        "/time of <clockName: string> resume",
+        "/time of <clockName: string> set <amount: int>",
+        "/time of <clockName: string> set <timeMarkerName: timemarker name> [timeMarkerOccurrence: TimeMarkerOccurrence]",
         "/time query <time: TimeQuery>",
         "/time set <amount: int>",
         "/time set <timeMarkerName: timemarker name>"
@@ -90,6 +96,70 @@
                 }
             ],
             "brief": "时间标记名称"
+        },
+        "of": {
+            "type": "TEXT",
+            "description": "指定要操作的世界时钟",
+            "data": {
+                "name": "of",
+                "description": "指定要操作的世界时钟"
+            }
+        },
+        "<clockName: string>": {
+            "type": "NORMAL_ID",
+            "description": "指定要操作的世界时钟",
+            "ignoreError": false,
+            "contents": [
+                {
+                    "name": "overworld",
+                    "description": "操作overworld世界时钟"
+                }
+            ],
+            "brief": "要操作的世界时钟"
+        },
+        "pause": {
+            "type": "TEXT",
+            "description": "暂停世界时钟",
+            "data": {
+                "name": "pause",
+                "description": "暂停世界时钟"
+            }
+        },
+        "resume": {
+            "type": "TEXT",
+            "description": "取消暂停世界时钟",
+            "data": {
+                "name": "resume",
+                "description": "取消暂停世界时钟"
+            }
+        },
+        "time": {
+            "type": "TEXT",
+            "description": "查询世界时钟经过的总刻数",
+            "data": {
+                "name": "time",
+                "description": "查询世界时钟经过的总刻数"
+            }
+        },
+        "[timeMarkerOccurrence: TimeMarkerOccurrence]": {
+            "type": "NORMAL_ID",
+            "description": "指定寻找时间标记的方式",
+            "ignoreError": false,
+            "contents": [
+                {
+                    "name": "next",
+                    "description": "寻找下一个时间标记"
+                },
+                {
+                    "name": "stay",
+                    "description": "寻找当天的时间标记"
+                },
+                {
+                    "name": "previous",
+                    "description": "寻找上一个时间标记"
+                }
+            ],
+            "brief": "时间标记查找方式"
         }
     }
 }

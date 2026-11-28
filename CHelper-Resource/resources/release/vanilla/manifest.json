@@ -1,12 +1,11 @@
 {
     "name": "[内置] 正式版原版",
     "description": "CHelper内置资源包",
-    "version": "1.26.52.3",
+    "version": "1.26.62.1",
     "versionType": "release",
     "branch": "vanilla",
     "author": "Yancey",
-    "updateDate": "2026-10-06",
-    "packId": "BasicPack-1.26.52.3-vanilla",
+    "packId": "BasicPack-1.26.62.1-vanilla",
     "versionCode": 1,
     "isBasicPack": true,
     "isDefault": true

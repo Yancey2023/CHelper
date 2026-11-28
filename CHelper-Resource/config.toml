@@ -16,10 +16,10 @@ ref_ttl_minutes = 60
 repo = "XeroAlpha/caidlist"
 ref = "master"
 
-# netease 数据源：直接指定 commit（其 version/release 作为 netease 的 ID 数据）。
+# netease 数据源：固定到基岩版 26.52 的 release 快照（1.26.52.3）。
 [netease]
 repo = "XeroAlpha/caidlist"
-commit = "5c780d1d048779067e5dc60b8a3345ad578baf9e"
+commit = "f719874fcee61f6f0286de0c7f8b862c0d423a0e"
 
 [bedrock_lang]
 # release 版基岩语言文件使用的 bedrock-samples 引用

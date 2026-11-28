@@ -1,11 +1,11 @@
 {
     "name": "[内置] 测试版原版",
     "description": "CHelper内置资源包",
-    "version": "1.26.70.20",
+    "version": "1.26.70.26",
     "versionType": "beta",
     "branch": "vanilla",
     "author": "Yancey",
-    "packId": "BasicPack-1.26.70.20-vanilla",
+    "packId": "BasicPack-1.26.70.26-vanilla",
     "versionCode": 1,
     "isBasicPack": true,
     "isDefault": true

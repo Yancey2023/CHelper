@@ -3,946 +3,1260 @@
     "type": "normal",
     "content": [
         {
-            "name": "minecraft:amethyst_geode_feature"
+            "name": "minecraft:amethyst_geode_feature",
+            "description": "紫晶洞地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:andesite_feature"
+            "name": "minecraft:andesite_feature",
+            "description": "安山岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:azalea_root_system_snap_to_ceiling_feature"
+            "name": "minecraft:azalea_root_system_snap_to_ceiling_feature",
+            "description": "杜鹃花丛根系地物（贴附洞顶）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:azalea_tree_feature"
+            "name": "minecraft:azalea_tree_feature",
+            "description": "杜鹃花丛树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:bamboo_then_podzol_feature"
+            "name": "minecraft:bamboo_then_podzol_feature",
+            "description": "竹子和灰化土地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_east_feature"
+            "name": "minecraft:beehive_east_feature",
+            "description": "蜂箱地物（东向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_esw_order_feature"
+            "name": "minecraft:beehive_esw_order_feature",
+            "description": "蜂箱东南西顺序地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_feature"
+            "name": "minecraft:beehive_feature",
+            "description": "蜂箱地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_search_feature"
+            "name": "minecraft:beehive_search_feature",
+            "description": "蜂箱搜寻地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_south_feature"
+            "name": "minecraft:beehive_south_feature",
+            "description": "蜂箱地物（南向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_swe_order_feature"
+            "name": "minecraft:beehive_swe_order_feature",
+            "description": "蜂箱南西东顺序地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_wes_order_feature"
+            "name": "minecraft:beehive_wes_order_feature",
+            "description": "蜂箱西东南顺序地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:beehive_west_feature"
+            "name": "minecraft:beehive_west_feature",
+            "description": "蜂箱地物（西向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:big_dripleaf_east_feature"
+            "name": "minecraft:big_dripleaf_east_feature",
+            "description": "大型垂滴叶地物（东向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:big_dripleaf_north_feature"
+            "name": "minecraft:big_dripleaf_north_feature",
+            "description": "大型垂滴叶地物（北向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:big_dripleaf_south_feature"
+            "name": "minecraft:big_dripleaf_south_feature",
+            "description": "大型垂滴叶地物（南向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:big_dripleaf_west_feature"
+            "name": "minecraft:big_dripleaf_west_feature",
+            "description": "大型垂滴叶地物（西向）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:birch_tree_feature"
+            "name": "minecraft:birch_tree_feature",
+            "description": "白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:birch_tree_with_beehive_feature"
+            "name": "minecraft:birch_tree_with_beehive_feature",
+            "description": "带蜂箱的白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:birch_tree_with_optional_beehive_feature"
+            "name": "minecraft:birch_tree_with_optional_beehive_feature",
+            "description": "可带蜂箱的白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:bush_feature"
+            "name": "minecraft:bush_feature",
+            "description": "灌木丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cave_vine_feature"
+            "name": "minecraft:cave_vine_feature",
+            "description": "洞穴藤蔓地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cave_vine_in_moss_feature"
+            "name": "minecraft:cave_vine_in_moss_feature",
+            "description": "苔藓块上的洞穴藤蔓地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cave_vine_snap_to_ceiling_feature"
+            "name": "minecraft:cave_vine_snap_to_ceiling_feature",
+            "description": "洞穴藤蔓地物（贴附洞顶）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_tree_feature"
+            "name": "minecraft:cherry_tree_feature",
+            "description": "樱花树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_tree_with_beehive_feature"
+            "name": "minecraft:cherry_tree_with_beehive_feature",
+            "description": "带蜂箱的樱花树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:clay_ore_feature"
+            "name": "minecraft:clay_ore_feature",
+            "description": "黏土矿脉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:clay_pool_with_dripleaves_feature"
+            "name": "minecraft:clay_pool_with_dripleaves_feature",
+            "description": "带垂滴叶的黏土水池地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:clay_with_dripleaves_feature"
+            "name": "minecraft:clay_with_dripleaves_feature",
+            "description": "带垂滴叶的黏土地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:coal_ore_feature"
+            "name": "minecraft:coal_ore_feature",
+            "description": "煤矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:coal_ore_upper_feature"
+            "name": "minecraft:coal_ore_upper_feature",
+            "description": "煤矿石地物（上层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cocoa_age_0_feature"
+            "name": "minecraft:cocoa_age_0_feature",
+            "description": "可可果生长阶段0地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cocoa_age_1_feature"
+            "name": "minecraft:cocoa_age_1_feature",
+            "description": "可可果生长阶段1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cocoa_age_2_feature"
+            "name": "minecraft:cocoa_age_2_feature",
+            "description": "可可果生长阶段2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:copper_ore_feature"
+            "name": "minecraft:copper_ore_feature",
+            "description": "铜矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:creaking_heart_feature"
+            "name": "minecraft:creaking_heart_feature",
+            "description": "嘎枝之心地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:creaking_heart_search_feature"
+            "name": "minecraft:creaking_heart_search_feature",
+            "description": "嘎枝之心搜寻地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_fungus_feature"
+            "name": "minecraft:crimson_fungus_feature",
+            "description": "绯红菌地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_fungus_scatter_feature"
+            "name": "minecraft:crimson_fungus_scatter_feature",
+            "description": "绯红菌散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_roots_feature"
+            "name": "minecraft:crimson_roots_feature",
+            "description": "绯红菌索地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_roots_scatter_feature"
+            "name": "minecraft:crimson_roots_scatter_feature",
+            "description": "绯红菌索散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:deepslate_diamond_fossil_feature"
+            "name": "minecraft:deepslate_diamond_fossil_feature",
+            "description": "含深层钻石矿石的化石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:deepslate_feature"
+            "name": "minecraft:deepslate_feature",
+            "description": "深板岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:deepslate_ore_host_feature"
+            "name": "minecraft:deepslate_ore_host_feature",
+            "description": "深板岩矿石宿主地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:diamond_ore_buried_feature"
+            "name": "minecraft:diamond_ore_buried_feature",
+            "description": "钻石矿石地物（埋藏）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:diamond_ore_feature"
+            "name": "minecraft:diamond_ore_feature",
+            "description": "钻石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:diamond_ore_large_feature"
+            "name": "minecraft:diamond_ore_large_feature",
+            "description": "钻石矿石地物（大型）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:diorite_feature"
+            "name": "minecraft:diorite_feature",
+            "description": "闪长岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:dirt_feature"
+            "name": "minecraft:dirt_feature",
+            "description": "泥土地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:dripstone_caves_copper_ore_feature"
+            "name": "minecraft:dripstone_caves_copper_ore_feature",
+            "description": "溶洞铜矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:emerald_ore_feature"
+            "name": "minecraft:emerald_ore_feature",
+            "description": "绿宝石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fallen_birch_tree_feature"
+            "name": "minecraft:fallen_birch_tree_feature",
+            "description": "倒下的白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fallen_jungle_tree_feature"
+            "name": "minecraft:fallen_jungle_tree_feature",
+            "description": "倒下的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fallen_oak_tree_feature"
+            "name": "minecraft:fallen_oak_tree_feature",
+            "description": "倒下的橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fallen_poplar_tree_feature"
+            "name": "minecraft:fallen_poplar_tree_feature",
+            "description": "倒下的杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fallen_spruce_tree_feature"
+            "name": "minecraft:fallen_spruce_tree_feature",
+            "description": "倒下的云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fallen_super_birch_tree_feature"
+            "name": "minecraft:fallen_super_birch_tree_feature",
+            "description": "倒下的特高白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fancy_oak_tree_feature"
+            "name": "minecraft:fancy_oak_tree_feature",
+            "description": "大型橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fancy_oak_tree_with_beehive_feature"
+            "name": "minecraft:fancy_oak_tree_with_beehive_feature",
+            "description": "带蜂箱的大型橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fancy_oak_tree_with_leaf_litter_and_optional_beehive"
+            "name": "minecraft:fancy_oak_tree_with_leaf_litter_and_optional_beehive",
+            "description": "带枯叶堆和可选蜂箱的大型橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fancy_oak_tree_with_optional_beehive_feature"
+            "name": "minecraft:fancy_oak_tree_with_optional_beehive_feature",
+            "description": "可带蜂箱的大型橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fern_double_plant_feature"
+            "name": "minecraft:fern_double_plant_feature",
+            "description": "大型蕨地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fern_double_plant_lower_feature"
+            "name": "minecraft:fern_double_plant_lower_feature",
+            "description": "大型蕨地物（下层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fern_double_plant_patch_feature"
+            "name": "minecraft:fern_double_plant_patch_feature",
+            "description": "大型蕨斑块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fern_double_plant_upper_feature"
+            "name": "minecraft:fern_double_plant_upper_feature",
+            "description": "大型蕨地物（上层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fern_feature"
+            "name": "minecraft:fern_feature",
+            "description": "蕨地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_fern_double_plant_upper_position_feature"
+            "name": "minecraft:fixup_fern_double_plant_upper_position_feature",
+            "description": "修正大型蕨上半部位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_grass_double_plant_upper_position_feature"
+            "name": "minecraft:fixup_grass_double_plant_upper_position_feature",
+            "description": "修正高草丛上半部位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_lapis_position_feature"
+            "name": "minecraft:fixup_lapis_position_feature",
+            "description": "修正青金石位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_mesa_gold_position_feature"
+            "name": "minecraft:fixup_mesa_gold_position_feature",
+            "description": "修正恶地金位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_sunflower_double_plant_upper_position_feature"
+            "name": "minecraft:fixup_sunflower_double_plant_upper_position_feature",
+            "description": "修正向日葵双层植物上半部位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_vines_position_feature"
+            "name": "minecraft:fixup_vines_position_feature",
+            "description": "修正藤蔓位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fixup_waterlily_position_feature"
+            "name": "minecraft:fixup_waterlily_position_feature",
+            "description": "修正睡莲位置地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:fossil_feature"
+            "name": "minecraft:fossil_feature",
+            "description": "化石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:glow_lichen_feature"
+            "name": "minecraft:glow_lichen_feature",
+            "description": "发光地衣地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:gold_ore_extra_feature"
+            "name": "minecraft:gold_ore_extra_feature",
+            "description": "金矿石地物（额外）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:gold_ore_feature"
+            "name": "minecraft:gold_ore_feature",
+            "description": "金矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:gold_ore_lower_feature"
+            "name": "minecraft:gold_ore_lower_feature",
+            "description": "金矿石地物（下层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:granite_feature"
+            "name": "minecraft:granite_feature",
+            "description": "花岗岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:grass_double_plant_feature"
+            "name": "minecraft:grass_double_plant_feature",
+            "description": "高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:grass_double_plant_lower_feature"
+            "name": "minecraft:grass_double_plant_lower_feature",
+            "description": "高草丛地物（下层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:grass_double_plant_patch_feature"
+            "name": "minecraft:grass_double_plant_patch_feature",
+            "description": "高草丛斑块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:grass_double_plant_upper_feature"
+            "name": "minecraft:grass_double_plant_upper_feature",
+            "description": "高草丛地物（上层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:gravel_ore_feature"
+            "name": "minecraft:gravel_ore_feature",
+            "description": "沙砾矿脉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_coal_ore_feature"
+            "name": "minecraft:hosted_coal_ore_feature",
+            "description": "宿主岩中煤矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_coal_ore_upper_feature"
+            "name": "minecraft:hosted_coal_ore_upper_feature",
+            "description": "宿主岩中煤矿石地物（上层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_copper_ore_feature"
+            "name": "minecraft:hosted_copper_ore_feature",
+            "description": "宿主岩中铜矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_diamond_ore_buried_feature"
+            "name": "minecraft:hosted_diamond_ore_buried_feature",
+            "description": "宿主岩中钻石矿石地物（埋藏）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_diamond_ore_feature"
+            "name": "minecraft:hosted_diamond_ore_feature",
+            "description": "宿主岩中钻石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_diamond_ore_large_feature"
+            "name": "minecraft:hosted_diamond_ore_large_feature",
+            "description": "宿主岩中钻石矿石地物（大型）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_gold_ore_feature"
+            "name": "minecraft:hosted_gold_ore_feature",
+            "description": "宿主岩中金矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_gold_ore_lower_feature"
+            "name": "minecraft:hosted_gold_ore_lower_feature",
+            "description": "宿主岩中金矿石地物（下层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_iron_ore_feature"
+            "name": "minecraft:hosted_iron_ore_feature",
+            "description": "宿主岩中铁矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_iron_ore_small_feature"
+            "name": "minecraft:hosted_iron_ore_small_feature",
+            "description": "宿主岩中铁矿石地物（小型）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_lapis_ore_buried_feature"
+            "name": "minecraft:hosted_lapis_ore_buried_feature",
+            "description": "宿主岩中青金石矿石地物（埋藏）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_lapis_ore_feature"
+            "name": "minecraft:hosted_lapis_ore_feature",
+            "description": "宿主岩中青金石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:hosted_redstone_ore_feature"
+            "name": "minecraft:hosted_redstone_ore_feature",
+            "description": "宿主岩中红石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_crevasse_feature"
+            "name": "minecraft:ice_crevasse_feature",
+            "description": "冰裂隙地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_crevasse_snap_to_floor_feature"
+            "name": "minecraft:ice_crevasse_snap_to_floor_feature",
+            "description": "冰裂隙地物（贴附地面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_crystal_scatter_feature"
+            "name": "minecraft:ice_crystal_scatter_feature",
+            "description": "冰晶散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_crystal_single_block_feature"
+            "name": "minecraft:ice_crystal_single_block_feature",
+            "description": "单块冰晶地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_crystal_snap_to_floor_feature"
+            "name": "minecraft:ice_crystal_snap_to_floor_feature",
+            "description": "冰晶地物（贴附地面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:intrusive_andesite_feature"
+            "name": "minecraft:intrusive_andesite_feature",
+            "description": "侵入岩层中的安山岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:intrusive_diorite_feature"
+            "name": "minecraft:intrusive_diorite_feature",
+            "description": "侵入岩层中的闪长岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:intrusive_dirt_feature"
+            "name": "minecraft:intrusive_dirt_feature",
+            "description": "侵入岩层中的泥土地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:intrusive_granite_feature"
+            "name": "minecraft:intrusive_granite_feature",
+            "description": "侵入岩层中的花岗岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:intrusive_gravel_ore_feature"
+            "name": "minecraft:intrusive_gravel_ore_feature",
+            "description": "侵入岩层中的沙砾矿脉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:iron_ore_feature"
+            "name": "minecraft:iron_ore_feature",
+            "description": "铁矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:iron_ore_small_feature"
+            "name": "minecraft:iron_ore_small_feature",
+            "description": "铁矿石地物（小型）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_bush_feature"
+            "name": "minecraft:jungle_bush_feature",
+            "description": "丛林灌木丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_fern_feature"
+            "name": "minecraft:jungle_fern_feature",
+            "description": "丛林蕨地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_tall_grass_feature"
+            "name": "minecraft:jungle_tall_grass_feature",
+            "description": "丛林高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_tree_feature"
+            "name": "minecraft:jungle_tree_feature",
+            "description": "丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_tree_with_cocoa_feature"
+            "name": "minecraft:jungle_tree_with_cocoa_feature",
+            "description": "带可可果的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lapis_ore_buried_feature"
+            "name": "minecraft:lapis_ore_buried_feature",
+            "description": "青金石矿石地物（埋藏）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lapis_ore_feature"
+            "name": "minecraft:lapis_ore_feature",
+            "description": "青金石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_tree_feature"
+            "name": "minecraft:mangrove_tree_feature",
+            "description": "红树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_tree_with_beenest_feature"
+            "name": "minecraft:mangrove_tree_with_beenest_feature",
+            "description": "带蜂巢的红树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_jungle_tree_feature"
+            "name": "minecraft:mega_jungle_tree_feature",
+            "description": "巨型丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_pine_tree_feature"
+            "name": "minecraft:mega_pine_tree_feature",
+            "description": "巨型松树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_spruce_tree_feature"
+            "name": "minecraft:mega_spruce_tree_feature",
+            "description": "巨型云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:moss_ceiling_feature"
+            "name": "minecraft:moss_ceiling_feature",
+            "description": "苔藓块顶部地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:moss_ceiling_snap_to_ceiling_feature"
+            "name": "minecraft:moss_ceiling_snap_to_ceiling_feature",
+            "description": "苔藓块顶部地物（贴附洞顶）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:moss_patch_bonemeal_feature"
+            "name": "minecraft:moss_patch_bonemeal_feature",
+            "description": "苔藓块斑块骨粉催生地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:moss_patch_feature"
+            "name": "minecraft:moss_patch_feature",
+            "description": "苔藓块斑块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:moss_patch_snap_to_floor_feature"
+            "name": "minecraft:moss_patch_snap_to_floor_feature",
+            "description": "苔藓块斑块地物（贴附地面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mountain_pine_tree_feature"
+            "name": "minecraft:mountain_pine_tree_feature",
+            "description": "山地松树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mountain_spruce_tree_feature"
+            "name": "minecraft:mountain_spruce_tree_feature",
+            "description": "山地云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_cave_carver_feature"
+            "name": "minecraft:nether_cave_carver_feature",
+            "description": "下界洞穴雕刻器地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_soul_sand_underground_feature"
+            "name": "minecraft:nether_soul_sand_underground_feature",
+            "description": "下界灵魂沙地下地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_sprouts_feature"
+            "name": "minecraft:nether_sprouts_feature",
+            "description": "下界苗地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_sprouts_scatter_feature"
+            "name": "minecraft:nether_sprouts_scatter_feature",
+            "description": "下界苗散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:noop_undecorated_jungle_tree_feature"
+            "name": "minecraft:noop_undecorated_jungle_tree_feature",
+            "description": "空操作无装饰的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:oak_tree_feature"
+            "name": "minecraft:oak_tree_feature",
+            "description": "橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:oak_tree_with_beehive_feature"
+            "name": "minecraft:oak_tree_with_beehive_feature",
+            "description": "带蜂箱的橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:oak_tree_with_optional_beehive_feature"
+            "name": "minecraft:oak_tree_with_optional_beehive_feature",
+            "description": "可带蜂箱的橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:oak_tree_with_vines_feature"
+            "name": "minecraft:oak_tree_with_vines_feature",
+            "description": "带藤蔓的橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_beehive_feature"
+            "name": "minecraft:optional_beehive_feature",
+            "description": "可选蜂箱地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_fallen_birch_tree_feature"
+            "name": "minecraft:optional_fallen_birch_tree_feature",
+            "description": "可选倒下的白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_fallen_jungle_tree_feature"
+            "name": "minecraft:optional_fallen_jungle_tree_feature",
+            "description": "可选倒下的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_fallen_oak_tree_feature"
+            "name": "minecraft:optional_fallen_oak_tree_feature",
+            "description": "可选倒下的橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_fallen_spruce_tree_feature"
+            "name": "minecraft:optional_fallen_spruce_tree_feature",
+            "description": "可选倒下的云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_fallen_super_birch_tree_feature"
+            "name": "minecraft:optional_fallen_super_birch_tree_feature",
+            "description": "可选倒下的特高白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_jungle_tree_cocoa_feature"
+            "name": "minecraft:optional_jungle_tree_cocoa_feature",
+            "description": "可选丛林树可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_log_brown_mushroom_feature"
+            "name": "minecraft:optional_log_brown_mushroom_feature",
+            "description": "可选原木棕色蘑菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_log_mushrooms_feature"
+            "name": "minecraft:optional_log_mushrooms_feature",
+            "description": "可选原木蘑菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_lower_cocoa_feature"
+            "name": "minecraft:optional_lower_cocoa_feature",
+            "description": "可选下半部可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_mountain_spruce_tree_feature"
+            "name": "minecraft:optional_mountain_spruce_tree_feature",
+            "description": "可选山地云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_oak_tree_with_vines_feature"
+            "name": "minecraft:optional_oak_tree_with_vines_feature",
+            "description": "带藤蔓的可选橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_podzol_feature"
+            "name": "minecraft:optional_podzol_feature",
+            "description": "可选灰化土地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_roofed_tree_with_vines_feature"
+            "name": "minecraft:optional_roofed_tree_with_vines_feature",
+            "description": "带藤蔓的可选深色橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_shelf_mushroom_feature"
+            "name": "minecraft:optional_shelf_mushroom_feature",
+            "description": "可选层孔菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_spruce_tree_with_vines_feature"
+            "name": "minecraft:optional_spruce_tree_with_vines_feature",
+            "description": "带藤蔓的可选云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_tall_grass_feature"
+            "name": "minecraft:optional_tall_grass_feature",
+            "description": "可选高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_undecorated_jungle_tree_with_vines_feature"
+            "name": "minecraft:optional_undecorated_jungle_tree_with_vines_feature",
+            "description": "带藤蔓的可选无装饰的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:optional_upper_cocoa_feature"
+            "name": "minecraft:optional_upper_cocoa_feature",
+            "description": "可选上半部可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:orange_poplar_tree_feature"
+            "name": "minecraft:orange_poplar_tree_feature",
+            "description": "橙色杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:orange_poplar_tree_with_leaf_litter_feature"
+            "name": "minecraft:orange_poplar_tree_with_leaf_litter_feature",
+            "description": "带枯叶堆的橙色杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_hanging_moss_feature"
+            "name": "minecraft:pale_hanging_moss_feature",
+            "description": "苍白垂须地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_hanging_moss_snap_to_ceiling_feature"
+            "name": "minecraft:pale_hanging_moss_snap_to_ceiling_feature",
+            "description": "苍白垂须地物（贴附洞顶）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_moss_patch_bonemeal_feature"
+            "name": "minecraft:pale_moss_patch_bonemeal_feature",
+            "description": "苍白苔藓块斑块骨粉催生地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_moss_patch_feature"
+            "name": "minecraft:pale_moss_patch_feature",
+            "description": "苍白苔藓块斑块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_oak_tree_feature"
+            "name": "minecraft:pale_oak_tree_feature",
+            "description": "苍白橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_oak_tree_with_decorations_and_creaking_heart_feature"
+            "name": "minecraft:pale_oak_tree_with_decorations_and_creaking_heart_feature",
+            "description": "带装饰和嘎枝之心的苍白橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_oak_tree_with_decorations_feature"
+            "name": "minecraft:pale_oak_tree_with_decorations_feature",
+            "description": "带装饰的苍白橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pine_tree_feature"
+            "name": "minecraft:pine_tree_feature",
+            "description": "松树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pink_petals_scatter_feature"
+            "name": "minecraft:pink_petals_scatter_feature",
+            "description": "粉红色花簇散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:potent_sulfur_feature"
+            "name": "minecraft:potent_sulfur_feature",
+            "description": "烈性硫黄地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:potent_sulfur_search_feature"
+            "name": "minecraft:potent_sulfur_search_feature",
+            "description": "烈性硫黄搜寻地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_cherry_tree_feature"
+            "name": "minecraft:random_cherry_tree_feature",
+            "description": "随机樱花树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_clay_with_dripleaves_feature"
+            "name": "minecraft:random_clay_with_dripleaves_feature",
+            "description": "带垂滴叶的随机黏土地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_clay_with_dripleaves_snap_to_floor_feature"
+            "name": "minecraft:random_clay_with_dripleaves_snap_to_floor_feature",
+            "description": "带垂滴叶的随机黏土地物（贴附地面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_dry_grass_block_feature"
+            "name": "minecraft:random_dry_grass_block_feature",
+            "description": "随机枯草方块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_mangrove_tree_feature"
+            "name": "minecraft:random_mangrove_tree_feature",
+            "description": "随机红树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_oak_tree_from_sapling_feature"
+            "name": "minecraft:random_oak_tree_from_sapling_feature",
+            "description": "由树苗长成的随机橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_oak_tree_with_beehive_from_sapling_feature"
+            "name": "minecraft:random_oak_tree_with_beehive_from_sapling_feature",
+            "description": "带蜂箱由树苗长成的随机橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_pale_oak_tree_feature"
+            "name": "minecraft:random_pale_oak_tree_feature",
+            "description": "随机苍白橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_roofed_forest_feature"
+            "name": "minecraft:random_roofed_forest_feature",
+            "description": "随机黑森林地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_roofed_forest_feature_with_decoration_feature"
+            "name": "minecraft:random_roofed_forest_feature_with_decoration_feature",
+            "description": "带装饰的随机黑森林地物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_roofed_forest_feature_with_leaf_litter_feature"
+            "name": "minecraft:random_roofed_forest_feature_with_leaf_litter_feature",
+            "description": "带枯叶堆的随机黑森林地物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:random_sulfur_spring_with_tuff_feature"
+            "name": "minecraft:random_sulfur_spring_with_tuff_feature",
+            "description": "带凝灰岩的随机硫黄泉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:red_poplar_tree_feature"
+            "name": "minecraft:red_poplar_tree_feature",
+            "description": "红色杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:red_poplar_tree_with_leaf_litter_feature"
+            "name": "minecraft:red_poplar_tree_with_leaf_litter_feature",
+            "description": "带枯叶堆的红色杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:red_shrub_single_block_feature"
+            "name": "minecraft:red_shrub_single_block_feature",
+            "description": "红灌木单侧方块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:redstone_ore_feature"
+            "name": "minecraft:redstone_ore_feature",
+            "description": "红石矿石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:roofed_tree_feature"
+            "name": "minecraft:roofed_tree_feature",
+            "description": "深色橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:roofed_tree_with_vines_feature"
+            "name": "minecraft:roofed_tree_with_vines_feature",
+            "description": "带藤蔓的深色橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:savanna_tree_feature"
+            "name": "minecraft:savanna_tree_feature",
+            "description": "热带草原树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_birch_forest_wildflowers_feature"
+            "name": "minecraft:scatter_birch_forest_wildflowers_feature",
+            "description": "散布桦木森林野花簇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_brown_mushroom_feature"
+            "name": "minecraft:scatter_brown_mushroom_feature",
+            "description": "散布棕色蘑菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_bush_feature"
+            "name": "minecraft:scatter_bush_feature",
+            "description": "散布灌木丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_cold_ocean_seagrass_feature"
+            "name": "minecraft:scatter_cold_ocean_seagrass_feature",
+            "description": "散布冷水海洋海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_deep_cold_ocean_seagrass_feature"
+            "name": "minecraft:scatter_deep_cold_ocean_seagrass_feature",
+            "description": "散布冷水深海海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_deep_ocean_seagrass_feature"
+            "name": "minecraft:scatter_deep_ocean_seagrass_feature",
+            "description": "散布深海海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_deep_warm_ocean_seagrass_feature"
+            "name": "minecraft:scatter_deep_warm_ocean_seagrass_feature",
+            "description": "散布深层暖水海洋海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_dry_grass_feature"
+            "name": "minecraft:scatter_dry_grass_feature",
+            "description": "散布枯草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_eyeblossom_feature"
+            "name": "minecraft:scatter_eyeblossom_feature",
+            "description": "散布眼眸花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_fern_feature"
+            "name": "minecraft:scatter_fern_feature",
+            "description": "散布蕨地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_flower_forest_flower_feature"
+            "name": "minecraft:scatter_flower_forest_flower_feature",
+            "description": "散布繁花森林花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_jungle_plant_feature"
+            "name": "minecraft:scatter_jungle_plant_feature",
+            "description": "散布丛林植物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_jungle_tree_cocoa_feature"
+            "name": "minecraft:scatter_jungle_tree_cocoa_feature",
+            "description": "散布丛林树可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_jungle_tree_lower_cocoa_feature"
+            "name": "minecraft:scatter_jungle_tree_lower_cocoa_feature",
+            "description": "散布丛林树下半部可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_jungle_tree_upper_cocoa_feature"
+            "name": "minecraft:scatter_jungle_tree_upper_cocoa_feature",
+            "description": "散布丛林树上半部可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_leaf_litter_feature"
+            "name": "minecraft:scatter_leaf_litter_feature",
+            "description": "散布枯叶堆地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_meadow_flower_feature"
+            "name": "minecraft:scatter_meadow_flower_feature",
+            "description": "散布草甸花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_meadow_tall_grass_feature"
+            "name": "minecraft:scatter_meadow_tall_grass_feature",
+            "description": "散布草甸高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_meadow_wildflowers_feature"
+            "name": "minecraft:scatter_meadow_wildflowers_feature",
+            "description": "散布草甸野花簇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_ocean_seagrass_feature"
+            "name": "minecraft:scatter_ocean_seagrass_feature",
+            "description": "散布海洋海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_overworld_flower_feature"
+            "name": "minecraft:scatter_overworld_flower_feature",
+            "description": "散布主世界花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_pale_hanging_moss_feature"
+            "name": "minecraft:scatter_pale_hanging_moss_feature",
+            "description": "散布苍白垂须地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_plains_flower_feature"
+            "name": "minecraft:scatter_plains_flower_feature",
+            "description": "散布平原花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_red_mushroom_feature"
+            "name": "minecraft:scatter_red_mushroom_feature",
+            "description": "散布红色蘑菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_red_shrub_bush_feature"
+            "name": "minecraft:scatter_red_shrub_bush_feature",
+            "description": "散布红灌木灌木丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_river_seagrass_feature"
+            "name": "minecraft:scatter_river_seagrass_feature",
+            "description": "散布河流海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_swamp_flower_feature"
+            "name": "minecraft:scatter_swamp_flower_feature",
+            "description": "散布沼泽花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_swamp_seagrass_feature"
+            "name": "minecraft:scatter_swamp_seagrass_feature",
+            "description": "散布沼泽海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_sweet_berry_bush_feature"
+            "name": "minecraft:scatter_sweet_berry_bush_feature",
+            "description": "散布甜浆果丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_taiga_plant_feature"
+            "name": "minecraft:scatter_taiga_plant_feature",
+            "description": "散布针叶林植物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_tall_grass_around_forest_foliage_feature"
+            "name": "minecraft:scatter_tall_grass_around_forest_foliage_feature",
+            "description": "散布高草丛周围森林树叶地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_tall_grass_around_tree_feature"
+            "name": "minecraft:scatter_tall_grass_around_tree_feature",
+            "description": "散布高草丛周围树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_tall_grass_feature"
+            "name": "minecraft:scatter_tall_grass_feature",
+            "description": "散布高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_warm_ocean_seagrass_feature"
+            "name": "minecraft:scatter_warm_ocean_seagrass_feature",
+            "description": "散布暖水海洋海草地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sculk_vein_feature"
+            "name": "minecraft:sculk_vein_feature",
+            "description": "幽匿脉络地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_beehive_feature"
+            "name": "minecraft:select_beehive_feature",
+            "description": "选择蜂箱地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_birch_tree_feature"
+            "name": "minecraft:select_birch_tree_feature",
+            "description": "选择白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_birch_tree_with_leaf_litter_feature"
+            "name": "minecraft:select_birch_tree_with_leaf_litter_feature",
+            "description": "带枯叶堆的选择白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_cocoa_feature"
+            "name": "minecraft:select_cocoa_feature",
+            "description": "选择可可果地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_dappled_forest_fallen_tree_decoration"
+            "name": "minecraft:select_dappled_forest_fallen_tree_decoration",
+            "description": "选择斑驳森林倒下的树装饰地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_jungle_plant_feature"
+            "name": "minecraft:select_jungle_plant_feature",
+            "description": "选择丛林植物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_jungle_tree_feature"
+            "name": "minecraft:select_jungle_tree_feature",
+            "description": "选择丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_log_mushroom_feature"
+            "name": "minecraft:select_log_mushroom_feature",
+            "description": "选择原木蘑菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_oak_tree_feature"
+            "name": "minecraft:select_oak_tree_feature",
+            "description": "选择橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_oak_tree_with_leaf_litter_feature"
+            "name": "minecraft:select_oak_tree_with_leaf_litter_feature",
+            "description": "带枯叶堆的选择橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_poplar_tree_feature"
+            "name": "minecraft:select_poplar_tree_feature",
+            "description": "选择杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_roofed_tree_feature"
+            "name": "minecraft:select_roofed_tree_feature",
+            "description": "选择深色橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_spruce_tree_feature"
+            "name": "minecraft:select_spruce_tree_feature",
+            "description": "选择云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_standing_oak_tree_feature"
+            "name": "minecraft:select_standing_oak_tree_feature",
+            "description": "选择站立橡树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_standing_spruce_tree_feature"
+            "name": "minecraft:select_standing_spruce_tree_feature",
+            "description": "选择站立云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_super_birch_tree_feature"
+            "name": "minecraft:select_super_birch_tree_feature",
+            "description": "选择特高白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_taiga_plant_feature"
+            "name": "minecraft:select_taiga_plant_feature",
+            "description": "选择针叶林植物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_tree_dappled_forest_feature"
+            "name": "minecraft:select_tree_dappled_forest_feature",
+            "description": "选择树斑驳森林地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:select_undecorated_jungle_tree_feature"
+            "name": "minecraft:select_undecorated_jungle_tree_feature",
+            "description": "选择无装饰的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:shelf_mushroom_feature"
+            "name": "minecraft:shelf_mushroom_feature",
+            "description": "层孔菇地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:short_dry_grass_feature"
+            "name": "minecraft:short_dry_grass_feature",
+            "description": "矮枯草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:silverfish_feature"
+            "name": "minecraft:silverfish_feature",
+            "description": "蠹虫地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:small_dripstone_feature"
+            "name": "minecraft:small_dripstone_feature",
+            "description": "小型滴水石地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:small_dripstone_snap_to_surface_feature"
+            "name": "minecraft:small_dripstone_snap_to_surface_feature",
+            "description": "小型滴水石地物（贴附表面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:snow_layer_feature"
+            "name": "minecraft:snow_layer_feature",
+            "description": "雪地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:snow_layer_scatter_feature"
+            "name": "minecraft:snow_layer_scatter_feature",
+            "description": "雪散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:snow_layer_snap_to_floor_feature"
+            "name": "minecraft:snow_layer_snap_to_floor_feature",
+            "description": "雪地物（贴附地面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spore_blossom_feature"
+            "name": "minecraft:spore_blossom_feature",
+            "description": "孢子花地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spore_blossom_snap_to_ceiling_feature"
+            "name": "minecraft:spore_blossom_snap_to_ceiling_feature",
+            "description": "孢子花地物（贴附洞顶）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spruce_tree_feature"
+            "name": "minecraft:spruce_tree_feature",
+            "description": "云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:spruce_tree_with_vines_feature"
+            "name": "minecraft:spruce_tree_with_vines_feature",
+            "description": "带藤蔓的云杉地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:stone_ore_host_feature"
+            "name": "minecraft:stone_ore_host_feature",
+            "description": "石头矿石宿主地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_pool_with_potent_sulfur"
+            "name": "minecraft:sulfur_pool_with_potent_sulfur",
+            "description": "带烈性硫黄的硫黄池地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_pool_with_potent_sulfur_snap_to_surface_feature"
+            "name": "minecraft:sulfur_pool_with_potent_sulfur_snap_to_surface_feature",
+            "description": "硫黄池带有烈性硫黄地物（贴附表面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_extra_large_1_feature"
+            "name": "minecraft:sulfur_spring_extra_large_1_feature",
+            "description": "硫黄泉特大1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_extra_large_1_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_extra_large_1_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉特大1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_extra_large_scatter_tuff_feature"
+            "name": "minecraft:sulfur_spring_extra_large_scatter_tuff_feature",
+            "description": "硫黄泉特大散布凝灰岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_large_1_feature"
+            "name": "minecraft:sulfur_spring_large_1_feature",
+            "description": "硫黄泉大型1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_large_1_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_large_1_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉大型1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_large_2_feature"
+            "name": "minecraft:sulfur_spring_large_2_feature",
+            "description": "硫黄泉大型2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_large_2_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_large_2_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉大型2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_large_scatter_tuff_feature"
+            "name": "minecraft:sulfur_spring_large_scatter_tuff_feature",
+            "description": "硫黄泉大型散布凝灰岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_1_feature"
+            "name": "minecraft:sulfur_spring_medium_1_feature",
+            "description": "硫黄泉中型1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_1_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_medium_1_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉中型1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_2_feature"
+            "name": "minecraft:sulfur_spring_medium_2_feature",
+            "description": "硫黄泉中型2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_2_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_medium_2_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉中型2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_3_feature"
+            "name": "minecraft:sulfur_spring_medium_3_feature",
+            "description": "硫黄泉中型3地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_3_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_medium_3_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉中型3地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_medium_scatter_tuff_feature"
+            "name": "minecraft:sulfur_spring_medium_scatter_tuff_feature",
+            "description": "硫黄泉中型散布凝灰岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_1_feature"
+            "name": "minecraft:sulfur_spring_small_1_feature",
+            "description": "硫黄泉小型1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_1_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_small_1_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉小型1地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_2_feature"
+            "name": "minecraft:sulfur_spring_small_2_feature",
+            "description": "硫黄泉小型2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_2_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_small_2_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉小型2地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_3_feature"
+            "name": "minecraft:sulfur_spring_small_3_feature",
+            "description": "硫黄泉小型3地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_3_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_small_3_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉小型3地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_4_feature"
+            "name": "minecraft:sulfur_spring_small_4_feature",
+            "description": "硫黄泉小型4地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_4_with_tuff_feature"
+            "name": "minecraft:sulfur_spring_small_4_with_tuff_feature",
+            "description": "带凝灰岩的硫黄泉小型4地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_small_scatter_tuff_feature"
+            "name": "minecraft:sulfur_spring_small_scatter_tuff_feature",
+            "description": "硫黄泉小型散布凝灰岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_trail_to_surface_snap_to_ceiling_feature"
+            "name": "minecraft:sulfur_spring_trail_to_surface_snap_to_ceiling_feature",
+            "description": "硫黄泉踪迹至地表地物（贴附洞顶）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_tuff_feature"
+            "name": "minecraft:sulfur_spring_tuff_feature",
+            "description": "硫黄泉凝灰岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_spring_tuff_snap_to_surface_feature"
+            "name": "minecraft:sulfur_spring_tuff_snap_to_surface_feature",
+            "description": "硫黄泉凝灰岩地物（贴附表面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sunflower_double_plant_feature"
+            "name": "minecraft:sunflower_double_plant_feature",
+            "description": "向日葵双层植物地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sunflower_double_plant_lower_feature"
+            "name": "minecraft:sunflower_double_plant_lower_feature",
+            "description": "向日葵双层植物地物（下层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sunflower_double_plant_patch_feature"
+            "name": "minecraft:sunflower_double_plant_patch_feature",
+            "description": "向日葵双层植物斑块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sunflower_double_plant_upper_feature"
+            "name": "minecraft:sunflower_double_plant_upper_feature",
+            "description": "向日葵双层植物地物（上层）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:super_birch_tree_feature"
+            "name": "minecraft:super_birch_tree_feature",
+            "description": "特高白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:super_birch_tree_with_beehive_feature"
+            "name": "minecraft:super_birch_tree_with_beehive_feature",
+            "description": "带蜂箱的特高白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:super_birch_tree_with_optional_beehive_feature"
+            "name": "minecraft:super_birch_tree_with_optional_beehive_feature",
+            "description": "可带蜂箱的特高白桦地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_tree_feature"
+            "name": "minecraft:swamp_tree_feature",
+            "description": "沼泽树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_tall_grass_feature"
+            "name": "minecraft:taiga_tall_grass_feature",
+            "description": "针叶林高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:tall_dry_grass_feature"
+            "name": "minecraft:tall_dry_grass_feature",
+            "description": "高枯草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:tall_grass_feature"
+            "name": "minecraft:tall_grass_feature",
+            "description": "高草丛地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:tall_mangrove_tree_feature"
+            "name": "minecraft:tall_mangrove_tree_feature",
+            "description": "高红树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:tall_mangrove_tree_with_beenest_feature"
+            "name": "minecraft:tall_mangrove_tree_with_beenest_feature",
+            "description": "带蜂巢的高红树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:tuff_feature"
+            "name": "minecraft:tuff_feature",
+            "description": "凝灰岩地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:undecorated_jungle_tree_feature"
+            "name": "minecraft:undecorated_jungle_tree_feature",
+            "description": "无装饰的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:undecorated_jungle_tree_with_vines_feature"
+            "name": "minecraft:undecorated_jungle_tree_with_vines_feature",
+            "description": "带藤蔓的无装饰的丛林树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underground_cave_carver_feature"
+            "name": "minecraft:underground_cave_carver_feature",
+            "description": "地下洞穴雕刻器地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underground_extra_cave_carver_feature"
+            "name": "minecraft:underground_extra_cave_carver_feature",
+            "description": "地下额外洞穴雕刻器地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underground_glow_lichen_feature"
+            "name": "minecraft:underground_glow_lichen_feature",
+            "description": "地下发光地衣地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underground_underwater_cave_carver_feature"
+            "name": "minecraft:underground_underwater_cave_carver_feature",
+            "description": "地下水下洞穴雕刻器地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underwater_magma_feature"
+            "name": "minecraft:underwater_magma_feature",
+            "description": "水下岩浆块地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underwater_magma_snap_to_surface_feature"
+            "name": "minecraft:underwater_magma_snap_to_surface_feature",
+            "description": "水下岩浆块地物（贴附表面）（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:underwater_magma_underground_feature"
+            "name": "minecraft:underwater_magma_underground_feature",
+            "description": "水下岩浆块地下地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:vines_single_face_scatter_feature"
+            "name": "minecraft:vines_single_face_scatter_feature",
+            "description": "藤蔓单面散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_fungus_feature"
+            "name": "minecraft:warped_fungus_feature",
+            "description": "诡异菌地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_fungus_scatter_feature"
+            "name": "minecraft:warped_fungus_scatter_feature",
+            "description": "诡异菌散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_roots_feature"
+            "name": "minecraft:warped_roots_feature",
+            "description": "诡异菌索地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_roots_scatter_feature"
+            "name": "minecraft:warped_roots_scatter_feature",
+            "description": "诡异菌索散布地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:yellow_poplar_tree_feature"
+            "name": "minecraft:yellow_poplar_tree_feature",
+            "description": "黄色杨树地物（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:yellow_poplar_tree_with_leaf_litter_feature"
+            "name": "minecraft:yellow_poplar_tree_with_leaf_litter_feature",
+            "description": "带枯叶堆的黄色杨树地物（AI翻译，仅供参考）"
         }
     ]
 }

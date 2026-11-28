@@ -3,6 +3,10 @@
     "type": "normal",
     "content": [
         {
+            "name": "actor",
+            "description": "实体（AI翻译，仅供参考）"
+        },
+        {
             "name": "adult_piglin",
             "description": "成年猪灵"
         },
@@ -13,6 +17,10 @@
         {
             "name": "animal",
             "description": "动物"
+        },
+        {
+            "name": "aquatic",
+            "description": "水生生物"
         },
         {
             "name": "armadillo",
@@ -27,6 +35,10 @@
             "description": "盔甲匠"
         },
         {
+            "name": "arrow",
+            "description": "箭"
+        },
+        {
             "name": "arthropod",
             "description": "节肢生物"
         },
@@ -39,8 +51,28 @@
             "description": "美西螈"
         },
         {
+            "name": "baby_husk",
+            "description": "幼年尸壳（AI翻译，仅供参考）"
+        },
+        {
+            "name": "baby_piglin",
+            "description": "幼年猪灵（AI翻译，仅供参考）"
+        },
+        {
             "name": "baby_turtle",
             "description": "幼年海龟"
+        },
+        {
+            "name": "baby_undead",
+            "description": "幼年亡灵生物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "baby_zombie",
+            "description": "幼年僵尸（AI翻译，仅供参考）"
+        },
+        {
+            "name": "baby_zombie_pigman",
+            "description": "幼年僵尸猪灵（AI翻译，仅供参考）"
         },
         {
             "name": "bat",
@@ -71,12 +103,20 @@
             "description": "旋风人"
         },
         {
+            "name": "breeze_wind_charge_projectile",
+            "description": "风弹（AI翻译，仅供参考）"
+        },
+        {
             "name": "butcher",
             "description": "屠夫"
         },
         {
             "name": "camel",
             "description": "骆驼"
+        },
+        {
+            "name": "camel_husk",
+            "description": "骆驼尸壳"
         },
         {
             "name": "cartographer",
@@ -103,6 +143,10 @@
             "description": "鳕鱼"
         },
         {
+            "name": "copper_golem",
+            "description": "铜傀儡"
+        },
+        {
             "name": "cow",
             "description": "牛"
         },
@@ -113,6 +157,10 @@
         {
             "name": "creeper",
             "description": "苦力怕"
+        },
+        {
+            "name": "cushion",
+            "description": "坐垫"
         },
         {
             "name": "dolphin",
@@ -127,8 +175,20 @@
             "description": "末影龙"
         },
         {
+            "name": "dragon_fireball",
+            "description": "末影龙火球"
+        },
+        {
             "name": "drowned",
             "description": "溺尸"
+        },
+        {
+            "name": "egg",
+            "description": "鸡蛋"
+        },
+        {
+            "name": "ender_pearl",
+            "description": "末影珍珠"
         },
         {
             "name": "enderman",
@@ -147,12 +207,24 @@
             "description": "农民"
         },
         {
+            "name": "fireball",
+            "description": "火球"
+        },
+        {
+            "name": "fireworks_rocket",
+            "description": "烟花火箭（AI翻译，仅供参考）"
+        },
+        {
             "name": "fish",
             "description": "鱼"
         },
         {
             "name": "fisherman",
             "description": "渔夫"
+        },
+        {
+            "name": "fishing_hook",
+            "description": "浮漂（AI翻译，仅供参考）"
         },
         {
             "name": "fletcher",
@@ -183,6 +255,10 @@
             "description": "远古守卫者"
         },
         {
+            "name": "happy_ghast",
+            "description": "快乐恶魂"
+        },
+        {
             "name": "hoglin",
             "description": "疣猪兽"
         },
@@ -205,6 +281,10 @@
         {
             "name": "husk",
             "description": "尸壳"
+        },
+        {
+            "name": "husk_rider",
+            "description": "尸壳骑乘者（AI翻译，仅供参考）"
         },
         {
             "name": "illager",
@@ -235,8 +315,16 @@
             "description": "轻型生物"
         },
         {
+            "name": "lingering_potion",
+            "description": "滞留药水"
+        },
+        {
             "name": "llama",
             "description": "羊驼"
+        },
+        {
+            "name": "llama_spit",
+            "description": "羊驼唾沫"
         },
         {
             "name": "magmacube",
@@ -267,6 +355,10 @@
             "description": "哞菇"
         },
         {
+            "name": "nautilus",
+            "description": "鹦鹉螺"
+        },
+        {
             "name": "nitwit",
             "description": "傻子村民"
         },
@@ -289,6 +381,10 @@
         {
             "name": "panda_aggressive",
             "description": "好斗的熊猫"
+        },
+        {
+            "name": "parched",
+            "description": "焦骸"
         },
         {
             "name": "parrot_tame",
@@ -339,6 +435,10 @@
             "description": "神职人员（牧师）"
         },
         {
+            "name": "projectile",
+            "description": "弹射物"
+        },
+        {
             "name": "pufferfish",
             "description": "河豚"
         },
@@ -367,6 +467,10 @@
             "description": "潜影贝"
         },
         {
+            "name": "shulker_bullet",
+            "description": "潜影弹"
+        },
+        {
             "name": "silverfish",
             "description": "蠹虫"
         },
@@ -383,8 +487,16 @@
             "description": "史莱姆"
         },
         {
+            "name": "small_fireball",
+            "description": "小火球"
+        },
+        {
             "name": "sniffer",
             "description": "嗅探兽"
+        },
+        {
+            "name": "snowball",
+            "description": "雪球"
         },
         {
             "name": "snowgolem",
@@ -393,6 +505,10 @@
         {
             "name": "spider",
             "description": "蜘蛛"
+        },
+        {
+            "name": "splash_potion",
+            "description": "喷溅药水"
         },
         {
             "name": "squid",
@@ -419,8 +535,16 @@
             "description": "幼年炽足兽"
         },
         {
+            "name": "sulfur_cube",
+            "description": "硫方怪"
+        },
+        {
             "name": "tadpole",
             "description": "蝌蚪"
+        },
+        {
+            "name": "thrown_trident",
+            "description": "三叉戟（AI翻译，仅供参考）"
         },
         {
             "name": "tnt",
@@ -499,8 +623,20 @@
             "description": "凋灵"
         },
         {
+            "name": "wither_skull",
+            "description": "凋灵之首"
+        },
+        {
+            "name": "wither_skull_dangerous",
+            "description": "蓝色凋灵之首（AI翻译，仅供参考）"
+        },
+        {
             "name": "wolf",
             "description": "狼"
+        },
+        {
+            "name": "xp_bottle",
+            "description": "附魔之瓶（AI翻译，仅供参考）"
         },
         {
             "name": "zoglin",
@@ -519,8 +655,16 @@
             "description": "僵尸"
         },
         {
+            "name": "zombie_nautilus",
+            "description": "僵尸鹦鹉螺"
+        },
+        {
             "name": "zombie_pigman",
             "description": "僵尸猪灵"
+        },
+        {
+            "name": "zombie_rider",
+            "description": "僵尸骑乘者（AI翻译，仅供参考）"
         },
         {
             "name": "zombie_villager",

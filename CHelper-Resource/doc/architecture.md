@@ -98,8 +98,9 @@ CHelper-Resource/
    - netease：叠加 `netease_extra/<branch>/<类别>.json` 中缺失的 ID（只多不少）；
    - 写出 `manifest.json` 与 ID 文件（4 空格缩进、CRLF、无末尾换行）；
    - 导出已复核命令结构，说明和 brief 从 patched Wiki 自动提取并匹配；缺少来源时阻止导出。
-   - 静态grammar/JSON/repeat直接来自`data/resource_definitions`；成功生成后刷新对应`resources`快照，旧快照不参与选择或回退。
+   - 静态 grammar、JSON 和 repeat 直接来自 `data/resource_definitions`。
    - execute 应用固定 patch，网易分支补齐既有扩展目录。
+6. 复核生成的资源后，运行 `mise run resources:sync` 更新 `resources` 中的内置快照。
 
 ## 版本特性开关
 

@@ -71,10 +71,6 @@
             "description": "积雪山坡背景音乐"
         },
         {
-            "name": "music.game.soul_sand_valley",
-            "description": "灵魂沙峡谷背景音乐"
-        },
-        {
             "name": "music.game.soulsand_valley",
             "description": "灵魂沙峡谷背景音乐"
         },
@@ -131,6 +127,14 @@
             "description": "繁花森林背景音乐"
         },
         {
+            "name": "music.overworld.forest",
+            "description": "森林背景音乐（AI翻译，仅供参考）"
+        },
+        {
+            "name": "music.overworld.frozen_peaks",
+            "description": "冰封山峰背景音乐（AI翻译，仅供参考）"
+        },
+        {
             "name": "music.overworld.grove",
             "description": "雪林背景音乐"
         },
@@ -151,8 +155,16 @@
             "description": "繁茂洞穴背景音乐"
         },
         {
+            "name": "music.overworld.meadow",
+            "description": "草甸背景音乐（AI翻译，仅供参考）"
+        },
+        {
             "name": "music.overworld.mesa",
             "description": "恶地背景音乐"
+        },
+        {
+            "name": "music.overworld.old_growth_taiga",
+            "description": "原始针叶林背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "music.overworld.snowy_slopes",
@@ -161,6 +173,14 @@
         {
             "name": "music.overworld.stony_peaks",
             "description": "裸岩山峰背景音乐"
+        },
+        {
+            "name": "music.overworld.sulfur_caves",
+            "description": "硫黄洞穴背景音乐（AI翻译，仅供参考）"
+        },
+        {
+            "name": "music.overworld.swamp_music",
+            "description": "沼泽背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "record.11",
@@ -177,6 +197,9 @@
         {
             "name": "record.blocks",
             "description": "音乐唱片（C418 - blocks）"
+        },
+        {
+            "name": "record.bounce"
         },
         {
             "name": "record.cat",
@@ -197,6 +220,9 @@
         {
             "name": "record.far",
             "description": "音乐唱片（C418 - far）"
+        },
+        {
+            "name": "record.lava_chicken"
         },
         {
             "name": "record.mall",
@@ -229,6 +255,9 @@
         {
             "name": "record.strad",
             "description": "音乐唱片（C418 - strad）"
+        },
+        {
+            "name": "record.tears"
         },
         {
             "name": "record.wait",

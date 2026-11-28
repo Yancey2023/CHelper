@@ -59,12 +59,20 @@
             "description": "灵魂沙峡谷：怪异的噪声"
         },
         {
+            "name": "ambient.underwater.additions",
+            "description": "水下：环境附加音效（AI翻译，仅供参考）"
+        },
+        {
             "name": "ambient.underwater.enter",
             "description": "玩家：进入水中"
         },
         {
             "name": "ambient.underwater.exit",
             "description": "玩家：离开水中"
+        },
+        {
+            "name": "ambient.underwater.loop",
+            "description": "水下：环境循环音效（AI翻译，仅供参考）"
         },
         {
             "name": "ambient.warped_forest.additions",
@@ -85,6 +93,10 @@
         {
             "name": "ambient.weather.rain",
             "description": "雨：落下"
+        },
+        {
+            "name": "ambient.weather.the_end_light_flash",
+            "description": "末地：闪光（AI翻译，仅供参考）"
         },
         {
             "name": "ambient.weather.thunder",
@@ -119,12 +131,20 @@
             "description": "锁链盔甲：碰擦"
         },
         {
+            "name": "armor.equip_copper",
+            "description": "铜盔甲：被装备（AI翻译，仅供参考）"
+        },
+        {
             "name": "armor.equip_diamond",
             "description": "钻石盔甲：碰擦"
         },
         {
+            "name": "armor.equip_elytra",
+            "description": "鞘翅：沙沙作响"
+        },
+        {
             "name": "armor.equip_generic",
-            "description": "盔甲：装备"
+            "description": "盔甲：被装备"
         },
         {
             "name": "armor.equip_gold",
@@ -144,7 +164,7 @@
         },
         {
             "name": "armor.equip_wolf",
-            "description": "狼铠：装备"
+            "description": "狼铠：被装备"
         },
         {
             "name": "armor.repair_wolf",
@@ -168,7 +188,7 @@
         },
         {
             "name": "beacon.power",
-            "description": "信标：选择效果"
+            "description": "信标效果：被选中"
         },
         {
             "name": "block.bamboo.break",
@@ -239,12 +259,24 @@
             "description": "箭：击中"
         },
         {
+            "name": "block.cactus_flower.break",
+            "description": "仙人掌花：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.cactus_flower.place",
+            "description": "仙人掌花：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "block.campfire.crackle",
             "description": "营火：噼啪作响"
         },
         {
             "name": "block.cartography_table.use",
-            "description": "地图：绘制"
+            "description": "地图：被绘制"
+        },
+        {
+            "name": "block.cave_vines.place",
+            "description": "洞穴藤蔓：被放置"
         },
         {
             "name": "block.chorusflower.death",
@@ -255,7 +287,28 @@
             "description": "紫颂花：生长"
         },
         {
-            "name": "block.click"
+            "name": "block.cinnabar.break",
+            "description": "朱砂：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.cinnabar.fall",
+            "description": "朱砂：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.cinnabar.hit",
+            "description": "朱砂：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.cinnabar.place",
+            "description": "朱砂：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.cinnabar.step",
+            "description": "朱砂：被踩上（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.click",
+            "description": "方块：点击（AI翻译，仅供参考）"
         },
         {
             "name": "block.composter.empty",
@@ -263,7 +316,7 @@
         },
         {
             "name": "block.composter.fill",
-            "description": "堆肥桶：填充"
+            "description": "堆肥桶：被填充"
         },
         {
             "name": "block.composter.fill_success",
@@ -280,6 +333,50 @@
         {
             "name": "block.copper_bulb.turn_on",
             "description": "铜灯：亮起"
+        },
+        {
+            "name": "block.copper_chest.closed",
+            "description": "箱子：关闭"
+        },
+        {
+            "name": "block.copper_chest.open",
+            "description": "箱子：开启"
+        },
+        {
+            "name": "block.copper_chest.oxidized.closed",
+            "description": "氧化的铜箱子：关闭（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_chest.oxidized.open",
+            "description": "氧化的铜箱子：打开（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_chest.weathered.closed",
+            "description": "锈蚀的铜箱子：关闭（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_chest.weathered.open",
+            "description": "锈蚀的铜箱子：打开（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_golem_statue.break",
+            "description": "铜傀儡像：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_golem_statue.fall",
+            "description": "铜傀儡像：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_golem_statue.hit",
+            "description": "铜傀儡像：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_golem_statue.place",
+            "description": "铜傀儡像：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.copper_golem_statue.step",
+            "description": "铜傀儡像：被踩上（AI翻译，仅供参考）"
         },
         {
             "name": "block.creaking_heart.ambient",
@@ -314,6 +411,10 @@
             "description": "嘎枝之心：咕哝"
         },
         {
+            "name": "block.deadbush.ambient",
+            "description": "干枯声"
+        },
+        {
             "name": "block.decorated_pot.insert",
             "description": "饰纹陶罐：装入"
         },
@@ -322,8 +423,44 @@
             "description": "饰纹陶罐：晃动"
         },
         {
+            "name": "block.dried_ghast.ambient",
+            "description": "干燥声"
+        },
+        {
+            "name": "block.dried_ghast.ambient_water",
+            "description": "失水恶魂：补水"
+        },
+        {
+            "name": "block.dried_ghast.break",
+            "description": "失水恶魂：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.dried_ghast.fall",
+            "description": "失水恶魂：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.dried_ghast.place",
+            "description": "失水恶魂：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.dried_ghast.place_in_water",
+            "description": "失水恶魂：浸泡"
+        },
+        {
+            "name": "block.dried_ghast.state_change",
+            "description": "失水恶魂：恢复"
+        },
+        {
+            "name": "block.dried_ghast.step",
+            "description": "失水恶魂：被踩上（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.dry_grass.ambient.attached",
+            "description": "风声"
+        },
+        {
             "name": "block.enchanting_table.use",
-            "description": "附魔台：使用"
+            "description": "附魔台：被使用"
         },
         {
             "name": "block.end_portal.spawn",
@@ -358,20 +495,24 @@
             "description": "方块：无权限"
         },
         {
+            "name": "block.firefly_bush.ambient",
+            "description": "萤火虫：嗡嗡"
+        },
+        {
             "name": "block.furnace.lit",
             "description": "熔炉：噼啪作响"
         },
         {
             "name": "block.grindstone.use",
-            "description": "砂轮：使用"
+            "description": "砂轮：被使用"
         },
         {
             "name": "block.itemframe.add_item",
-            "description": "物品展示框：填充"
+            "description": "物品展示框：被填充"
         },
         {
             "name": "block.itemframe.break",
-            "description": "物品展示框：被破坏"
+            "description": "物品展示框：损坏"
         },
         {
             "name": "block.itemframe.place",
@@ -406,8 +547,20 @@
             "description": "灯笼：被踩上"
         },
         {
+            "name": "block.leaf_litter.break",
+            "description": "枯叶堆：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.leaf_litter.place",
+            "description": "枯叶堆：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.leaf_litter.step",
+            "description": "枯叶堆：被踩上（AI翻译，仅供参考）"
+        },
+        {
             "name": "block.loom.use",
-            "description": "织布机：使用"
+            "description": "织布机：被使用"
         },
         {
             "name": "block.mangrove_roots.break",
@@ -432,6 +585,10 @@
         {
             "name": "block.mob_spawner.break",
             "description": "刷怪笼：被破坏"
+        },
+        {
+            "name": "block.mob_spawner.place",
+            "description": "刷怪笼：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "block.mob_spawner.step",
@@ -522,6 +679,86 @@
             "description": "怪异的噪声"
         },
         {
+            "name": "block.poplar_leaves.ambient",
+            "description": "树叶：沙沙作响"
+        },
+        {
+            "name": "block.poplar_leaves.break",
+            "description": "杨树树叶：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.poplar_leaves.fall",
+            "description": "杨树树叶：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.poplar_leaves.hit",
+            "description": "杨树树叶：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.poplar_leaves.jump",
+            "description": "杨树树叶：某物跳跃（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.poplar_leaves.land",
+            "description": "杨树树叶：某物着陆（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.poplar_leaves.place",
+            "description": "杨树树叶：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.poplar_leaves.step",
+            "description": "杨树树叶：被踩上（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.ambient",
+            "description": "有毒气体：冒出"
+        },
+        {
+            "name": "block.potent_sulfur.break",
+            "description": "烈性硫黄：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.fall",
+            "description": "烈性硫黄：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.geyser_continuous_eruption_active",
+            "description": "烈性硫黄间歇泉：持续喷发（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.geyser_continuous_eruption_start",
+            "description": "烈性硫黄间歇泉：开始持续喷发（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.geyser_eruption_active",
+            "description": "烈性硫黄间歇泉：喷发（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.geyser_eruption_start",
+            "description": "硫黄涌泉：喷涌"
+        },
+        {
+            "name": "block.potent_sulfur.hit",
+            "description": "烈性硫黄：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.place",
+            "description": "烈性硫黄：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.potent_sulfur.step",
+            "description": "烈性硫黄：被踩上（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.red_shrub.break",
+            "description": "红灌木：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.red_shrub.place",
+            "description": "红灌木：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "block.resin.break",
             "description": "树脂块：被破坏"
         },
@@ -562,6 +799,10 @@
             "description": "树脂砖：被踩上"
         },
         {
+            "name": "block.sand.ambient",
+            "description": "沙沙声"
+        },
+        {
             "name": "block.scaffolding.break",
             "description": "脚手架：被破坏"
         },
@@ -586,6 +827,54 @@
             "description": "脚手架：被踩上"
         },
         {
+            "name": "block.shelf.activate",
+            "description": "展示架：激活"
+        },
+        {
+            "name": "block.shelf.break",
+            "description": "展示架：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.shelf.deactivate",
+            "description": "展示架：取消激活"
+        },
+        {
+            "name": "block.shelf.multi_swap",
+            "description": "物品：交换"
+        },
+        {
+            "name": "block.shelf.open",
+            "description": "展示架：打开（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.shelf.place_item",
+            "description": "物品：被放入"
+        },
+        {
+            "name": "block.shelf.single_swap",
+            "description": "物品：交换"
+        },
+        {
+            "name": "block.shelf_mushroom.break",
+            "description": "层孔菇：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.shelf_mushroom.fall",
+            "description": "层孔菇：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.shelf_mushroom.land",
+            "description": "层孔菇：某物着陆（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.shelf_mushroom.place",
+            "description": "层孔菇：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.shelf_mushroom.step",
+            "description": "层孔菇：被踩上（AI翻译，仅供参考）"
+        },
+        {
             "name": "block.sign.waxed_interact_fail",
             "description": "告示牌：晃动"
         },
@@ -603,7 +892,82 @@
         },
         {
             "name": "block.stonecutter.use",
-            "description": "切石机：使用"
+            "description": "切石机：被使用"
+        },
+        {
+            "name": "block.straw_bed.break",
+            "description": "麦秆床：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.straw_bed.break_leave",
+            "description": "麦秆床：损坏"
+        },
+        {
+            "name": "block.straw_bed.fall",
+            "description": "麦秆床：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.straw_bed.hit",
+            "description": "麦秆床：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.straw_bed.jump",
+            "description": "麦秆床：某物跳跃（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.straw_bed.land",
+            "description": "麦秆床：某物着陆（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.straw_bed.place",
+            "description": "麦秆床：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.straw_bed.step",
+            "description": "麦秆床：被踩上（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur.break",
+            "description": "硫黄：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur.fall",
+            "description": "硫黄：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur.hit",
+            "description": "硫黄：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur.place",
+            "description": "硫黄：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur.step",
+            "description": "硫黄：被踩上（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur_spike.break",
+            "description": "硫黄尖锥：被破坏（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur_spike.fall",
+            "description": "硫黄尖锥：某物摔落（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur_spike.hit",
+            "description": "硫黄尖锥：损坏中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur_spike.land"
+        },
+        {
+            "name": "block.sulfur_spike.place",
+            "description": "硫黄尖锥：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "block.sulfur_spike.step",
+            "description": "硫黄尖锥：被踩上（AI翻译，仅供参考）"
         },
         {
             "name": "block.sweet_berry_bush.break",
@@ -632,6 +996,38 @@
         {
             "name": "block.turtle_egg.drop",
             "description": "海龟：产卵"
+        },
+        {
+            "name": "block.weeping_vines.break",
+            "description": "垂泪藤：被破坏"
+        },
+        {
+            "name": "block.weeping_vines.fall",
+            "description": "垂泪藤：某物摔落"
+        },
+        {
+            "name": "block.weeping_vines.hit",
+            "description": "垂泪藤：损坏中"
+        },
+        {
+            "name": "block.weeping_vines.jump",
+            "description": "垂泪藤：某物跳跃"
+        },
+        {
+            "name": "block.weeping_vines.land",
+            "description": "垂泪藤：某物着陆"
+        },
+        {
+            "name": "block.weeping_vines.place",
+            "description": "垂泪藤：被放置"
+        },
+        {
+            "name": "block.weeping_vines.step",
+            "description": "垂泪藤：被踩上"
+        },
+        {
+            "name": "block.weeping_vines.use",
+            "description": "垂泪藤：被使用"
         },
         {
             "name": "bloom.sculk_catalyst",
@@ -734,6 +1130,10 @@
             "description": "沉重核心：被破坏"
         },
         {
+            "name": "break.iron",
+            "description": "铁质方块：被破坏"
+        },
+        {
             "name": "break.large_amethyst_bud",
             "description": "大型紫晶芽：被破坏"
         },
@@ -815,23 +1215,23 @@
         },
         {
             "name": "brush.generic",
-            "description": "刷子：刷扫中"
+            "description": "刷扫中"
         },
         {
             "name": "brush.suspicious_gravel",
-            "description": "刷子：刷扫沙砾中"
+            "description": "刷扫沙砾中"
         },
         {
             "name": "brush.suspicious_sand",
-            "description": "刷子：刷扫沙子中"
+            "description": "刷扫沙子中"
         },
         {
             "name": "brush_completed.suspicious_gravel",
-            "description": "刷子：刷扫沙砾完毕"
+            "description": "刷扫沙砾完毕"
         },
         {
             "name": "brush_completed.suspicious_sand",
-            "description": "刷子：刷扫沙子完毕"
+            "description": "刷扫沙子完毕"
         },
         {
             "name": "bubble.down",
@@ -851,7 +1251,7 @@
         },
         {
             "name": "bubble.upinside",
-            "description": "气泡：飞升"
+            "description": "气泡：上升"
         },
         {
             "name": "bucket.empty_fish",
@@ -891,15 +1291,15 @@
         },
         {
             "name": "bundle.insert",
-            "description": "物品：装入袋中"
+            "description": "物品：被装入袋中"
         },
         {
             "name": "bundle.insert_fail",
-            "description": "收纳袋：已满"
+            "description": "收纳袋：拒绝物品"
         },
         {
             "name": "bundle.remove_one",
-            "description": "物品：从袋中取出"
+            "description": "物品：被取出袋中"
         },
         {
             "name": "cake.add_candle",
@@ -1043,7 +1443,7 @@
         },
         {
             "name": "close.bamboo_wood_trapdoor",
-            "description": "竹栅栏门：关闭"
+            "description": "竹活板门：关闭"
         },
         {
             "name": "close.cherry_wood_door",
@@ -1227,7 +1627,7 @@
         },
         {
             "name": "dig.fungus",
-            "description": "菌类：被破坏"
+            "description": "下界菌：被破坏"
         },
         {
             "name": "dig.grass",
@@ -1334,8 +1734,32 @@
             "description": "呼啸声"
         },
         {
+            "name": "entity.cushion.break",
+            "description": "坐垫：损坏"
+        },
+        {
+            "name": "entity.cushion.get_up",
+            "description": "离开坐垫"
+        },
+        {
+            "name": "entity.cushion.place",
+            "description": "坐垫：被放置"
+        },
+        {
+            "name": "entity.cushion.sit",
+            "description": "坐上坐垫"
+        },
+        {
+            "name": "entity.fox.teleport",
+            "description": "狐狸：传送"
+        },
+        {
             "name": "entity.generic.splash",
-            "description": "溅起水花"
+            "description": "某物：溅起水花"
+        },
+        {
+            "name": "entity.player.teleport",
+            "description": "玩家：传送"
         },
         {
             "name": "entity.wither_skeleton.ambient",
@@ -1610,6 +2034,10 @@
             "description": "烟花：闪烁"
         },
         {
+            "name": "game.player.attack.critical",
+            "description": "暴击"
+        },
+        {
             "name": "game.player.attack.nodamage",
             "description": "玩家：轻击"
         },
@@ -1744,6 +2172,10 @@
         {
             "name": "hit.honey_block",
             "description": "蜂蜜块：损坏中"
+        },
+        {
+            "name": "hit.iron",
+            "description": "铁质方块：损坏中"
         },
         {
             "name": "hit.ladder",
@@ -1918,6 +2350,10 @@
             "description": "氧气值：减少"
         },
         {
+            "name": "imitate.fuse",
+            "description": "鹦鹉：嘶~"
+        },
+        {
             "name": "insert.chiseled_bookshelf",
             "description": "书：被放入"
         },
@@ -1938,8 +2374,40 @@
             "description": "书：放置"
         },
         {
+            "name": "item.enchant.lunge1",
+            "description": "突进 I：触发（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.enchant.lunge2",
+            "description": "突进 II：触发（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.enchant.lunge3",
+            "description": "突进 III：触发（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.firecharge.use",
+            "description": "火焰弹：呼啸"
+        },
+        {
             "name": "item.shield.block",
             "description": "盾牌：格挡"
+        },
+        {
+            "name": "item.spear.attack_hit",
+            "description": "矛：戳刺"
+        },
+        {
+            "name": "item.spear.attack_miss",
+            "description": "矛：戳刺"
+        },
+        {
+            "name": "item.spear.hit",
+            "description": "矛：击中"
+        },
+        {
+            "name": "item.spear.use",
+            "description": "持矛冲锋"
         },
         {
             "name": "item.spyglass.stop_using",
@@ -1948,6 +2416,14 @@
         {
             "name": "item.spyglass.use",
             "description": "望远镜：放大"
+        },
+        {
+            "name": "item.sulfur_cube.empty",
+            "description": "硫方怪：取出体内的方块（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.sulfur_cube.fill",
+            "description": "硫方怪：吸收方块（AI翻译，仅供参考）"
         },
         {
             "name": "item.trident.hit",
@@ -1980,6 +2456,22 @@
         {
             "name": "item.trident.thunder",
             "description": "三叉戟：电闪雷鸣"
+        },
+        {
+            "name": "item.wooden_spear.attack_hit",
+            "description": "木矛：攻击命中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.wooden_spear.attack_miss",
+            "description": "木矛：攻击落空（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.wooden_spear.hit",
+            "description": "木矛：命中（AI翻译，仅供参考）"
+        },
+        {
+            "name": "item.wooden_spear.use",
+            "description": "木矛：被使用（AI翻译，仅供参考）"
         },
         {
             "name": "jump.ancient_debris",
@@ -2294,8 +2786,12 @@
             "description": "木头：某物着陆"
         },
         {
+            "name": "lead.break",
+            "description": "拴绳：断开"
+        },
+        {
             "name": "leashknot.break",
-            "description": "拴绳结：被破坏"
+            "description": "拴绳结：损坏"
         },
         {
             "name": "leashknot.place",
@@ -2466,6 +2962,150 @@
             "description": "美西螈：游泳"
         },
         {
+            "name": "mob.baby_cat.ambient",
+            "description": "幼年猫：喵~"
+        },
+        {
+            "name": "mob.baby_cat.death",
+            "description": "幼年猫：死亡"
+        },
+        {
+            "name": "mob.baby_cat.eat",
+            "description": "幼年猫：进食"
+        },
+        {
+            "name": "mob.baby_cat.hurt",
+            "description": "幼年猫：受伤"
+        },
+        {
+            "name": "mob.baby_chicken.ambient",
+            "description": "幼年鸡：叽叽叫"
+        },
+        {
+            "name": "mob.baby_chicken.death",
+            "description": "幼年鸡：死亡"
+        },
+        {
+            "name": "mob.baby_chicken.hurt",
+            "description": "幼年鸡：受伤"
+        },
+        {
+            "name": "mob.baby_chicken.step",
+            "description": "幼年鸡：叽叽叫"
+        },
+        {
+            "name": "mob.baby_horse.ambient",
+            "description": "幼年马：嘶鸣"
+        },
+        {
+            "name": "mob.baby_horse.angry",
+            "description": "幼年马：嘶鸣"
+        },
+        {
+            "name": "mob.baby_horse.breathe",
+            "description": "幼年马：呼吸"
+        },
+        {
+            "name": "mob.baby_horse.death",
+            "description": "幼年马：死亡"
+        },
+        {
+            "name": "mob.baby_horse.eat",
+            "description": "幼年马：进食"
+        },
+        {
+            "name": "mob.baby_horse.hurt",
+            "description": "幼年马：受伤"
+        },
+        {
+            "name": "mob.baby_horse.land",
+            "description": "幼年马：嘶鸣"
+        },
+        {
+            "name": "mob.baby_nautilus.ambient",
+            "description": "幼年鹦鹉螺：啾啾"
+        },
+        {
+            "name": "mob.baby_nautilus.ambient.in.water",
+            "description": "幼年鹦鹉螺：啾啾"
+        },
+        {
+            "name": "mob.baby_nautilus.death",
+            "description": "幼年鹦鹉螺：死亡"
+        },
+        {
+            "name": "mob.baby_nautilus.death.in.water",
+            "description": "幼年鹦鹉螺：死亡"
+        },
+        {
+            "name": "mob.baby_nautilus.eat",
+            "description": "幼年鹦鹉螺：进食"
+        },
+        {
+            "name": "mob.baby_nautilus.hurt",
+            "description": "幼年鹦鹉螺：受伤"
+        },
+        {
+            "name": "mob.baby_nautilus.hurt.in.water",
+            "description": "幼年鹦鹉螺：受伤"
+        },
+        {
+            "name": "mob.baby_nautilus.swim",
+            "description": "幼年鹦鹉螺：游泳"
+        },
+        {
+            "name": "mob.baby_pig.ambient",
+            "description": "幼年猪：哼叫"
+        },
+        {
+            "name": "mob.baby_pig.death",
+            "description": "幼年猪：死亡"
+        },
+        {
+            "name": "mob.baby_pig.eat",
+            "description": "幼年猪：进食"
+        },
+        {
+            "name": "mob.baby_pig.hurt",
+            "description": "幼年猪：受伤"
+        },
+        {
+            "name": "mob.baby_pig.step",
+            "description": "幼年猪：行走（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.baby_wolf.bark",
+            "description": "幼年狼：嗷~"
+        },
+        {
+            "name": "mob.baby_wolf.death",
+            "description": "幼年狼：死亡"
+        },
+        {
+            "name": "mob.baby_wolf.growl",
+            "description": "幼年狼：嚎叫"
+        },
+        {
+            "name": "mob.baby_wolf.hurt",
+            "description": "幼年狼：受伤"
+        },
+        {
+            "name": "mob.baby_wolf.panting",
+            "description": "幼年狼：喘息"
+        },
+        {
+            "name": "mob.baby_wolf.shake",
+            "description": "幼年狼：抖动（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.baby_wolf.step",
+            "description": "幼年狼：行走（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.baby_wolf.whine",
+            "description": "幼年狼：呜咽"
+        },
+        {
             "name": "mob.bat.death",
             "description": "蝙蝠：死亡"
         },
@@ -2503,7 +3143,23 @@
         },
         {
             "name": "mob.bee.sting",
-            "description": "蜜蜂：刺蛰"
+            "description": "蜜蜂：刺蜇"
+        },
+        {
+            "name": "mob.big_pig.death",
+            "description": "大型猪：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.big_pig.eat",
+            "description": "幼年猪：进食"
+        },
+        {
+            "name": "mob.big_pig.hurt",
+            "description": "大型猪：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.big_pig.say",
+            "description": "大型猪：叫喊（AI翻译，仅供参考）"
         },
         {
             "name": "mob.blaze.breathe",
@@ -2626,6 +3282,46 @@
             "description": "骆驼：踏沙"
         },
         {
+            "name": "mob.camel_husk.ambient",
+            "description": "骆驼尸壳：咕哝"
+        },
+        {
+            "name": "mob.camel_husk.dash",
+            "description": "骆驼尸壳：冲刺"
+        },
+        {
+            "name": "mob.camel_husk.dash_ready",
+            "description": "骆驼尸壳：恢复体力"
+        },
+        {
+            "name": "mob.camel_husk.death",
+            "description": "骆驼尸壳：死亡"
+        },
+        {
+            "name": "mob.camel_husk.eat",
+            "description": "骆驼尸壳：进食"
+        },
+        {
+            "name": "mob.camel_husk.hurt",
+            "description": "骆驼尸壳：受伤"
+        },
+        {
+            "name": "mob.camel_husk.sit",
+            "description": "骆驼尸壳：坐下"
+        },
+        {
+            "name": "mob.camel_husk.stand",
+            "description": "骆驼尸壳：站起"
+        },
+        {
+            "name": "mob.camel_husk.step",
+            "description": "骆驼尸壳：脚步声（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.camel_husk.step_sand",
+            "description": "骆驼尸壳：踏沙（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.cat.beg",
             "description": "猫：求食"
         },
@@ -2676,6 +3372,78 @@
         {
             "name": "mob.chicken.step",
             "description": "鸡：行走"
+        },
+        {
+            "name": "mob.copper_golem.becoming_statue",
+            "description": "铜傀儡：变成铜傀儡像（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.chest_interaction.put_item",
+            "description": "铜傀儡：把物品放进箱子（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.chest_interaction.put_item_fail",
+            "description": "铜傀儡：放入物品失败（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.chest_interaction.take_item",
+            "description": "铜傀儡：从箱子取出物品（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.chest_interaction.take_item_fail",
+            "description": "铜傀儡：取出物品失败（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.death",
+            "description": "铜傀儡：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.hurt",
+            "description": "铜傀儡：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.oxidized.death",
+            "description": "铜傀儡：死亡（氧化状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.oxidized.hurt",
+            "description": "铜傀儡：受伤（氧化状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.oxidized.spin",
+            "description": "铜傀儡：旋转（氧化状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.oxidized.step",
+            "description": "铜傀儡：脚步声（氧化状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.spawn",
+            "description": "铜傀儡：出现"
+        },
+        {
+            "name": "mob.copper_golem.spin",
+            "description": "铜傀儡：旋转头部"
+        },
+        {
+            "name": "mob.copper_golem.step",
+            "description": "铜傀儡：脚步声"
+        },
+        {
+            "name": "mob.copper_golem.weathered.death",
+            "description": "铜傀儡：死亡（锈蚀状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.weathered.hurt",
+            "description": "铜傀儡：受伤（锈蚀状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.weathered.spin",
+            "description": "铜傀儡：旋转（锈蚀状态）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.copper_golem.weathered.step",
+            "description": "铜傀儡：脚步声（锈蚀状态）（AI翻译，仅供参考）"
         },
         {
             "name": "mob.cow.hurt",
@@ -2934,6 +3702,10 @@
             "description": "唤魔者：准备施咒"
         },
         {
+            "name": "mob.fish.death",
+            "description": "鱼：死亡（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.fish.flop",
             "description": "鳕鱼：扑腾"
         },
@@ -3042,6 +3814,22 @@
             "description": "恶魂：受伤"
         },
         {
+            "name": "mob.ghastling.ambient",
+            "description": "小恶魂：咕咕"
+        },
+        {
+            "name": "mob.ghastling.death",
+            "description": "小恶魂：死亡"
+        },
+        {
+            "name": "mob.ghastling.hurt",
+            "description": "小恶魂：受伤"
+        },
+        {
+            "name": "mob.ghastling.spawn",
+            "description": "小恶魂：出现"
+        },
+        {
             "name": "mob.glow_squid.ambient",
             "description": "发光鱿鱼：游泳"
         },
@@ -3146,6 +3934,38 @@
             "description": "守卫者：弹跳"
         },
         {
+            "name": "mob.happy_ghast.ambient",
+            "description": "快乐恶魂：哼唱"
+        },
+        {
+            "name": "mob.happy_ghast.death",
+            "description": "快乐恶魂：死亡"
+        },
+        {
+            "name": "mob.happy_ghast.goggles_down",
+            "description": "快乐恶魂：就绪"
+        },
+        {
+            "name": "mob.happy_ghast.goggles_up",
+            "description": "快乐恶魂：停下"
+        },
+        {
+            "name": "mob.happy_ghast.harness_equip",
+            "description": "挽具：被装备"
+        },
+        {
+            "name": "mob.happy_ghast.harness_unequip",
+            "description": "挽具：被卸下"
+        },
+        {
+            "name": "mob.happy_ghast.hurt",
+            "description": "快乐恶魂：受伤"
+        },
+        {
+            "name": "mob.happy_ghast.ride",
+            "description": "快乐恶魂：骑乘（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.hoglin.ambient",
             "description": "疣猪兽：咆哮"
         },
@@ -3187,7 +4007,7 @@
         },
         {
             "name": "mob.horse.armor",
-            "description": "马铠：装备"
+            "description": "马铠：被装备"
         },
         {
             "name": "mob.horse.breathe",
@@ -3226,6 +4046,10 @@
             "description": "马：受伤"
         },
         {
+            "name": "mob.horse.horse_armor_unequip",
+            "description": "马铠：被卸下（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.horse.idle",
             "description": "马：嘶鸣"
         },
@@ -3239,7 +4063,7 @@
         },
         {
             "name": "mob.horse.leather",
-            "description": "鞍：装备"
+            "description": "鞍：被装备"
         },
         {
             "name": "mob.horse.skeleton.death",
@@ -3260,6 +4084,10 @@
         {
             "name": "mob.horse.wood",
             "description": "马：践踏木制方块"
+        },
+        {
+            "name": "mob.horse.zombie.angry",
+            "description": "僵尸马：发怒的叫声（AI翻译，仅供参考）"
         },
         {
             "name": "mob.horse.zombie.death",
@@ -3294,6 +4122,158 @@
             "description": "尸壳：行走"
         },
         {
+            "name": "mob.imitate.blaze",
+            "description": "鹦鹉：呼吸"
+        },
+        {
+            "name": "mob.imitate.bogged",
+            "description": "鹦鹉：咯咯声"
+        },
+        {
+            "name": "mob.imitate.breeze",
+            "description": "鹦鹉：呼啸"
+        },
+        {
+            "name": "mob.imitate.camel_husk",
+            "description": "鹦鹉：咕哝"
+        },
+        {
+            "name": "mob.imitate.creaking",
+            "description": "鹦鹉：嘎吱作响"
+        },
+        {
+            "name": "mob.imitate.drowned",
+            "description": "鹦鹉：呻吟"
+        },
+        {
+            "name": "mob.imitate.elder_guardian",
+            "description": "鹦鹉：低鸣"
+        },
+        {
+            "name": "mob.imitate.enderdragon",
+            "description": "鹦鹉：咆哮"
+        },
+        {
+            "name": "mob.imitate.endermen",
+            "description": "鹦鹉：模仿末影人（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.imitate.endermite",
+            "description": "鹦鹉：窜动"
+        },
+        {
+            "name": "mob.imitate.evocation_illager",
+            "description": "鹦鹉：咕哝"
+        },
+        {
+            "name": "mob.imitate.ghast",
+            "description": "鹦鹉：哭泣"
+        },
+        {
+            "name": "mob.imitate.guardian",
+            "description": "鹦鹉：低鸣"
+        },
+        {
+            "name": "mob.imitate.happy_ghast",
+            "description": "鹦鹉：模仿快乐恶魂（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.imitate.husk",
+            "description": "鹦鹉：低吼"
+        },
+        {
+            "name": "mob.imitate.magmacube",
+            "description": "鹦鹉：挤压"
+        },
+        {
+            "name": "mob.imitate.parched",
+            "description": "鹦鹉：咯咯声"
+        },
+        {
+            "name": "mob.imitate.phantom",
+            "description": "鹦鹉：尖声叫"
+        },
+        {
+            "name": "mob.imitate.pillager",
+            "description": "鹦鹉：咕哝"
+        },
+        {
+            "name": "mob.imitate.polarbear",
+            "description": "鹦鹉：模仿北极熊（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.imitate.ravager",
+            "description": "鹦鹉：呼噜"
+        },
+        {
+            "name": "mob.imitate.shulker",
+            "description": "鹦鹉：窥视"
+        },
+        {
+            "name": "mob.imitate.silverfish",
+            "description": "鹦鹉：嘶嘶"
+        },
+        {
+            "name": "mob.imitate.skeleton",
+            "description": "鹦鹉：咯咯声"
+        },
+        {
+            "name": "mob.imitate.slime",
+            "description": "鹦鹉：挤压"
+        },
+        {
+            "name": "mob.imitate.spider",
+            "description": "鹦鹉：嘶嘶"
+        },
+        {
+            "name": "mob.imitate.stray",
+            "description": "鹦鹉：咯咯声"
+        },
+        {
+            "name": "mob.imitate.vex",
+            "description": "鹦鹉：恼人"
+        },
+        {
+            "name": "mob.imitate.vindicator",
+            "description": "鹦鹉：低语"
+        },
+        {
+            "name": "mob.imitate.warden",
+            "description": "鹦鹉：呻吟"
+        },
+        {
+            "name": "mob.imitate.witch",
+            "description": "鹦鹉：暗笑"
+        },
+        {
+            "name": "mob.imitate.wither",
+            "description": "鹦鹉：愤怒"
+        },
+        {
+            "name": "mob.imitate.wither_skeleton",
+            "description": "鹦鹉：咯咯声"
+        },
+        {
+            "name": "mob.imitate.wolf",
+            "description": "鹦鹉：模仿狼（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.imitate.zoglin",
+            "description": "鹦鹉：咆哮"
+        },
+        {
+            "name": "mob.imitate.zombie",
+            "description": "鹦鹉：低吼"
+        },
+        {
+            "name": "mob.imitate.zombie_villager",
+            "description": "鹦鹉：低吼"
+        },
+        {
+            "name": "mob.imitate.zombiepig",
+            "description": "鹦鹉：模仿僵尸猪灵（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.irongolem.crack",
             "description": "铁傀儡：受损"
         },
@@ -3307,7 +4287,7 @@
         },
         {
             "name": "mob.irongolem.repair",
-            "description": "铁傀儡：修复"
+            "description": "铁傀儡：被修复"
         },
         {
             "name": "mob.irongolem.throw",
@@ -3320,6 +4300,10 @@
         {
             "name": "mob.llama.angry",
             "description": "羊驼：怒吼"
+        },
+        {
+            "name": "mob.llama.carpet_unequip",
+            "description": "地毯：从羊驼身上取下（AI翻译，仅供参考）"
         },
         {
             "name": "mob.llama.death",
@@ -3362,6 +4346,34 @@
             "description": "岩浆怪：挤压（小型）"
         },
         {
+            "name": "mob.mini_pig.death",
+            "description": "迷你猪：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.mini_pig.eat",
+            "description": "幼年猪：进食"
+        },
+        {
+            "name": "mob.mini_pig.hurt",
+            "description": "迷你猪：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.mini_pig.say",
+            "description": "迷你猪：叫喊（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.moody_cow.death",
+            "description": "易怒牛：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.moody_cow.hurt",
+            "description": "易怒牛：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.moody_cow.say",
+            "description": "易怒牛：叫喊（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.mooshroom.convert",
             "description": "哞菇：转化"
         },
@@ -3372,6 +4384,66 @@
         {
             "name": "mob.mooshroom.suspicious_milk",
             "description": "哞菇：被挤出谜之炖菜"
+        },
+        {
+            "name": "mob.nautilus.ambient",
+            "description": "鹦鹉螺：咔哒"
+        },
+        {
+            "name": "mob.nautilus.ambient.in.water",
+            "description": "鹦鹉螺：咔哒"
+        },
+        {
+            "name": "mob.nautilus.armor_unequip",
+            "description": "鹦鹉螺铠：被卸下（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.nautilus.dash",
+            "description": "鹦鹉螺：喷进"
+        },
+        {
+            "name": "mob.nautilus.dash_ready",
+            "description": "鹦鹉螺：恢复体力"
+        },
+        {
+            "name": "mob.nautilus.death",
+            "description": "鹦鹉螺：死亡"
+        },
+        {
+            "name": "mob.nautilus.death.in.water",
+            "description": "鹦鹉螺：死亡"
+        },
+        {
+            "name": "mob.nautilus.eat",
+            "description": "鹦鹉螺：进食"
+        },
+        {
+            "name": "mob.nautilus.hurt",
+            "description": "鹦鹉螺：受伤"
+        },
+        {
+            "name": "mob.nautilus.hurt.in.water",
+            "description": "鹦鹉螺：受伤"
+        },
+        {
+            "name": "mob.nautilus.nautilus_saddle",
+            "description": "鞍：被装备"
+        },
+        {
+            "name": "mob.nautilus.ride",
+            "description": "鹦鹉螺：游泳"
+        },
+        {
+            "name": "mob.nautilus.saddle",
+            "description": "鞍：被装备"
+        },
+        {
+            "name": "mob.nautilus.saddle_underwater",
+            "description": "鞍：被装备"
+        },
+        {
+            "name": "mob.nautilus.swim",
+            "description": "鹦鹉螺：游泳"
         },
         {
             "name": "mob.ocelot.death",
@@ -3430,6 +4502,22 @@
             "description": "熊猫：喘息（幼年）"
         },
         {
+            "name": "mob.parched.ambient",
+            "description": "焦骸：咯咯声"
+        },
+        {
+            "name": "mob.parched.death",
+            "description": "焦骸：死亡"
+        },
+        {
+            "name": "mob.parched.hurt",
+            "description": "焦骸：受伤"
+        },
+        {
+            "name": "mob.parched.step",
+            "description": "焦骸：行走（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.parrot.death",
             "description": "鹦鹉：死亡"
         },
@@ -3458,6 +4546,10 @@
             "description": "鹦鹉：行走"
         },
         {
+            "name": "mob.pause_growth",
+            "description": "生物：暂停成长（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.phantom.bite",
             "description": "幻翼：撕咬"
         },
@@ -3482,12 +4574,28 @@
             "description": "幻翼：俯冲"
         },
         {
+            "name": "mob.picky_chicken.death",
+            "description": "挑剔鸡：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.picky_chicken.hurt",
+            "description": "挑剔鸡：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.picky_chicken.say",
+            "description": "挑剔鸡：叫喊（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.pig.boost",
             "description": "猪：加速"
         },
         {
             "name": "mob.pig.death",
             "description": "猪：死亡"
+        },
+        {
+            "name": "mob.pig.eat",
+            "description": "猪：进食"
         },
         {
             "name": "mob.pig.say",
@@ -3660,6 +4768,26 @@
         {
             "name": "mob.ravager.stun",
             "description": "劫掠兽：眩晕"
+        },
+        {
+            "name": "mob.reset_growth",
+            "description": "生物：重置成长状态（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.royal_cat.ambient",
+            "description": "皇家猫：环境声（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.royal_cat.death",
+            "description": "皇家猫：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.royal_cat.hurt",
+            "description": "皇家猫：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.royal_cat.purreow",
+            "description": "皇家猫：发出咕噜声（AI翻译，仅供参考）"
         },
         {
             "name": "mob.sheep.say",
@@ -3914,6 +5042,146 @@
             "description": "炽足兽：颤鸣"
         },
         {
+            "name": "mob.sulfur_cube.absorb",
+            "description": "硫方怪：填充"
+        },
+        {
+            "name": "mob.sulfur_cube.bounce",
+            "description": "硫方怪：弹起"
+        },
+        {
+            "name": "mob.sulfur_cube.bouncy.hit",
+            "description": "硫方怪：受击（高弹性）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.bouncy.push",
+            "description": "硫方怪：被推动（高弹性）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.death",
+            "description": "硫方怪：死亡（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.eject",
+            "description": "方块：被移除"
+        },
+        {
+            "name": "mob.sulfur_cube.explosive.hit",
+            "description": "硫方怪：受击（易爆）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.explosive.push",
+            "description": "硫方怪：被推动（易爆）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.fast_flat.hit",
+            "description": "硫方怪：受击（快速扁平）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.fast_flat.push",
+            "description": "硫方怪：被推动（快速扁平）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.fast_sliding.hit",
+            "description": "硫方怪：受击（快速滑行）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.fast_sliding.push",
+            "description": "硫方怪：被推动（快速滑行）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.high_resistance.hit",
+            "description": "硫方怪：受击（高抗性）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.high_resistance.push",
+            "description": "硫方怪：被推动（高抗性）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.hot.hit",
+            "description": "硫方怪：受击（炽热）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.hot.push",
+            "description": "硫方怪：被推动（炽热）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.hurt",
+            "description": "硫方怪：受伤（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.jump",
+            "description": "硫方怪：起跳（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.landing",
+            "description": "硫方怪：落地（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.light.hit",
+            "description": "硫方怪：受击（轻质）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.light.push",
+            "description": "硫方怪：被推动（轻质）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.regular.hit",
+            "description": "硫方怪：受击（普通）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.regular.push",
+            "description": "硫方怪：被推动（普通）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.slow_bouncy.hit",
+            "description": "硫方怪：受击（慢速弹跳）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.slow_bouncy.push",
+            "description": "硫方怪：被推动（慢速弹跳）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.slow_flat.hit",
+            "description": "硫方怪：受击（慢速扁平）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.slow_flat.push",
+            "description": "硫方怪：被推动（慢速扁平）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.slow_sliding.hit",
+            "description": "硫方怪：受击（慢速滑行）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.slow_sliding.push",
+            "description": "硫方怪：被推动（慢速滑行）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.small.death",
+            "description": "硫方怪：死亡（小型）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.small.hurt",
+            "description": "硫方怪：受伤（小型）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.small.jump",
+            "description": "硫方怪：起跳（小型）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.small.landing",
+            "description": "硫方怪：落地（小型）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.sticky.hit",
+            "description": "硫方怪：受击（黏性）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.sulfur_cube.sticky.push",
+            "description": "硫方怪：被推动（黏性）（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.tadpole.convert_to_frog",
             "description": "蝌蚪：成长"
         },
@@ -3960,6 +5228,10 @@
         {
             "name": "mob.turtle_baby.step",
             "description": "幼年海龟：爬行"
+        },
+        {
+            "name": "mob.unsaddle",
+            "description": "鞍：被卸下（AI翻译，仅供参考）"
         },
         {
             "name": "mob.vex.ambient",
@@ -4059,7 +5331,7 @@
         },
         {
             "name": "mob.warden.agitated",
-            "description": "监守者：愤怒地呻吟"
+            "description": "监守者：怒吼"
         },
         {
             "name": "mob.warden.angry",
@@ -4190,6 +5462,54 @@
             "description": "狼：吠叫"
         },
         {
+            "name": "mob.wolf.big.bark",
+            "description": "狼：吠叫（浑厚）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.big.death",
+            "description": "狼：死亡（浑厚）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.big.growl",
+            "description": "狼：嚎叫（浑厚）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.big.hurt",
+            "description": "狼：受伤（浑厚）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.big.panting",
+            "description": "狼：喘息（浑厚）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.big.whine",
+            "description": "狼：哀鸣（浑厚）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.cute.bark",
+            "description": "狼：吠叫（可爱）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.cute.death",
+            "description": "狼：死亡（可爱）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.cute.growl",
+            "description": "狼：嚎叫（可爱）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.cute.hurt",
+            "description": "狼：受伤（可爱）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.cute.panting",
+            "description": "狼：喘息（可爱）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.cute.whine",
+            "description": "狼：哀鸣（可爱）（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.wolf.death",
             "description": "狼：死亡"
         },
@@ -4198,12 +5518,108 @@
             "description": "狼：嚎叫"
         },
         {
+            "name": "mob.wolf.grumpy.bark",
+            "description": "狼：吠叫（暴躁）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.grumpy.death",
+            "description": "狼：死亡（暴躁）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.grumpy.growl",
+            "description": "狼：嚎叫（暴躁）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.grumpy.hurt",
+            "description": "狼：受伤（暴躁）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.grumpy.panting",
+            "description": "狼：喘息（暴躁）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.grumpy.whine",
+            "description": "狼：哀鸣（暴躁）（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.wolf.hurt",
             "description": "狼：受伤"
         },
         {
+            "name": "mob.wolf.mad.bark",
+            "description": "狼：吠叫（愤怒）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.mad.death",
+            "description": "狼：死亡（愤怒）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.mad.growl",
+            "description": "狼：嚎叫（愤怒）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.mad.hurt",
+            "description": "狼：受伤（愤怒）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.mad.panting",
+            "description": "狼：喘息（愤怒）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.mad.whine",
+            "description": "狼：哀鸣（愤怒）（AI翻译，仅供参考）"
+        },
+        {
             "name": "mob.wolf.panting",
             "description": "狼：喘息"
+        },
+        {
+            "name": "mob.wolf.puglin.bark",
+            "description": "狼：吠叫（巴哥犬式）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.puglin.death",
+            "description": "狼：死亡（巴哥犬式）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.puglin.growl",
+            "description": "狼：嚎叫（巴哥犬式）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.puglin.hurt",
+            "description": "狼：受伤（巴哥犬式）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.puglin.panting",
+            "description": "狼：喘息（巴哥犬式）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.puglin.whine",
+            "description": "狼：哀鸣（巴哥犬式）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.sad.bark",
+            "description": "狼：吠叫（悲伤）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.sad.death",
+            "description": "狼：死亡（悲伤）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.sad.growl",
+            "description": "狼：嚎叫（悲伤）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.sad.hurt",
+            "description": "狼：受伤（悲伤）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.sad.panting",
+            "description": "狼：喘息（悲伤）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "mob.wolf.sad.whine",
+            "description": "狼：哀鸣（悲伤）（AI翻译，仅供参考）"
         },
         {
             "name": "mob.wolf.shake",
@@ -4272,6 +5688,46 @@
         {
             "name": "mob.zombie.woodbreak",
             "description": "门：毁坏"
+        },
+        {
+            "name": "mob.zombie_nautilus.ambient",
+            "description": "僵尸鹦鹉螺：嗡嗡作响"
+        },
+        {
+            "name": "mob.zombie_nautilus.ambient.in.water",
+            "description": "僵尸鹦鹉螺：嗡嗡作响"
+        },
+        {
+            "name": "mob.zombie_nautilus.dash",
+            "description": "僵尸鹦鹉螺：喷进"
+        },
+        {
+            "name": "mob.zombie_nautilus.dash_ready",
+            "description": "僵尸鹦鹉螺：恢复体力"
+        },
+        {
+            "name": "mob.zombie_nautilus.death",
+            "description": "僵尸鹦鹉螺：死亡"
+        },
+        {
+            "name": "mob.zombie_nautilus.death.in.water",
+            "description": "僵尸鹦鹉螺：死亡"
+        },
+        {
+            "name": "mob.zombie_nautilus.eat",
+            "description": "僵尸鹦鹉螺：进食"
+        },
+        {
+            "name": "mob.zombie_nautilus.hurt",
+            "description": "僵尸鹦鹉螺：受伤"
+        },
+        {
+            "name": "mob.zombie_nautilus.hurt.in.water",
+            "description": "僵尸鹦鹉螺：受伤"
+        },
+        {
+            "name": "mob.zombie_nautilus.swim",
+            "description": "僵尸鹦鹉螺：游泳"
         },
         {
             "name": "mob.zombie_villager.death",
@@ -4370,10 +5826,6 @@
             "description": "积雪山坡背景音乐"
         },
         {
-            "name": "music.game.soul_sand_valley",
-            "description": "灵魂沙峡谷背景音乐"
-        },
-        {
             "name": "music.game.soulsand_valley",
             "description": "灵魂沙峡谷背景音乐"
         },
@@ -4430,6 +5882,14 @@
             "description": "繁花森林背景音乐"
         },
         {
+            "name": "music.overworld.forest",
+            "description": "森林背景音乐（AI翻译，仅供参考）"
+        },
+        {
+            "name": "music.overworld.frozen_peaks",
+            "description": "冰封山峰背景音乐（AI翻译，仅供参考）"
+        },
+        {
             "name": "music.overworld.grove",
             "description": "雪林背景音乐"
         },
@@ -4450,8 +5910,16 @@
             "description": "繁茂洞穴背景音乐"
         },
         {
+            "name": "music.overworld.meadow",
+            "description": "草甸背景音乐（AI翻译，仅供参考）"
+        },
+        {
             "name": "music.overworld.mesa",
             "description": "恶地背景音乐"
+        },
+        {
+            "name": "music.overworld.old_growth_taiga",
+            "description": "原始针叶林背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "music.overworld.snowy_slopes",
@@ -4460,6 +5928,14 @@
         {
             "name": "music.overworld.stony_peaks",
             "description": "裸岩山峰背景音乐"
+        },
+        {
+            "name": "music.overworld.sulfur_caves",
+            "description": "硫黄洞穴背景音乐（AI翻译，仅供参考）"
+        },
+        {
+            "name": "music.overworld.swamp_music",
+            "description": "沼泽背景音乐（AI翻译，仅供参考）"
         },
         {
             "name": "note.banjo",
@@ -4542,6 +6018,22 @@
             "description": "音符盒：播放小军鼓"
         },
         {
+            "name": "note.trumpet",
+            "description": "音符盒：播放小号（下方为铜块）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "note.trumpet_exposed",
+            "description": "音符盒：播放小号（下方为斑驳的铜块）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "note.trumpet_oxidized",
+            "description": "音符盒：播放小号（下方为氧化的铜块）（AI翻译，仅供参考）"
+        },
+        {
+            "name": "note.trumpet_weathered",
+            "description": "音符盒：播放小号（下方为锈蚀的铜块）（AI翻译，仅供参考）"
+        },
+        {
             "name": "note.witherskeleton",
             "description": "音符盒：播放“凋灵骷髅：咯咯声”"
         },
@@ -4579,7 +6071,7 @@
         },
         {
             "name": "open.bamboo_wood_trapdoor",
-            "description": "竹栅栏门：打开"
+            "description": "竹活板门：打开"
         },
         {
             "name": "open.cherry_wood_door",
@@ -4658,6 +6150,10 @@
             "description": "紫水晶簇：被放置"
         },
         {
+            "name": "place.ancient_debris",
+            "description": "远古残骸：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.azalea",
             "description": "杜鹃花丛：被放置"
         },
@@ -4670,12 +6166,36 @@
             "description": "竹子：被放置"
         },
         {
+            "name": "place.bamboo_wood_hanging_sign",
+            "description": "悬挂式竹告示牌：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.basalt",
+            "description": "玄武岩：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.big_dripleaf",
             "description": "大型垂滴叶：被放置"
         },
         {
+            "name": "place.bone_block",
+            "description": "骨块：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.calcite",
             "description": "方解石：被放置"
+        },
+        {
+            "name": "place.candle",
+            "description": "蜡烛：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.cave_vines",
+            "description": "洞穴藤蔓：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.chain",
+            "description": "铁链：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.cherry_leaves",
@@ -4686,8 +6206,16 @@
             "description": "樱花木：被放置"
         },
         {
+            "name": "place.cherry_wood_hanging_sign",
+            "description": "悬挂式樱花木告示牌：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.chiseled_bookshelf",
             "description": "雕纹书架：被放置"
+        },
+        {
+            "name": "place.cloth",
+            "description": "织物：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.copper",
@@ -4696,6 +6224,18 @@
         {
             "name": "place.copper_bulb",
             "description": "铜灯：被放置"
+        },
+        {
+            "name": "place.copper_grate",
+            "description": "铜格栅：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.coral",
+            "description": "珊瑚：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.decorated_pot",
+            "description": "饰纹陶罐：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.deepslate",
@@ -4714,12 +6254,52 @@
             "description": "滴水石块：被放置"
         },
         {
+            "name": "place.frog_spawn",
+            "description": "青蛙卵：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.froglight",
+            "description": "蛙明灯：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.fungus",
+            "description": "下界菌：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.grass",
+            "description": "草：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.gravel",
+            "description": "沙砾：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.hanging_roots",
             "description": "垂根：被放置"
         },
         {
+            "name": "place.hanging_sign",
+            "description": "悬挂式告示牌：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.heavy_core",
+            "description": "沉重核心：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.honey_block",
+            "description": "蜂蜜块：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.iron",
+            "description": "铁质方块：被放置"
+        },
+        {
             "name": "place.large_amethyst_bud",
             "description": "大型紫晶芽：被放置"
+        },
+        {
+            "name": "place.lodestone",
+            "description": "磁石：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.medium_amethyst_bud",
@@ -4730,8 +6310,40 @@
             "description": "苔藓：被放置"
         },
         {
+            "name": "place.nether_brick",
+            "description": "下界砖块：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.nether_gold_ore",
+            "description": "下界金矿石：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.nether_sprouts",
+            "description": "下界苗：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.nether_wart",
+            "description": "下界疣：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.nether_wood",
             "description": "下界木头：被放置"
+        },
+        {
+            "name": "place.nether_wood_hanging_sign",
+            "description": "悬挂式下界木告示牌：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.netherite",
+            "description": "下界合金块：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.netherrack",
+            "description": "下界岩：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.nylium",
+            "description": "菌岩：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.pink_petals",
@@ -4744,6 +6356,14 @@
         {
             "name": "place.powder_snow",
             "description": "细雪：被放置"
+        },
+        {
+            "name": "place.roots",
+            "description": "菌索：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.sand",
+            "description": "沙子：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.sculk",
@@ -4762,8 +6382,32 @@
             "description": "幽匿尖啸体：被放置"
         },
         {
+            "name": "place.sculk_vein",
+            "description": "幽匿脉络：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.shroomlight",
+            "description": "菌光体：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.slime.big",
+            "description": "大型黏液块：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.small_amethyst_bud",
             "description": "小型紫晶芽：被放置"
+        },
+        {
+            "name": "place.snow",
+            "description": "雪：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.soul_sand",
+            "description": "灵魂沙：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.soul_soil",
+            "description": "灵魂土：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.sponge",
@@ -4772,6 +6416,14 @@
         {
             "name": "place.spore_blossom",
             "description": "孢子花：被放置"
+        },
+        {
+            "name": "place.stem",
+            "description": "菌柄：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.stone",
+            "description": "石头：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "place.suspicious_gravel",
@@ -4790,8 +6442,20 @@
             "description": "凝灰岩砖：被放置"
         },
         {
+            "name": "place.vines",
+            "description": "藤蔓：被放置（AI翻译，仅供参考）"
+        },
+        {
+            "name": "place.web",
+            "description": "蜘蛛网：被放置（AI翻译，仅供参考）"
+        },
+        {
             "name": "place.wet_sponge",
             "description": "湿海绵：被放置"
+        },
+        {
+            "name": "place.wood",
+            "description": "木：被放置（AI翻译，仅供参考）"
         },
         {
             "name": "portal.portal",
@@ -4823,7 +6487,7 @@
         },
         {
             "name": "random.anvil_break",
-            "description": "铁砧：被毁"
+            "description": "铁砧：损坏"
         },
         {
             "name": "random.anvil_land",
@@ -4831,11 +6495,11 @@
         },
         {
             "name": "random.anvil_use",
-            "description": "铁砧：使用"
+            "description": "铁砧：被使用"
         },
         {
             "name": "random.bow",
-            "description": "箭：被射出"
+            "description": "弓：发射"
         },
         {
             "name": "random.bowhit",
@@ -4847,7 +6511,7 @@
         },
         {
             "name": "random.burp",
-            "description": "打嗝"
+            "description": "玩家：打嗝"
         },
         {
             "name": "random.chestclosed",
@@ -4871,7 +6535,7 @@
         },
         {
             "name": "random.drink",
-            "description": "啜饮"
+            "description": "某物：啜饮"
         },
         {
             "name": "random.drink_honey",
@@ -4879,7 +6543,7 @@
         },
         {
             "name": "random.eat",
-            "description": "进食"
+            "description": "某物：进食"
         },
         {
             "name": "random.enderchestclosed",
@@ -4891,7 +6555,7 @@
         },
         {
             "name": "random.explode",
-            "description": "爆炸"
+            "description": "某物：爆炸"
         },
         {
             "name": "random.fizz",
@@ -4947,7 +6611,7 @@
         },
         {
             "name": "random.splash",
-            "description": "溅起水花"
+            "description": "某物：溅起水花"
         },
         {
             "name": "random.stone_click",
@@ -4955,7 +6619,7 @@
         },
         {
             "name": "random.swim",
-            "description": "游泳"
+            "description": "某物：游泳"
         },
         {
             "name": "random.toast",
@@ -4994,6 +6658,9 @@
             "description": "音乐唱片（C418 - blocks）"
         },
         {
+            "name": "record.bounce"
+        },
+        {
             "name": "record.cat",
             "description": "音乐唱片（C418 - cat）"
         },
@@ -5012,6 +6679,9 @@
         {
             "name": "record.far",
             "description": "音乐唱片（C418 - far）"
+        },
+        {
+            "name": "record.lava_chicken"
         },
         {
             "name": "record.mall",
@@ -5044,6 +6714,9 @@
         {
             "name": "record.strad",
             "description": "音乐唱片（C418 - strad）"
+        },
+        {
+            "name": "record.tears"
         },
         {
             "name": "record.wait",
@@ -5095,7 +6768,7 @@
         },
         {
             "name": "smithing_table.use",
-            "description": "锻造台：使用"
+            "description": "锻造台：被使用"
         },
         {
             "name": "sponge.absorb",
@@ -5248,6 +6921,10 @@
         {
             "name": "step.honey_block",
             "description": "蜂蜜块：被踩上"
+        },
+        {
+            "name": "step.iron",
+            "description": "铁质方块：被踩上"
         },
         {
             "name": "step.ladder",
@@ -5467,13 +7144,15 @@
         },
         {
             "name": "ui.cartography_table.take_result",
-            "description": "地图：绘制"
+            "description": "地图：被绘制"
         },
         {
-            "name": "ui.drawer_close"
+            "name": "ui.drawer_close",
+            "description": "界面侧栏：关闭（AI翻译，仅供参考）"
         },
         {
-            "name": "ui.drawer_open"
+            "name": "ui.drawer_open",
+            "description": "界面侧栏：展开（AI翻译，仅供参考）"
         },
         {
             "name": "ui.hardcore_disable",
@@ -5493,11 +7172,15 @@
         },
         {
             "name": "ui.loom.take_result",
-            "description": "织布机：使用"
+            "description": "织布机：被使用"
+        },
+        {
+            "name": "ui.reject",
+            "description": "界面：拒绝操作（AI翻译，仅供参考）"
         },
         {
             "name": "ui.stonecutter.take_result",
-            "description": "切石机：使用"
+            "description": "切石机：被使用"
         },
         {
             "name": "use.ancient_debris",
@@ -5712,7 +7395,8 @@
             "description": "宝库：被踩上"
         },
         {
-            "name": "vr.stutterturn"
+            "name": "vr.stutterturn",
+            "description": "VR：分段转向（AI翻译，仅供参考）"
         },
         {
             "name": "wind_charge.burst",

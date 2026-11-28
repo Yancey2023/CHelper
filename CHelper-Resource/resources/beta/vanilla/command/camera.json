@@ -321,10 +321,10 @@
         },
         "target_entity": {
             "type": "TEXT",
-            "description": "attach_to_entity中指定固定目标； target_entity中指定聚焦目标，仅在minecraft:free预设下有效",
+            "description": "将相机视角聚焦到指定实体； 只在使用minecraft:free预设时有效",
             "data": {
                 "name": "target_entity",
-                "description": "attach_to_entity中指定固定目标； target_entity中指定聚焦目标，仅在minecraft:free预设下有效"
+                "description": "将相机视角聚焦到指定实体； 只在使用minecraft:free预设时有效"
             }
         },
         "<entity: target>": {

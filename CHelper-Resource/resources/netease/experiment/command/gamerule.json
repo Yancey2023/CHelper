@@ -6,7 +6,8 @@
     "syntax": [
         "/gamerule",
         "/gamerule <rule: BoolGameRule> [value: Boolean]",
-        "/gamerule <rule: IntGameRule> [value: int]"
+        "/gamerule <rule: IntGameRule> [value: int]",
+        "/gamerule playerwaypoints <value: playerwaypointsValues>"
     ],
     "node": {
         "[value: Boolean]": {
@@ -21,6 +22,22 @@
             "brief": "游戏规则设置的值",
             "description": "指定要设置的游戏规则值"
         },
+        "<value: playerwaypointsValues>": {
+            "type": "NORMAL_ID",
+            "brief": "游戏规则值",
+            "description": "指定游戏规则playerWaypoints设置的值",
+            "ignoreError": true,
+            "contents": [
+                {
+                    "name": "off",
+                    "description": "玩家不会在定位栏上显示"
+                },
+                {
+                    "name": "everyone",
+                    "description": "所有玩家均会在定位栏上显示"
+                }
+            ]
+        },
         "<rule: BoolGameRule>": {
             "type": "NORMAL_ID",
             "brief": "要设置或查询的游戏规则",
@@ -34,6 +51,14 @@
             "description": "指定要设置或查询的游戏规则",
             "ignoreError": false,
             "key": "gameRuleInteger"
+        },
+        "playerwaypoints": {
+            "type": "TEXT",
+            "description": "查询或设置playerWaypoints游戏规则",
+            "data": {
+                "name": "playerwaypoints",
+                "description": "查询或设置playerWaypoints游戏规则"
+            }
         }
     }
 }

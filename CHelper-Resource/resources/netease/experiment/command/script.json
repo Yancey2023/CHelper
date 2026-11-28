@@ -7,9 +7,10 @@
         "/script debugger close",
         "/script debugger connect [host: string] [port: int]",
         "/script debugger listen <port: int>",
+        "/script diagnostics startcapture",
+        "/script diagnostics stopcapture",
         "/script profiler start",
-        "/script profiler stop",
-        "/script watchdog exportstats"
+        "/script profiler stop"
     ],
     "node": {
         "debugger": {
@@ -58,6 +59,30 @@
                 "description": "监听调试器的指定端口"
             }
         },
+        "diagnostics": {
+            "type": "TEXT",
+            "description": "开始或停止捕获诊断",
+            "data": {
+                "name": "diagnostics",
+                "description": "开始或停止捕获诊断"
+            }
+        },
+        "startcapture": {
+            "type": "TEXT",
+            "description": "开始捕获诊断",
+            "data": {
+                "name": "startcapture",
+                "description": "开始捕获诊断"
+            }
+        },
+        "stopcapture": {
+            "type": "TEXT",
+            "description": "停止捕获诊断",
+            "data": {
+                "name": "stopcapture",
+                "description": "停止捕获诊断"
+            }
+        },
         "profiler": {
             "type": "TEXT",
             "description": "启用或禁用跟踪脚本性能的分析器",
@@ -80,22 +105,6 @@
             "data": {
                 "name": "stop",
                 "description": "禁用跟踪脚本性能的分析器"
-            }
-        },
-        "watchdog": {
-            "type": "TEXT",
-            "description": "导出内存和对象句柄统计",
-            "data": {
-                "name": "watchdog",
-                "description": "导出内存和对象句柄统计"
-            }
-        },
-        "exportstats": {
-            "type": "TEXT",
-            "description": "导出内存和对象句柄统计",
-            "data": {
-                "name": "exportstats",
-                "description": "导出内存和对象句柄统计"
             }
         }
     }

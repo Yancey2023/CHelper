@@ -3,6 +3,414 @@
     "type": "normal",
     "content": [
         {
+            "name": "\"barrels/abandoned_camp_barrel\"",
+            "description": "废弃营地木桶（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/black_concrete_double_slab\"",
+            "description": "黑色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/black_concrete_slab\"",
+            "description": "黑色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/black_concrete_stairs\"",
+            "description": "黑色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/black_wool_double_slab\"",
+            "description": "黑色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/black_wool_slab\"",
+            "description": "黑色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/black_wool_stairs\"",
+            "description": "黑色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/blue_concrete_double_slab\"",
+            "description": "蓝色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/blue_concrete_slab\"",
+            "description": "蓝色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/blue_concrete_stairs\"",
+            "description": "蓝色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/blue_wool_double_slab\"",
+            "description": "蓝色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/blue_wool_slab\"",
+            "description": "蓝色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/blue_wool_stairs\"",
+            "description": "蓝色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/brown_concrete_double_slab\"",
+            "description": "棕色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/brown_concrete_slab\"",
+            "description": "棕色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/brown_concrete_stairs\"",
+            "description": "棕色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/brown_wool_double_slab\"",
+            "description": "棕色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/brown_wool_slab\"",
+            "description": "棕色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/brown_wool_stairs\"",
+            "description": "棕色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/cyan_concrete_double_slab\"",
+            "description": "青色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/cyan_concrete_slab\"",
+            "description": "青色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/cyan_concrete_stairs\"",
+            "description": "青色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/cyan_wool_double_slab\"",
+            "description": "青色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/cyan_wool_slab\"",
+            "description": "青色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/cyan_wool_stairs\"",
+            "description": "青色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/gray_concrete_double_slab\"",
+            "description": "灰色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/gray_concrete_slab\"",
+            "description": "灰色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/gray_concrete_stairs\"",
+            "description": "灰色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/gray_wool_double_slab\"",
+            "description": "灰色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/gray_wool_slab\"",
+            "description": "灰色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/gray_wool_stairs\"",
+            "description": "灰色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/green_concrete_double_slab\"",
+            "description": "绿色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/green_concrete_slab\"",
+            "description": "绿色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/green_concrete_stairs\"",
+            "description": "绿色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/green_wool_double_slab\"",
+            "description": "绿色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/green_wool_slab\"",
+            "description": "绿色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/green_wool_stairs\"",
+            "description": "绿色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_blue_concrete_double_slab\"",
+            "description": "淡蓝色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_blue_concrete_slab\"",
+            "description": "淡蓝色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_blue_concrete_stairs\"",
+            "description": "淡蓝色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_blue_wool_double_slab\"",
+            "description": "淡蓝色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_blue_wool_slab\"",
+            "description": "淡蓝色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_blue_wool_stairs\"",
+            "description": "淡蓝色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_gray_concrete_double_slab\"",
+            "description": "淡灰色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_gray_concrete_slab\"",
+            "description": "淡灰色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_gray_concrete_stairs\"",
+            "description": "淡灰色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_gray_wool_double_slab\"",
+            "description": "淡灰色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_gray_wool_slab\"",
+            "description": "淡灰色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/light_gray_wool_stairs\"",
+            "description": "淡灰色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/lime_concrete_double_slab\"",
+            "description": "黄绿色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/lime_concrete_slab\"",
+            "description": "黄绿色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/lime_concrete_stairs\"",
+            "description": "黄绿色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/lime_wool_double_slab\"",
+            "description": "黄绿色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/lime_wool_slab\"",
+            "description": "黄绿色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/lime_wool_stairs\"",
+            "description": "黄绿色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/magenta_concrete_double_slab\"",
+            "description": "品红色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/magenta_concrete_slab\"",
+            "description": "品红色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/magenta_concrete_stairs\"",
+            "description": "品红色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/magenta_wool_double_slab\"",
+            "description": "品红色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/magenta_wool_slab\"",
+            "description": "品红色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/magenta_wool_stairs\"",
+            "description": "品红色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/orange_concrete_double_slab\"",
+            "description": "橙色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/orange_concrete_slab\"",
+            "description": "橙色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/orange_concrete_stairs\"",
+            "description": "橙色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/orange_wool_double_slab\"",
+            "description": "橙色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/orange_wool_slab\"",
+            "description": "橙色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/orange_wool_stairs\"",
+            "description": "橙色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/pink_concrete_double_slab\"",
+            "description": "粉红色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/pink_concrete_slab\"",
+            "description": "粉红色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/pink_concrete_stairs\"",
+            "description": "粉红色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/pink_wool_double_slab\"",
+            "description": "粉红色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/pink_wool_slab\"",
+            "description": "粉红色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/pink_wool_stairs\"",
+            "description": "粉红色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/purple_concrete_double_slab\"",
+            "description": "紫色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/purple_concrete_slab\"",
+            "description": "紫色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/purple_concrete_stairs\"",
+            "description": "紫色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/purple_wool_double_slab\"",
+            "description": "紫色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/purple_wool_slab\"",
+            "description": "紫色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/purple_wool_stairs\"",
+            "description": "紫色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_concrete_double_slab\"",
+            "description": "红色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_concrete_slab\"",
+            "description": "红色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_concrete_stairs\"",
+            "description": "红色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_shrub\"",
+            "description": "红灌木的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_wool_double_slab\"",
+            "description": "红色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_wool_slab\"",
+            "description": "红色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/red_wool_stairs\"",
+            "description": "红色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/shelf_mushroom_growth_0\"",
+            "description": "层孔菇生长0的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/shelf_mushroom_growth_1\"",
+            "description": "层孔菇生长1的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/white_concrete_double_slab\"",
+            "description": "白色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/white_concrete_slab\"",
+            "description": "白色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/white_concrete_stairs\"",
+            "description": "白色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/white_wool_double_slab\"",
+            "description": "白色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/white_wool_slab\"",
+            "description": "白色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/white_wool_stairs\"",
+            "description": "白色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/yellow_concrete_double_slab\"",
+            "description": "黄色混凝土台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/yellow_concrete_slab\"",
+            "description": "黄色混凝土台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/yellow_concrete_stairs\"",
+            "description": "黄色混凝土楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/yellow_wool_double_slab\"",
+            "description": "黄色羊毛台阶（双层）的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/yellow_wool_slab\"",
+            "description": "黄色羊毛台阶的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"blocks/yellow_wool_stairs\"",
+            "description": "黄色羊毛楼梯的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"chests/abandoned_camp_common_chest\"",
+            "description": "废弃营地普通宝箱（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"chests/abandoned_camp_secret_chest\"",
+            "description": "废弃营地秘密宝箱（AI翻译，仅供参考）"
+        },
+        {
             "name": "\"chests/abandoned_mineshaft\"",
             "description": "废弃矿井宝箱"
         },
@@ -103,43 +511,56 @@
             "description": "要塞图书馆宝箱"
         },
         {
-            "name": "\"chests/trial_chambers/corridor\""
+            "name": "\"chests/trial_chambers/corridor\"",
+            "description": "试炼密室走廊宝箱（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/entrance\""
+            "name": "\"chests/trial_chambers/entrance\"",
+            "description": "试炼密室入口宝箱（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/intersection\""
+            "name": "\"chests/trial_chambers/intersection\"",
+            "description": "试炼密室交叉口宝箱（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/intersection_barrel\""
+            "name": "\"chests/trial_chambers/intersection_barrel\"",
+            "description": "试炼密室交叉口木桶（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward\""
+            "name": "\"chests/trial_chambers/reward\"",
+            "description": "试炼密室奖励（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_common\""
+            "name": "\"chests/trial_chambers/reward_common\"",
+            "description": "试炼密室奖励（普通）（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_ominous\""
+            "name": "\"chests/trial_chambers/reward_ominous\"",
+            "description": "试炼密室不祥奖励（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_ominous_common\""
+            "name": "\"chests/trial_chambers/reward_ominous_common\"",
+            "description": "试炼密室不祥奖励（普通）（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_ominous_rare\""
+            "name": "\"chests/trial_chambers/reward_ominous_rare\"",
+            "description": "试炼密室不祥奖励（稀有）（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_ominous_unique\""
+            "name": "\"chests/trial_chambers/reward_ominous_unique\"",
+            "description": "试炼密室不祥奖励（独特）（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_rare\""
+            "name": "\"chests/trial_chambers/reward_rare\"",
+            "description": "试炼密室奖励（稀有）（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/reward_unique\""
+            "name": "\"chests/trial_chambers/reward_unique\"",
+            "description": "试炼密室奖励（独特）（AI翻译，仅供参考）"
         },
         {
-            "name": "\"chests/trial_chambers/supply\""
+            "name": "\"chests/trial_chambers/supply\"",
+            "description": "试炼密室补给箱（AI翻译，仅供参考）"
         },
         {
             "name": "\"chests/underwater_ruin_big\"",
@@ -154,7 +575,8 @@
             "description": "村庄盔甲匠宝箱"
         },
         {
-            "name": "\"chests/village/village_bundle\""
+            "name": "\"chests/village/village_bundle\"",
+            "description": "村庄收纳袋宝箱（AI翻译，仅供参考）"
         },
         {
             "name": "\"chests/village/village_butcher\"",
@@ -225,13 +647,16 @@
             "description": "林地府邸宝箱"
         },
         {
-            "name": "\"dispensers/trial_chambers/chamber\""
+            "name": "\"dispensers/trial_chambers/chamber\"",
+            "description": "试炼密室室内发射器（AI翻译，仅供参考）"
         },
         {
-            "name": "\"dispensers/trial_chambers/corridor\""
+            "name": "\"dispensers/trial_chambers/corridor\"",
+            "description": "试炼密室走廊发射器（AI翻译，仅供参考）"
         },
         {
-            "name": "\"dispensers/trial_chambers/water\""
+            "name": "\"dispensers/trial_chambers/water\"",
+            "description": "试炼密室水发射器（AI翻译，仅供参考）"
         },
         {
             "name": "\"empty\"",
@@ -242,14 +667,16 @@
             "description": "不生成战利品"
         },
         {
-            "name": "\"entities/armadillo_brush\""
+            "name": "\"entities/armadillo_brush\"",
+            "description": "对犰狳使用刷子所获得的产物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/armor_set_chain\"",
             "description": "锁链盔甲装备"
         },
         {
-            "name": "\"entities/armor_set_copper\""
+            "name": "\"entities/armor_set_copper\"",
+            "description": "铜盔甲装备（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/armor_set_diamond\"",
@@ -284,20 +711,24 @@
             "description": "船的掉落物"
         },
         {
-            "name": "\"entities/bogged\""
+            "name": "\"entities/bogged\"",
+            "description": "沼骸的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/bogged_shear\""
+            "name": "\"entities/bogged_shear\"",
+            "description": "沼骸剪除蘑菇的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/breeze\""
+            "name": "\"entities/breeze\"",
+            "description": "旋风人的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/brown_mooshroom_shear\"",
             "description": "棕色哞菇剪除蘑菇的掉落物"
         },
         {
-            "name": "\"entities/camel_husk\""
+            "name": "\"entities/camel_husk\"",
+            "description": "骆驼尸壳的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/cat\"",
@@ -320,13 +751,16 @@
             "description": "小丑鱼的掉落物（不再使用）"
         },
         {
-            "name": "\"entities/cold_ocean_ruins_brushable_block\""
+            "name": "\"entities/cold_ocean_ruins_brushable_block\"",
+            "description": "冷水海洋海底废墟可刷扫方块的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/copper_golem\""
+            "name": "\"entities/copper_golem\"",
+            "description": "铜傀儡的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/copper_golem_shear\""
+            "name": "\"entities/copper_golem_shear\"",
+            "description": "对铜傀儡使用剪刀所获得的产物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/cow\"",
@@ -337,10 +771,12 @@
             "description": "苦力怕的掉落物"
         },
         {
-            "name": "\"entities/desert_pyramid_brushable_block\""
+            "name": "\"entities/desert_pyramid_brushable_block\"",
+            "description": "沙漠神殿可刷扫方块的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/desert_well_brushable_block\""
+            "name": "\"entities/desert_well_brushable_block\"",
+            "description": "沙漠水井可刷扫方块的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/dolphin\"",
@@ -359,14 +795,16 @@
             "description": "远程攻击的溺尸的装备"
         },
         {
-            "name": "\"entities/drowned_rider_equipment\""
+            "name": "\"entities/drowned_rider_equipment\"",
+            "description": "溺尸骑乘者的装备（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/elder_guardian\"",
             "description": "远古守卫者的掉落物"
         },
         {
-            "name": "\"entities/empty_brushable_block\""
+            "name": "\"entities/empty_brushable_block\"",
+            "description": "无掉落物的可刷扫方块（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/enderman\"",
@@ -393,11 +831,20 @@
             "description": "青蛙的掉落物"
         },
         {
+            "name": "\"entities/frostbite\"",
+            "description": "冻尸的掉落物（AI翻译，仅供参考）"
+        },
+        {
+            "name": "\"entities/frostbite_ranged_equipment\"",
+            "description": "远程攻击的冻尸的装备（AI翻译，仅供参考）"
+        },
+        {
             "name": "\"entities/ghast\"",
             "description": "恶魂的掉落物"
         },
         {
-            "name": "\"entities/giant\""
+            "name": "\"entities/giant\"",
+            "description": "巨人的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/glow_squid\"",
@@ -420,7 +867,8 @@
             "description": "马的掉落物"
         },
         {
-            "name": "\"entities/husk_rider\""
+            "name": "\"entities/husk_rider\"",
+            "description": "尸壳骑乘者的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/iron_golem\"",
@@ -443,7 +891,8 @@
             "description": "哞菇剪除蘑菇的掉落物"
         },
         {
-            "name": "\"entities/nautilus\""
+            "name": "\"entities/nautilus\"",
+            "description": "鹦鹉螺的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/ocelot\"",
@@ -458,7 +907,8 @@
             "description": "熊猫的喷嚏"
         },
         {
-            "name": "\"entities/parched\""
+            "name": "\"entities/parched\"",
+            "description": "焦骸的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/parrot\"",
@@ -497,7 +947,8 @@
             "description": "掠夺者的掉落物"
         },
         {
-            "name": "\"entities/pillager_captain\""
+            "name": "\"entities/pillager_captain\"",
+            "description": "掠夺者队长的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/pillager_captain_equipment\"",
@@ -532,7 +983,8 @@
             "description": "劫掠兽的掉落物"
         },
         {
-            "name": "\"entities/saddle\""
+            "name": "\"entities/saddle\"",
+            "description": "鞍的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/salmon_large\"",
@@ -584,7 +1036,7 @@
         },
         {
             "name": "\"entities/snow_golem_shear\"",
-            "description": "雪傀儡剪掉南瓜头后的的掉落物"
+            "description": "雪傀儡剪掉南瓜头后的掉落物"
         },
         {
             "name": "\"entities/snowman\"",
@@ -611,10 +1063,12 @@
             "description": "装备鞍的炽足兽的掉落物"
         },
         {
-            "name": "\"entities/trail_ruins_brushable_block_common\""
+            "name": "\"entities/trail_ruins_brushable_block_common\"",
+            "description": "古迹废墟可刷扫方块的常见掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/trail_ruins_brushable_block_rare\""
+            "name": "\"entities/trail_ruins_brushable_block_rare\"",
+            "description": "古迹废墟可刷扫方块的稀有掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/tropicalfish\"",
@@ -645,7 +1099,8 @@
             "description": "监守者的掉落物"
         },
         {
-            "name": "\"entities/warm_ocean_ruins_brushable_block\""
+            "name": "\"entities/warm_ocean_ruins_brushable_block\"",
+            "description": "暖水海洋海底废墟可刷扫方块的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/witch\"",
@@ -684,7 +1139,8 @@
             "description": "僵尸马的掉落物"
         },
         {
-            "name": "\"entities/zombie_nautilus\""
+            "name": "\"entities/zombie_nautilus\"",
+            "description": "僵尸鹦鹉螺的掉落物（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/zombie_pigman\"",
@@ -695,42 +1151,52 @@
             "description": "僵尸猪灵的装备"
         },
         {
-            "name": "\"entities/zombie_rider\""
+            "name": "\"entities/zombie_rider\"",
+            "description": "僵尸骑乘者的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"entities/zombie_rider_equipment\""
+            "name": "\"entities/zombie_rider_equipment\"",
+            "description": "僵尸骑乘者的装备（AI翻译，仅供参考）"
         },
         {
             "name": "\"entities/zombified_piglin_rider_gear\"",
             "description": "僵尸猪灵炽足兽骑士的装备"
         },
         {
-            "name": "\"equipment/low_tier_items\""
+            "name": "\"equipment/low_tier_items\"",
+            "description": "低等级物品装备（AI翻译，仅供参考）"
         },
         {
-            "name": "\"equipment/trial_chamber\""
+            "name": "\"equipment/trial_chamber\"",
+            "description": "试炼密室装备（AI翻译，仅供参考）"
         },
         {
-            "name": "\"equipment/trial_chamber_chainmail\""
+            "name": "\"equipment/trial_chamber_chainmail\"",
+            "description": "试炼密室锁链盔甲（AI翻译，仅供参考）"
         },
         {
-            "name": "\"equipment/trial_chamber_diamond\""
+            "name": "\"equipment/trial_chamber_diamond\"",
+            "description": "试炼密室钻石装备（AI翻译，仅供参考）"
         },
         {
-            "name": "\"equipment/trial_chamber_iron\""
+            "name": "\"equipment/trial_chamber_iron\"",
+            "description": "试炼密室铁盔甲（AI翻译，仅供参考）"
         },
         {
-            "name": "\"equipment/trial_chamber_melee\""
+            "name": "\"equipment/trial_chamber_melee\"",
+            "description": "试炼密室近战装备（AI翻译，仅供参考）"
         },
         {
-            "name": "\"equipment/trial_chamber_ranged\""
+            "name": "\"equipment/trial_chamber_ranged\"",
+            "description": "试炼密室远程装备（AI翻译，仅供参考）"
         },
         {
             "name": "\"gameplay/entities/mooshroom_milking\"",
             "description": "对哞菇使用碗所获得的产物"
         },
         {
-            "name": "\"gameplay/entities/sniffer_seeds\""
+            "name": "\"gameplay/entities/sniffer_seeds\"",
+            "description": "嗅探兽挖出的种子（AI翻译，仅供参考）"
         },
         {
             "name": "\"gameplay/fishing\"",
@@ -761,22 +1227,28 @@
             "description": "在丛林生物群系中的钓鱼钓到的物品"
         },
         {
-            "name": "\"pots/trial_chambers/corridor\""
+            "name": "\"pots/trial_chambers/corridor\"",
+            "description": "试炼密室走廊陶罐（AI翻译，仅供参考）"
         },
         {
-            "name": "\"spawners/ominous/trial_chamber/consumables\""
+            "name": "\"spawners/ominous/trial_chamber/consumables\"",
+            "description": "试炼密室中不祥试炼刷怪笼的消耗品（AI翻译，仅供参考）"
         },
         {
-            "name": "\"spawners/ominous/trial_chamber/key\""
+            "name": "\"spawners/ominous/trial_chamber/key\"",
+            "description": "试炼密室中不祥试炼刷怪笼的钥匙（AI翻译，仅供参考）"
         },
         {
-            "name": "\"spawners/trial_chamber/consumables\""
+            "name": "\"spawners/trial_chamber/consumables\"",
+            "description": "试炼密室中试炼刷怪笼的消耗品（AI翻译，仅供参考）"
         },
         {
-            "name": "\"spawners/trial_chamber/items_to_drop_when_ominous\""
+            "name": "\"spawners/trial_chamber/items_to_drop_when_ominous\"",
+            "description": "试炼密室中处于不祥状态的试炼刷怪笼的掉落物（AI翻译，仅供参考）"
         },
         {
-            "name": "\"spawners/trial_chamber/key\""
+            "name": "\"spawners/trial_chamber/key\"",
+            "description": "试炼密室中试炼刷怪笼的钥匙（AI翻译，仅供参考）"
         }
     ]
 }

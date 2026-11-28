@@ -94,6 +94,12 @@
             "new": ": 指定要定位的结构ID。",
             "expected_matches": 1,
             "reason": "保留结构定位用途，删除目录引用和标签旁注。"
+        },
+        {
+            "old": "== 参数 ==",
+            "new": "== 参数 ==\n; 关键字 <code>biome</code>\n: 定位最近的指定生物群系。\n; 关键字 <code>structure</code>\n: 定位最近的指定结构。",
+            "expected_matches": 1,
+            "reason": "根据同页语法说明，单独说明关键字的动作，同名参数继续描述取值。"
         }
     ]
 }

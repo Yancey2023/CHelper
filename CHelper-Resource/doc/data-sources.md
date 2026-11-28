@@ -5,7 +5,7 @@
 | 用途 | 来源 | 说明 |
 | --- | --- | --- |
 | release / beta 的 ID 与包版本 | `XeroAlpha/caidlist@master` 的 `version/release`、`version/beta` | `autocompletion/<branch>.json`（OCR 枚举）、`package/data.json`（APK 静态分析枚举）、`beta/gametest/all.json`（方块属性） |
-| netease 的 ID | `XeroAlpha/caidlist` 上**指定 commit** 的 `version/release` | 默认 `5c780d1d`：master 历史上 release 数据停留在 1.21.50.07（对应网易 1.21.50.07）的最后一个提交；在 `config.toml` 的 `[netease] commit` 中可改为任意 commit |
+| netease 的 ID | `XeroAlpha/caidlist` 上**指定 commit** 的 `version/release` | 默认 `f719874f`，对应基岩版 26.52（`1.26.52.3`）。版本锚点由 `config.toml` 的 `[netease] commit` 指定 |
 | caidlist 翻译目录（第 3 级） | 同 master 快照的 `translation/*.json` | 引用的 ST / JE / BE 资源由本工具自行抓取，不使用 caidlist 已抓好的缓存文件 |
 | 标准译名表（ST） | `zh.minecraft.wiki` 的 `Module:Autolink/{Block,Item,Entity,Biome,Effect,Enchantment,Environment,Other,Exclusive}` | Scribunto 控制台执行 `mw.text.jsonEncode(p)` + `Module:ZhConversion` 简繁转换 |
 | gamerule 类型（int/bool） | `Module:Gamerule_type_values_BE` | LSON 解析 |
@@ -65,7 +65,7 @@ ref = "master"
 
 [netease]           # netease 数据源：直接指定 commit
 repo = "XeroAlpha/caidlist"
-commit = "5c780d1d048779067e5dc60b8a3345ad578baf9e"
+commit = "f719874fcee61f6f0286de0c7f8b862c0d423a0e"
 
 [bedrock_lang]
 release_ref = "main"
@@ -104,7 +104,6 @@ netease 相对指定的 release 版本**只多不少**。多出的 ID 放在
 ## 已知限制
 
 - 只支持公开仓库：caidlist 与 bedrock-samples 均为公开仓库，无需任何令牌。
-- netease 的数据锚点是一个固定 commit（1.21.50.07 时代的历史快照），不会随
-  master 更新；如需更换对应版本，改 `[netease] commit` 后运行 `--refresh` 即可。
+- netease 的数据锚点固定为 26.52。升级版本时，修改 `[netease] commit` 并重新生成资源包。
 - 基岩版语言文件取自 bedrock-samples（官方示例包），与旧流程从 APK 中提取的
   语言文件在个别键上可能存在差异（教育版内容覆盖面）。

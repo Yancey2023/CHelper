@@ -1,0 +1,74 @@
+{
+    "black_pocket_jukebox": {
+        "untranslated": "黑色Pocket Jukebox",
+        "translation": "黑色{{this!pocket_jukebox}}"
+    },
+    "blank_disc": {
+        "untranslated": "Blank Disc",
+        "translation": "空白唱片"
+    },
+    "blue_pocket_jukebox": {
+        "untranslated": "蓝色Pocket Jukebox",
+        "translation": "蓝色{{this!pocket_jukebox}}"
+    },
+    "brown_pocket_jukebox": {
+        "untranslated": "棕色Pocket Jukebox",
+        "translation": "棕色{{this!pocket_jukebox}}"
+    },
+    "cyan_pocket_jukebox": {
+        "untranslated": "青色Pocket Jukebox",
+        "translation": "青色{{this!pocket_jukebox}}"
+    },
+    "gray_pocket_jukebox": {
+        "untranslated": "灰色Pocket Jukebox",
+        "translation": "灰色{{this!pocket_jukebox}}"
+    },
+    "green_pocket_jukebox": {
+        "untranslated": "绿色Pocket Jukebox",
+        "translation": "绿色{{this!pocket_jukebox}}"
+    },
+    "light_blue_pocket_jukebox": {
+        "untranslated": "淡蓝色Pocket Jukebox",
+        "translation": "淡蓝色{{this!pocket_jukebox}}"
+    },
+    "light_gray_pocket_jukebox": {
+        "untranslated": "淡灰色Pocket Jukebox",
+        "translation": "淡灰色{{this!pocket_jukebox}}"
+    },
+    "lime_pocket_jukebox": {
+        "untranslated": "黄绿色Pocket Jukebox",
+        "translation": "黄绿色{{this!pocket_jukebox}}"
+    },
+    "magenta_pocket_jukebox": {
+        "untranslated": "品红色Pocket Jukebox",
+        "translation": "品红色{{this!pocket_jukebox}}"
+    },
+    "orange_pocket_jukebox": {
+        "untranslated": "橙色Pocket Jukebox",
+        "translation": "橙色{{this!pocket_jukebox}}"
+    },
+    "pink_pocket_jukebox": {
+        "untranslated": "粉红色Pocket Jukebox",
+        "translation": "粉红色{{this!pocket_jukebox}}"
+    },
+    "pocket_jukebox": {
+        "untranslated": "Pocket Jukebox",
+        "translation": "便携{{block!jukebox}}"
+    },
+    "purple_pocket_jukebox": {
+        "untranslated": "紫色Pocket Jukebox",
+        "translation": "紫色{{this!pocket_jukebox}}"
+    },
+    "red_pocket_jukebox": {
+        "untranslated": "红色Pocket Jukebox",
+        "translation": "红色{{this!pocket_jukebox}}"
+    },
+    "white_pocket_jukebox": {
+        "untranslated": "白色Pocket Jukebox",
+        "translation": "白色{{this!pocket_jukebox}}"
+    },
+    "yellow_pocket_jukebox": {
+        "untranslated": "黄色Pocket Jukebox",
+        "translation": "黄色{{this!pocket_jukebox}}"
+    }
+}

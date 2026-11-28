@@ -12,10 +12,10 @@
     "node": {
         "feature": {
             "type": "TEXT",
-            "description": "指定地物",
+            "description": "放置指定地物",
             "data": {
                 "name": "feature",
-                "description": "指定地物"
+                "description": "放置指定地物"
             }
         },
         "<feature: features>": {
@@ -32,10 +32,10 @@
         },
         "featurerule": {
             "type": "TEXT",
-            "description": "指定地物规则",
+            "description": "按指定生成规则放置地物",
             "data": {
                 "name": "featurerule",
-                "description": "指定地物规则"
+                "description": "按指定生成规则放置地物"
             }
         },
         "<featurerule: featureRules>": {
@@ -117,10 +117,10 @@
         },
         "structure": {
             "type": "TEXT",
-            "description": "指定要放置的结构地物",
+            "description": "放置指定结构地物",
             "data": {
                 "name": "structure",
-                "description": "指定要放置的结构地物"
+                "description": "放置指定结构地物"
             }
         },
         "<structure: string>": {

@@ -12,10 +12,10 @@
     "node": {
         "biome": {
             "type": "TEXT",
-            "description": "指定要定位的生物群系ID",
+            "description": "定位最近的指定生物群系",
             "data": {
                 "name": "biome",
-                "description": "指定要定位的生物群系ID"
+                "description": "定位最近的指定生物群系"
             }
         },
         "<biome: Biome>": {
@@ -27,10 +27,10 @@
         },
         "structure": {
             "type": "TEXT",
-            "description": "指定要定位的结构ID",
+            "description": "定位最近的指定结构",
             "data": {
                 "name": "structure",
-                "description": "指定要定位的结构ID"
+                "description": "定位最近的指定结构"
             }
         },
         "<structure: string>": {

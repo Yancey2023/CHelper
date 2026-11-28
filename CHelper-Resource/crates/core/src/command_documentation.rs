@@ -247,6 +247,14 @@ pub fn extract_command_docs(
     Ok(report)
 }
 
+pub(crate) fn option_definition(description: &str) -> &str {
+    // “代表” introduces the definition after an optional alias clause.
+    description
+        .split_once("代表")
+        .map_or(description, |(_, definition)| definition)
+        .trim()
+}
+
 /// Refresh an existing option catalog from a parameter's documented values and
 /// aliases. Structure and ordering remain owned by the catalog's maintenance source.
 pub fn enrich_option_catalog(
@@ -262,13 +270,7 @@ pub fn enrich_option_catalog(
             continue;
         }
         for option in &parameter.options {
-            // “代表” introduces the definition after an optional alias clause.
-            // Take the contiguous original definition, without drafting new prose.
-            let definition = option
-                .description
-                .split_once("代表")
-                .map_or(option.description.as_str(), |(_, definition)| definition)
-                .trim();
+            let definition = option_definition(&option.description);
             if definition.is_empty() {
                 continue;
             }

@@ -3,592 +3,788 @@
     "type": "normal",
     "content": [
         {
-            "name": "minecraft:after_surface_silverfish_feature"
+            "name": "minecraft:after_surface_silverfish_feature",
+            "description": "地表生成后的蠹虫生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:bamboo_jungle_after_surface_bamboo_feature"
+            "name": "minecraft:bamboo_jungle_after_surface_bamboo_feature",
+            "description": "竹林地表生成后的竹子生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:bamboo_jungle_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:bamboo_jungle_after_surface_tall_grass_feature_rules",
+            "description": "竹林地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:bamboo_jungle_before_surface_bamboo_feature_rules"
+            "name": "minecraft:bamboo_jungle_before_surface_bamboo_feature_rules",
+            "description": "竹林地表生成前的竹子生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:bamboo_jungle_surface_tall_grass_feature"
+            "name": "minecraft:bamboo_jungle_surface_tall_grass_feature",
+            "description": "竹林地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:birch_forest_before_surface_wildflowers_feature_rules"
+            "name": "minecraft:birch_forest_before_surface_wildflowers_feature_rules",
+            "description": "桦木森林地表生成前的野花簇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_biome_surface_double_plant_feature_rules"
+            "name": "minecraft:cherry_biome_surface_double_plant_feature_rules",
+            "description": "樱花树林地表的双层植物生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_biome_surface_tall_grass_feature_rules"
+            "name": "minecraft:cherry_biome_surface_tall_grass_feature_rules",
+            "description": "樱花树林地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_grove_after_surface_cherry_tree_feature_rules"
+            "name": "minecraft:cherry_grove_after_surface_cherry_tree_feature_rules",
+            "description": "樱花树林地表生成后的樱花树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_grove_cherry_tree_feature_rules"
+            "name": "minecraft:cherry_grove_cherry_tree_feature_rules",
+            "description": "樱花树林中的樱花树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_grove_pink_petals_feature_rules"
+            "name": "minecraft:cherry_grove_pink_petals_feature_rules",
+            "description": "樱花树林中的粉红色花簇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cherry_grove_surface_pink_petals_feature_rules"
+            "name": "minecraft:cherry_grove_surface_pink_petals_feature_rules",
+            "description": "樱花树林地表的粉红色花簇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cold_ocean_after_surface_seagrass_feature_rules"
+            "name": "minecraft:cold_ocean_after_surface_seagrass_feature_rules",
+            "description": "冷水海洋地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cold_taiga_after_surface_sweet_berry_bush_feature_rules"
+            "name": "minecraft:cold_taiga_after_surface_sweet_berry_bush_feature_rules",
+            "description": "积雪针叶林地表生成后的甜浆果丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:cold_taiga_first_sweet_berry_bush_feature"
+            "name": "minecraft:cold_taiga_first_sweet_berry_bush_feature",
+            "description": "积雪针叶林首批甜浆果丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_feature"
+            "name": "minecraft:crimson_feature",
+            "description": "绯红森林生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_fungus_warped_feature"
+            "name": "minecraft:crimson_fungus_warped_feature",
+            "description": "诡异森林中的绯红菌生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_roots_feature"
+            "name": "minecraft:crimson_roots_feature",
+            "description": "绯红菌索生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_roots_soul_sand_valley_feature"
+            "name": "minecraft:crimson_roots_soul_sand_valley_feature",
+            "description": "灵魂沙峡谷的绯红菌索生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:crimson_roots_warped_feature"
+            "name": "minecraft:crimson_roots_warped_feature",
+            "description": "诡异森林中的绯红菌索生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:dappled_forest_after_surface_brown_mushroom_feature_rules"
+            "name": "minecraft:dappled_forest_after_surface_brown_mushroom_feature_rules",
+            "description": "斑驳森林地表生成后的棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:deep_cold_ocean_after_surface_seagrass_feature_rules"
+            "name": "minecraft:deep_cold_ocean_after_surface_seagrass_feature_rules",
+            "description": "冷水深海地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:deep_ocean_after_surface_seagrass_feature_rules"
+            "name": "minecraft:deep_ocean_after_surface_seagrass_feature_rules",
+            "description": "深海地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:deep_warm_ocean_after_surface_seagrass_feature_rules"
+            "name": "minecraft:deep_warm_ocean_after_surface_seagrass_feature_rules",
+            "description": "深层暖水海洋地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:desert_after_surface_dry_grass_feature_rules"
+            "name": "minecraft:desert_after_surface_dry_grass_feature_rules",
+            "description": "沙漠地表生成后的枯草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:desert_or_swamp_after_surface_fossil_deepslate_feature"
+            "name": "minecraft:desert_or_swamp_after_surface_fossil_deepslate_feature",
+            "description": "沙漠或沼泽地表生成后的化石深板岩生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:desert_or_swamp_after_surface_fossil_feature"
+            "name": "minecraft:desert_or_swamp_after_surface_fossil_feature",
+            "description": "沙漠或沼泽地表生成后的化石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:dripstone_caves_underground_copper_ore_feature"
+            "name": "minecraft:dripstone_caves_underground_copper_ore_feature",
+            "description": "溶洞地下的铜矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:extreme_hills_after_surface_silverfish_feature"
+            "name": "minecraft:extreme_hills_after_surface_silverfish_feature",
+            "description": "风袭丘陵地表生成后的蠹虫生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:eyeblossom_feature_rules"
+            "name": "minecraft:eyeblossom_feature_rules",
+            "description": "眼眸花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:flower_forest_after_surface_flowers_feature_rules"
+            "name": "minecraft:flower_forest_after_surface_flowers_feature_rules",
+            "description": "繁花森林地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:flower_forest_surface_flowers_feature"
+            "name": "minecraft:flower_forest_surface_flowers_feature",
+            "description": "繁花森林地表的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:forest_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:forest_after_surface_tall_grass_feature_rules",
+            "description": "森林地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:forest_surface_tall_grass_feature"
+            "name": "minecraft:forest_surface_tall_grass_feature",
+            "description": "森林地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:grove_pine_tree_feature"
+            "name": "minecraft:grove_pine_tree_feature",
+            "description": "雪林中的松树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:grove_spruce_tree_feature"
+            "name": "minecraft:grove_spruce_tree_feature",
+            "description": "雪林中的云杉生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_caves_after_surface_ice_crystal_feature_rules"
+            "name": "minecraft:ice_caves_after_surface_ice_crystal_feature_rules",
+            "description": "冰封洞穴地表生成后的冰晶生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_caves_after_surface_snow_layer_feature_rules"
+            "name": "minecraft:ice_caves_after_surface_snow_layer_feature_rules",
+            "description": "冰封洞穴地表生成后的雪生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ice_caves_surface_ice_crevasse_feature_rules"
+            "name": "minecraft:ice_caves_surface_ice_crevasse_feature_rules",
+            "description": "冰封洞穴地表的冰裂隙生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_after_surface_flowers_feature_rules"
+            "name": "minecraft:jungle_after_surface_flowers_feature_rules",
+            "description": "丛林地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:jungle_after_surface_tall_grass_feature_rules",
+            "description": "丛林地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_after_surface_vines_feature"
+            "name": "minecraft:jungle_after_surface_vines_feature",
+            "description": "丛林地表生成后的藤蔓生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_surface_flowers_feature"
+            "name": "minecraft:jungle_surface_flowers_feature",
+            "description": "丛林地表的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:jungle_surface_tall_grass_feature"
+            "name": "minecraft:jungle_surface_tall_grass_feature",
+            "description": "丛林地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_after_surface_azalea_root_system_feature"
+            "name": "minecraft:lush_caves_after_surface_azalea_root_system_feature",
+            "description": "繁茂洞穴地表生成后的杜鹃花丛根系生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_after_surface_cave_vines_feature"
+            "name": "minecraft:lush_caves_after_surface_cave_vines_feature",
+            "description": "繁茂洞穴地表生成后的洞穴藤蔓生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_after_surface_leaf_clay_feature"
+            "name": "minecraft:lush_caves_after_surface_leaf_clay_feature",
+            "description": "繁茂洞穴地表生成后的黏土上的垂滴叶生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_after_surface_moss_ceiling_feature"
+            "name": "minecraft:lush_caves_after_surface_moss_ceiling_feature",
+            "description": "繁茂洞穴地表生成后的苔藓块顶部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_after_surface_spore_blossom_feature"
+            "name": "minecraft:lush_caves_after_surface_spore_blossom_feature",
+            "description": "繁茂洞穴地表生成后的孢子花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_after_surface_vegetation_feature"
+            "name": "minecraft:lush_caves_after_surface_vegetation_feature",
+            "description": "繁茂洞穴地表生成后的植被生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:lush_caves_underground_clay_ore_feature"
+            "name": "minecraft:lush_caves_underground_clay_ore_feature",
+            "description": "繁茂洞穴地下的黏土矿脉生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_after_surface_seagrass_feature_rules"
+            "name": "minecraft:mangrove_swamp_after_surface_seagrass_feature_rules",
+            "description": "红树林沼泽地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:mangrove_swamp_after_surface_tall_grass_feature_rules",
+            "description": "红树林沼泽地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_mangrove_tree_feature"
+            "name": "minecraft:mangrove_swamp_mangrove_tree_feature",
+            "description": "红树林沼泽中的红树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_mangrove_tree_with_beenest_feature"
+            "name": "minecraft:mangrove_swamp_mangrove_tree_with_beenest_feature",
+            "description": "红树林沼泽中带蜂巢的红树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_surface_tall_grass_feature"
+            "name": "minecraft:mangrove_swamp_surface_tall_grass_feature",
+            "description": "红树林沼泽地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_tall_mangrove_tree_feature"
+            "name": "minecraft:mangrove_swamp_tall_mangrove_tree_feature",
+            "description": "红树林沼泽中的高红树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mangrove_swamp_tall_mangrove_tree_with_beenest_feature"
+            "name": "minecraft:mangrove_swamp_tall_mangrove_tree_with_beenest_feature",
+            "description": "红树林沼泽中带蜂巢的高红树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_after_surface_double_plant_feature_rules"
+            "name": "minecraft:meadow_after_surface_double_plant_feature_rules",
+            "description": "草甸地表生成后的双层植物生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_after_surface_flowers_feature_rules"
+            "name": "minecraft:meadow_after_surface_flowers_feature_rules",
+            "description": "草甸地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:meadow_after_surface_tall_grass_feature_rules",
+            "description": "草甸地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_before_surface_wildflowers_feature_rules"
+            "name": "minecraft:meadow_before_surface_wildflowers_feature_rules",
+            "description": "草甸地表生成前的野花簇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_flowers_feature"
+            "name": "minecraft:meadow_flowers_feature",
+            "description": "草甸中的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_surface_double_plant_feature_rules"
+            "name": "minecraft:meadow_surface_double_plant_feature_rules",
+            "description": "草甸地表的双层植物生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:meadow_surface_tall_grass_feature"
+            "name": "minecraft:meadow_surface_tall_grass_feature",
+            "description": "草甸地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_taiga_after_surface_brown_mushroom_feature_rules"
+            "name": "minecraft:mega_taiga_after_surface_brown_mushroom_feature_rules",
+            "description": "原始松木针叶林地表生成后的棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_taiga_after_surface_red_mushroom_feature_rules"
+            "name": "minecraft:mega_taiga_after_surface_red_mushroom_feature_rules",
+            "description": "原始松木针叶林地表生成后的红色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_taiga_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:mega_taiga_after_surface_tall_grass_feature_rules",
+            "description": "原始松木针叶林地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mega_taiga_surface_tall_grass_feature"
+            "name": "minecraft:mega_taiga_surface_tall_grass_feature",
+            "description": "原始松木针叶林地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mesa_after_surface_dry_grass_feature_rules"
+            "name": "minecraft:mesa_after_surface_dry_grass_feature_rules",
+            "description": "恶地地表生成后的枯草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mesa_before_surface_gold_ore_feature"
+            "name": "minecraft:mesa_before_surface_gold_ore_feature",
+            "description": "恶地地表生成前的金矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mesa_underground_gold_ore_feature"
+            "name": "minecraft:mesa_underground_gold_ore_feature",
+            "description": "恶地地下的金矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:minecraft:savanna_mutated_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:minecraft:savanna_mutated_after_surface_tall_grass_feature_rules",
+            "description": "风袭热带草原地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:minecraft:savanna_mutated_surface_tall_grass_feature"
+            "name": "minecraft:minecraft:savanna_mutated_surface_tall_grass_feature",
+            "description": "风袭热带草原地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mountains_underground_coal_ore_feature"
+            "name": "minecraft:mountains_underground_coal_ore_feature",
+            "description": "山地地下的煤矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mushroom_island_after_surface_brown_mushroom_feature_rules"
+            "name": "minecraft:mushroom_island_after_surface_brown_mushroom_feature_rules",
+            "description": "蘑菇岛地表生成后的棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:mushroom_island_after_surface_red_mushroom_feature_rules"
+            "name": "minecraft:mushroom_island_after_surface_red_mushroom_feature_rules",
+            "description": "蘑菇岛地表生成后的红色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_cave_carver_feature"
+            "name": "minecraft:nether_cave_carver_feature",
+            "description": "下界洞穴雕刻器生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_soul_sand_underground_feature_rules"
+            "name": "minecraft:nether_soul_sand_underground_feature_rules",
+            "description": "下界地下的灵魂沙生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:nether_sprouts_feature_rules"
+            "name": "minecraft:nether_sprouts_feature_rules",
+            "description": "下界苗生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:ocean_after_surface_seagrass_feature_rules"
+            "name": "minecraft:ocean_after_surface_seagrass_feature_rules",
+            "description": "海洋地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_after_surface_bush_feature_rules"
+            "name": "minecraft:overworld_after_surface_bush_feature_rules",
+            "description": "主世界地表生成后的灌木丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_after_surface_extra_brown_mushroom_feature_rules"
+            "name": "minecraft:overworld_after_surface_extra_brown_mushroom_feature_rules",
+            "description": "主世界地表生成后的额外棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_after_surface_extra_red_mushroom_feature_rules"
+            "name": "minecraft:overworld_after_surface_extra_red_mushroom_feature_rules",
+            "description": "主世界地表生成后的额外红色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_after_surface_flowers_feature_rules"
+            "name": "minecraft:overworld_after_surface_flowers_feature_rules",
+            "description": "主世界地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:overworld_after_surface_tall_grass_feature_rules",
+            "description": "主世界地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_amethyst_geode_feature"
+            "name": "minecraft:overworld_amethyst_geode_feature",
+            "description": "主世界紫晶洞生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_cave_carver_feature"
+            "name": "minecraft:overworld_cave_carver_feature",
+            "description": "主世界洞穴雕刻器生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_extra_cave_carver_feature"
+            "name": "minecraft:overworld_extra_cave_carver_feature",
+            "description": "主世界额外洞穴雕刻器生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_surface_extra_brown_mushroom_feature"
+            "name": "minecraft:overworld_surface_extra_brown_mushroom_feature",
+            "description": "主世界地表的额外棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_surface_extra_red_mushroom_feature"
+            "name": "minecraft:overworld_surface_extra_red_mushroom_feature",
+            "description": "主世界地表的额外红色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_surface_flowers_feature"
+            "name": "minecraft:overworld_surface_flowers_feature",
+            "description": "主世界地表的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_surface_tall_grass_feature"
+            "name": "minecraft:overworld_surface_tall_grass_feature",
+            "description": "主世界地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_andesite_feature"
+            "name": "minecraft:overworld_underground_andesite_feature",
+            "description": "主世界地下的安山岩生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_andesite_lower_feature"
+            "name": "minecraft:overworld_underground_andesite_lower_feature",
+            "description": "主世界地下的安山岩下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_andesite_upper_feature"
+            "name": "minecraft:overworld_underground_andesite_upper_feature",
+            "description": "主世界地下的安山岩上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_coal_ore_feature"
+            "name": "minecraft:overworld_underground_coal_ore_feature",
+            "description": "主世界地下的煤矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_coal_ore_lower_feature"
+            "name": "minecraft:overworld_underground_coal_ore_lower_feature",
+            "description": "主世界地下的煤矿石下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_coal_ore_upper_feature"
+            "name": "minecraft:overworld_underground_coal_ore_upper_feature",
+            "description": "主世界地下的煤矿石上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_copper_ore_feature"
+            "name": "minecraft:overworld_underground_copper_ore_feature",
+            "description": "主世界地下的铜矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_deepslate_feature"
+            "name": "minecraft:overworld_underground_deepslate_feature",
+            "description": "主世界地下的深板岩生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diamond_ore_buried_feature"
+            "name": "minecraft:overworld_underground_diamond_ore_buried_feature",
+            "description": "主世界地下的钻石矿石埋藏生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diamond_ore_feature"
+            "name": "minecraft:overworld_underground_diamond_ore_feature",
+            "description": "主世界地下的钻石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diamond_ore_feature_square"
+            "name": "minecraft:overworld_underground_diamond_ore_feature_square",
+            "description": "主世界地下的钻石矿石地物方形生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diamond_ore_large_feature"
+            "name": "minecraft:overworld_underground_diamond_ore_large_feature",
+            "description": "主世界地下的钻石矿石大型生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diorite_feature"
+            "name": "minecraft:overworld_underground_diorite_feature",
+            "description": "主世界地下的闪长岩生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diorite_lower_feature"
+            "name": "minecraft:overworld_underground_diorite_lower_feature",
+            "description": "主世界地下的闪长岩下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_diorite_upper_feature"
+            "name": "minecraft:overworld_underground_diorite_upper_feature",
+            "description": "主世界地下的闪长岩上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_dirt_feature"
+            "name": "minecraft:overworld_underground_dirt_feature",
+            "description": "主世界地下的泥土生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_emerald_ore_feature"
+            "name": "minecraft:overworld_underground_emerald_ore_feature",
+            "description": "主世界地下的绿宝石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_extra_gravel_ore_feature"
+            "name": "minecraft:overworld_underground_extra_gravel_ore_feature",
+            "description": "主世界地下的额外沙砾矿脉生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_glow_lichen_feature"
+            "name": "minecraft:overworld_underground_glow_lichen_feature",
+            "description": "主世界地下的发光地衣生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_gold_ore_feature"
+            "name": "minecraft:overworld_underground_gold_ore_feature",
+            "description": "主世界地下的金矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_gold_ore_lower_feature"
+            "name": "minecraft:overworld_underground_gold_ore_lower_feature",
+            "description": "主世界地下的金矿石下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_granite_feature"
+            "name": "minecraft:overworld_underground_granite_feature",
+            "description": "主世界地下的花岗岩生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_granite_lower_feature"
+            "name": "minecraft:overworld_underground_granite_lower_feature",
+            "description": "主世界地下的花岗岩下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_granite_upper_feature"
+            "name": "minecraft:overworld_underground_granite_upper_feature",
+            "description": "主世界地下的花岗岩上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_gravel_ore_feature"
+            "name": "minecraft:overworld_underground_gravel_ore_feature",
+            "description": "主世界地下的沙砾矿脉生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_coal_ore_lower_feature"
+            "name": "minecraft:overworld_underground_hosted_coal_ore_lower_feature",
+            "description": "主世界地下的宿主岩中煤矿石下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_coal_ore_upper_feature"
+            "name": "minecraft:overworld_underground_hosted_coal_ore_upper_feature",
+            "description": "主世界地下的宿主岩中煤矿石上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_copper_ore_feature"
+            "name": "minecraft:overworld_underground_hosted_copper_ore_feature",
+            "description": "主世界地下的宿主岩中铜矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_diamond_ore_buried_feature"
+            "name": "minecraft:overworld_underground_hosted_diamond_ore_buried_feature",
+            "description": "主世界地下的宿主岩中钻石矿石埋藏生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_diamond_ore_feature"
+            "name": "minecraft:overworld_underground_hosted_diamond_ore_feature",
+            "description": "主世界地下的宿主岩中钻石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_diamond_ore_large_feature"
+            "name": "minecraft:overworld_underground_hosted_diamond_ore_large_feature",
+            "description": "主世界地下的宿主岩中钻石矿石大型生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_gold_ore_feature"
+            "name": "minecraft:overworld_underground_hosted_gold_ore_feature",
+            "description": "主世界地下的宿主岩中金矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_gold_ore_lower_feature"
+            "name": "minecraft:overworld_underground_hosted_gold_ore_lower_feature",
+            "description": "主世界地下的宿主岩中金矿石下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_iron_ore_middle_feature"
+            "name": "minecraft:overworld_underground_hosted_iron_ore_middle_feature",
+            "description": "主世界地下的宿主岩中铁矿石中层生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_iron_ore_small_feature"
+            "name": "minecraft:overworld_underground_hosted_iron_ore_small_feature",
+            "description": "主世界地下的宿主岩中铁矿石小型生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_iron_ore_upper_feature"
+            "name": "minecraft:overworld_underground_hosted_iron_ore_upper_feature",
+            "description": "主世界地下的宿主岩中铁矿石上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_lapis_ore_buried_feature"
+            "name": "minecraft:overworld_underground_hosted_lapis_ore_buried_feature",
+            "description": "主世界地下的宿主岩中青金石矿石埋藏生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_lapis_ore_feature"
+            "name": "minecraft:overworld_underground_hosted_lapis_ore_feature",
+            "description": "主世界地下的宿主岩中青金石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_redstone_ore_feature"
+            "name": "minecraft:overworld_underground_hosted_redstone_ore_feature",
+            "description": "主世界地下的宿主岩中红石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_hosted_redstone_ore_lower_feature"
+            "name": "minecraft:overworld_underground_hosted_redstone_ore_lower_feature",
+            "description": "主世界地下的宿主岩中红石矿石下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_andesite_lower_feature"
+            "name": "minecraft:overworld_underground_intrusive_andesite_lower_feature",
+            "description": "主世界地下的侵入岩层中的安山岩下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_andesite_upper_feature"
+            "name": "minecraft:overworld_underground_intrusive_andesite_upper_feature",
+            "description": "主世界地下的侵入岩层中的安山岩上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_diorite_lower_feature"
+            "name": "minecraft:overworld_underground_intrusive_diorite_lower_feature",
+            "description": "主世界地下的侵入岩层中的闪长岩下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_diorite_upper_feature"
+            "name": "minecraft:overworld_underground_intrusive_diorite_upper_feature",
+            "description": "主世界地下的侵入岩层中的闪长岩上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_dirt_feature"
+            "name": "minecraft:overworld_underground_intrusive_dirt_feature",
+            "description": "主世界地下的侵入岩层中的泥土生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_granite_lower_feature"
+            "name": "minecraft:overworld_underground_intrusive_granite_lower_feature",
+            "description": "主世界地下的侵入岩层中的花岗岩下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_granite_upper_feature"
+            "name": "minecraft:overworld_underground_intrusive_granite_upper_feature",
+            "description": "主世界地下的侵入岩层中的花岗岩上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_intrusive_gravel_ore_feature"
+            "name": "minecraft:overworld_underground_intrusive_gravel_ore_feature",
+            "description": "主世界地下的侵入岩层中的沙砾矿脉生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_iron_ore_feature"
+            "name": "minecraft:overworld_underground_iron_ore_feature",
+            "description": "主世界地下的铁矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_iron_ore_middle_feature"
+            "name": "minecraft:overworld_underground_iron_ore_middle_feature",
+            "description": "主世界地下的铁矿石中层生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_iron_ore_small_feature"
+            "name": "minecraft:overworld_underground_iron_ore_small_feature",
+            "description": "主世界地下的铁矿石小型生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_iron_ore_upper_feature"
+            "name": "minecraft:overworld_underground_iron_ore_upper_feature",
+            "description": "主世界地下的铁矿石上半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_lapis_ore_buried_feature"
+            "name": "minecraft:overworld_underground_lapis_ore_buried_feature",
+            "description": "主世界地下的青金石矿石埋藏生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_lapis_ore_feature"
+            "name": "minecraft:overworld_underground_lapis_ore_feature",
+            "description": "主世界地下的青金石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_redstone_ore_feature"
+            "name": "minecraft:overworld_underground_redstone_ore_feature",
+            "description": "主世界地下的红石矿石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_redstone_ore_lower_feature"
+            "name": "minecraft:overworld_underground_redstone_ore_lower_feature",
+            "description": "主世界地下的红石矿石下半部生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underground_tuff_feature"
+            "name": "minecraft:overworld_underground_tuff_feature",
+            "description": "主世界地下的凝灰岩生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underwater_cave_carver_feature"
+            "name": "minecraft:overworld_underwater_cave_carver_feature",
+            "description": "主世界水下的洞穴雕刻器生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:overworld_underwater_magma_feature"
+            "name": "minecraft:overworld_underwater_magma_feature",
+            "description": "主世界水下的岩浆块生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_garden_pale_oak_tree_feature_rules"
+            "name": "minecraft:pale_garden_pale_oak_tree_feature_rules",
+            "description": "苍白之园中的苍白橡树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_garden_surface_double_plant_feature_rules"
+            "name": "minecraft:pale_garden_surface_double_plant_feature_rules",
+            "description": "苍白之园地表的双层植物生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_garden_surface_pale_moss_patch_feature_rules"
+            "name": "minecraft:pale_garden_surface_pale_moss_patch_feature_rules",
+            "description": "苍白之园地表的苍白苔藓块斑块生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:pale_garden_surface_tall_grass_feature_rules"
+            "name": "minecraft:pale_garden_surface_tall_grass_feature_rules",
+            "description": "苍白之园地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_after_surface_double_plant_sunflower_feature_rules"
+            "name": "minecraft:plains_after_surface_double_plant_sunflower_feature_rules",
+            "description": "平原地表生成后的双层植物向日葵生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_after_surface_flowers_feature_rules"
+            "name": "minecraft:plains_after_surface_flowers_feature_rules",
+            "description": "平原地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:plains_after_surface_tall_grass_feature_rules",
+            "description": "平原地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_first_double_plant_grass_feature"
+            "name": "minecraft:plains_first_double_plant_grass_feature",
+            "description": "平原首批高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_first_double_plant_sunflower_feature"
+            "name": "minecraft:plains_first_double_plant_sunflower_feature",
+            "description": "平原第一双层植物向日葵生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_surface_flowers_feature"
+            "name": "minecraft:plains_surface_flowers_feature",
+            "description": "平原地表的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:plains_surface_tall_grass_feature"
+            "name": "minecraft:plains_surface_tall_grass_feature",
+            "description": "平原地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:river_after_surface_seagrass_feature_rules"
+            "name": "minecraft:river_after_surface_seagrass_feature_rules",
+            "description": "河流地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:roofed_forest_surface_roofed_tree_feature_rules"
+            "name": "minecraft:roofed_forest_surface_roofed_tree_feature_rules",
+            "description": "黑森林地表的深色橡树生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:savanna_after_surface_flowers_feature_rules"
+            "name": "minecraft:savanna_after_surface_flowers_feature_rules",
+            "description": "热带草原地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:savanna_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:savanna_after_surface_tall_grass_feature_rules",
+            "description": "热带草原地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:savanna_first_double_plant_grass_feature"
+            "name": "minecraft:savanna_first_double_plant_grass_feature",
+            "description": "热带草原首批高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:savanna_surface_flowers_feature"
+            "name": "minecraft:savanna_surface_flowers_feature",
+            "description": "热带草原地表的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:savanna_surface_tall_grass_feature"
+            "name": "minecraft:savanna_surface_tall_grass_feature",
+            "description": "热带草原地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_red_shrub_bush_feature_rules"
+            "name": "minecraft:scatter_red_shrub_bush_feature_rules",
+            "description": "散布红灌木灌木丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:scatter_tree_dappled_forest_feature_rules"
+            "name": "minecraft:scatter_tree_dappled_forest_feature_rules",
+            "description": "散布树斑驳森林生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sculk_vein_feature"
+            "name": "minecraft:sculk_vein_feature",
+            "description": "幽匿脉络生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:small_dripstone_feature"
+            "name": "minecraft:small_dripstone_feature",
+            "description": "小型滴水石生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_caves_before_surface_sulfur_spring_trail_to_surface_feature_rules"
+            "name": "minecraft:sulfur_caves_before_surface_sulfur_spring_trail_to_surface_feature_rules",
+            "description": "硫黄洞穴地表生成前的硫黄泉踪迹至地表生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:sulfur_caves_surface_sulfur_pool_with_potent_sulfur_feature_rules"
+            "name": "minecraft:sulfur_caves_surface_sulfur_pool_with_potent_sulfur_feature_rules",
+            "description": "带烈性硫黄的硫黄洞穴地表硫黄池生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_after_surface_brown_mushroom_feature_rules"
+            "name": "minecraft:swamp_after_surface_brown_mushroom_feature_rules",
+            "description": "沼泽地表生成后的棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_after_surface_flowers_feature_rules"
+            "name": "minecraft:swamp_after_surface_flowers_feature_rules",
+            "description": "沼泽地表生成后的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_after_surface_red_mushroom_feature_rules"
+            "name": "minecraft:swamp_after_surface_red_mushroom_feature_rules",
+            "description": "沼泽地表生成后的红色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_after_surface_seagrass_feature_rules"
+            "name": "minecraft:swamp_after_surface_seagrass_feature_rules",
+            "description": "沼泽地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:swamp_after_surface_tall_grass_feature_rules",
+            "description": "沼泽地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_after_surface_waterlily_feature_rules"
+            "name": "minecraft:swamp_after_surface_waterlily_feature_rules",
+            "description": "沼泽地表生成后的睡莲生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_surface_flowers_feature"
+            "name": "minecraft:swamp_surface_flowers_feature",
+            "description": "沼泽地表的花生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_surface_tall_grass_feature"
+            "name": "minecraft:swamp_surface_tall_grass_feature",
+            "description": "沼泽地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:swamp_surface_waterlily_feature"
+            "name": "minecraft:swamp_surface_waterlily_feature",
+            "description": "沼泽地表的睡莲生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_after_surface_brown_mushroom_feature_rules"
+            "name": "minecraft:taiga_after_surface_brown_mushroom_feature_rules",
+            "description": "针叶林地表生成后的棕色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_after_surface_red_mushroom_feature_rules"
+            "name": "minecraft:taiga_after_surface_red_mushroom_feature_rules",
+            "description": "针叶林地表生成后的红色蘑菇生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_after_surface_sweet_berry_bush_feature_rules"
+            "name": "minecraft:taiga_after_surface_sweet_berry_bush_feature_rules",
+            "description": "针叶林地表生成后的甜浆果丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_after_surface_tall_grass_feature_rules"
+            "name": "minecraft:taiga_after_surface_tall_grass_feature_rules",
+            "description": "针叶林地表生成后的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_first_double_plant_fern_feature"
+            "name": "minecraft:taiga_first_double_plant_fern_feature",
+            "description": "针叶林第一双层植物蕨生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_first_sweet_berry_bush_feature"
+            "name": "minecraft:taiga_first_sweet_berry_bush_feature",
+            "description": "针叶林首批甜浆果丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:taiga_surface_tall_grass_feature"
+            "name": "minecraft:taiga_surface_tall_grass_feature",
+            "description": "针叶林地表的高草丛生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warm_ocean_after_surface_seagrass_feature_rules"
+            "name": "minecraft:warm_ocean_after_surface_seagrass_feature_rules",
+            "description": "暖水海洋地表生成后的海草生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_fungus_crimson_feature"
+            "name": "minecraft:warped_fungus_crimson_feature",
+            "description": "绯红森林中的诡异菌生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_fungus_feature"
+            "name": "minecraft:warped_fungus_feature",
+            "description": "诡异菌生成规则（AI翻译，仅供参考）"
         },
         {
-            "name": "minecraft:warped_roots_feature"
+            "name": "minecraft:warped_roots_feature",
+            "description": "诡异菌索生成规则（AI翻译，仅供参考）"
         }
     ]
 }

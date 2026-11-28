@@ -1,0 +1,16 @@
+{
+    "actor": "实体",
+    "baby_husk": "幼年{{entity!husk}}",
+    "baby_piglin": "幼年{{entity!piglin}}",
+    "baby_undead": "幼年{{this!undead}}",
+    "baby_zombie": "幼年{{entity!zombie}}",
+    "baby_zombie_pigman": "幼年{{entity!zombie_pigman}}",
+    "breeze_wind_charge_projectile": "{{entity!breeze_wind_charge_projectile}}",
+    "fireworks_rocket": "{{entity!fireworks_rocket}}",
+    "fishing_hook": "{{entity!fishing_hook}}",
+    "husk_rider": "{{entity!husk}}骑乘者",
+    "thrown_trident": "{{entity!thrown_trident}}",
+    "wither_skull_dangerous": "{{entity!wither_skull_dangerous}}",
+    "xp_bottle": "{{entity!xp_bottle}}",
+    "zombie_rider": "{{entity!zombie}}骑乘者"
+}

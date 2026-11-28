@@ -3,574 +3,764 @@
     "type": "normal",
     "content": [
         {
-            "name": "controller.animation.agent.move"
+            "name": "controller.animation.agent.move",
+            "description": "智能体：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.allay.dancing"
+            "name": "controller.animation.allay.dancing",
+            "description": "悦灵：跳舞（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.allay.general"
+            "name": "controller.animation.allay.general",
+            "description": "悦灵：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.allay.holding"
+            "name": "controller.animation.allay.holding",
+            "description": "悦灵：持物（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.allay.look_at_target"
+            "name": "controller.animation.allay.look_at_target",
+            "description": "悦灵：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.armadillo.look_at_target"
+            "name": "controller.animation.armadillo.look_at_target",
+            "description": "犰狳：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.armadillo.roll_up"
+            "name": "controller.animation.armadillo.roll_up",
+            "description": "犰狳：蜷缩（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.armadillo.walk"
+            "name": "controller.animation.armadillo.walk",
+            "description": "犰狳：行走（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.armor_stand.holding_heavy_core"
+            "name": "controller.animation.armor_stand.holding_heavy_core",
+            "description": "盔甲架：手持沉重核心（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.armor_stand.pose"
+            "name": "controller.animation.armor_stand.pose",
+            "description": "盔甲架：姿势（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.armor_stand.wiggle"
+            "name": "controller.animation.armor_stand.wiggle",
+            "description": "盔甲架：扭动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.axolotl.general"
+            "name": "controller.animation.axolotl.general",
+            "description": "美西螈：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.axolotl.move"
+            "name": "controller.animation.axolotl.move",
+            "description": "美西螈：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.axolotl.move.v2"
+            "name": "controller.animation.axolotl.move.v2",
+            "description": "美西螈：移动（版本 2）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.bat.move"
+            "name": "controller.animation.bat.move",
+            "description": "蝙蝠：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.bee.drip"
+            "name": "controller.animation.bee.drip",
+            "description": "蜜蜂：滴落（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.bee.root"
+            "name": "controller.animation.bee.root",
+            "description": "蜜蜂：根系（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.bee.sting"
+            "name": "controller.animation.bee.sting",
+            "description": "蜜蜂：蜇刺（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.blaze.flame"
+            "name": "controller.animation.blaze.flame",
+            "description": "烈焰人：火矢（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.blaze.move"
+            "name": "controller.animation.blaze.move",
+            "description": "烈焰人：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.ground_particles"
+            "name": "controller.animation.breeze.ground_particles",
+            "description": "旋风人：地面粒子（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.idle"
+            "name": "controller.animation.breeze.idle",
+            "description": "旋风人：待机（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.idle_ground_sound"
+            "name": "controller.animation.breeze.idle_ground_sound",
+            "description": "旋风人：待机地面音效（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.jump"
+            "name": "controller.animation.breeze.jump",
+            "description": "旋风人：跳跃（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.look_at"
+            "name": "controller.animation.breeze.look_at",
+            "description": "旋风人：看向（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.move"
+            "name": "controller.animation.breeze.move",
+            "description": "旋风人：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.breeze.shoot"
+            "name": "controller.animation.breeze.shoot",
+            "description": "旋风人：射击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.camel.general"
+            "name": "controller.animation.camel.general",
+            "description": "骆驼：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.camel.idle"
+            "name": "controller.animation.camel.idle",
+            "description": "骆驼：待机（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.camel_husk.general"
+            "name": "controller.animation.camel_husk.general",
+            "description": "骆驼尸壳：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.camel_husk.idle"
+            "name": "controller.animation.camel_husk.idle",
+            "description": "骆驼尸壳：待机（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.cat.baby"
+            "name": "controller.animation.cat.baby",
+            "description": "猫：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.cat.look_at_target"
+            "name": "controller.animation.cat.look_at_target",
+            "description": "猫：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.cat.move"
+            "name": "controller.animation.cat.move",
+            "description": "猫：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.copper_golem.chest_interaction"
+            "name": "controller.animation.copper_golem.chest_interaction",
+            "description": "铜傀儡：箱子交互（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.copper_golem.idle"
+            "name": "controller.animation.copper_golem.idle",
+            "description": "铜傀儡：待机（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.copper_golem.walk"
+            "name": "controller.animation.copper_golem.walk",
+            "description": "铜傀儡：行走（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creaking.attack"
+            "name": "controller.animation.creaking.attack",
+            "description": "嘎枝：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creaking.look_at_target"
+            "name": "controller.animation.creaking.look_at_target",
+            "description": "嘎枝：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creaking.sway"
+            "name": "controller.animation.creaking.sway",
+            "description": "嘎枝：摆动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creaking.twitch"
+            "name": "controller.animation.creaking.twitch",
+            "description": "嘎枝：抽动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creaking.walk"
+            "name": "controller.animation.creaking.walk",
+            "description": "嘎枝：行走（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creeper.head"
+            "name": "controller.animation.creeper.head",
+            "description": "苦力怕：头部（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creeper.legs"
+            "name": "controller.animation.creeper.legs",
+            "description": "苦力怕：腿部（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.creeper.swelling"
+            "name": "controller.animation.creeper.swelling",
+            "description": "苦力怕：膨胀（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.dolphin.general"
+            "name": "controller.animation.dolphin.general",
+            "description": "海豚：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.drowned.attack.rotations"
+            "name": "controller.animation.drowned.attack.rotations",
+            "description": "溺尸：攻击转动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.elytra.default"
+            "name": "controller.animation.elytra.default",
+            "description": "鞘翅：默认（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.enderman.base_pose"
+            "name": "controller.animation.enderman.base_pose",
+            "description": "末影人：基础姿势（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.enderman.carrying"
+            "name": "controller.animation.enderman.carrying",
+            "description": "末影人：搬运（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.enderman.scary_face"
+            "name": "controller.animation.enderman.scary_face",
+            "description": "末影人：惊吓表情（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.endermite.move"
+            "name": "controller.animation.endermite.move",
+            "description": "末影螨：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.evoker.general"
+            "name": "controller.animation.evoker.general",
+            "description": "唤魔者：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.evoker.general.v1.0"
+            "name": "controller.animation.evoker.general.v1.0",
+            "description": "唤魔者：通用（版本 1.0）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.fish.general"
+            "name": "controller.animation.fish.general",
+            "description": "鱼：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.fox.move"
+            "name": "controller.animation.fox.move",
+            "description": "狐狸：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.frog.croaking"
+            "name": "controller.animation.frog.croaking",
+            "description": "青蛙：蛙鸣（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.frog.eat_mob"
+            "name": "controller.animation.frog.eat_mob",
+            "description": "青蛙：吞食生物（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.frog.general"
+            "name": "controller.animation.frog.general",
+            "description": "青蛙：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.frostbite.attack"
+            "name": "controller.animation.frostbite.attack",
+            "description": "冻尸：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ghast.move"
+            "name": "controller.animation.ghast.move",
+            "description": "恶魂：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ghast.scale"
+            "name": "controller.animation.ghast.scale",
+            "description": "恶魂：缩放（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.goat.move"
+            "name": "controller.animation.goat.move",
+            "description": "山羊：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.happy_ghast.move"
+            "name": "controller.animation.happy_ghast.move",
+            "description": "快乐恶魂：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.happy_ghast.scale"
+            "name": "controller.animation.happy_ghast.scale",
+            "description": "快乐恶魂：缩放（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.hoglin.attack"
+            "name": "controller.animation.hoglin.attack",
+            "description": "疣猪兽：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.hoglin.baby_scaling"
+            "name": "controller.animation.hoglin.baby_scaling",
+            "description": "疣猪兽：幼体缩放（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.hoglin.look_at_target"
+            "name": "controller.animation.hoglin.look_at_target",
+            "description": "疣猪兽：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.hoglin.walk"
+            "name": "controller.animation.hoglin.walk",
+            "description": "疣猪兽：行走（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.attack"
+            "name": "controller.animation.humanoid.attack",
+            "description": "人形实体：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.baby_big_head"
+            "name": "controller.animation.humanoid.baby_big_head",
+            "description": "人形实体：幼年大头（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.base_pose"
+            "name": "controller.animation.humanoid.base_pose",
+            "description": "人形实体：基础姿势（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.bob"
+            "name": "controller.animation.humanoid.bob",
+            "description": "人形实体：上下起伏（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.bow_and_arrow"
+            "name": "controller.animation.humanoid.bow_and_arrow",
+            "description": "人形实体：使用弓箭（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.brandish_spear"
+            "name": "controller.animation.humanoid.brandish_spear",
+            "description": "人形实体：挥舞矛（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.charging"
+            "name": "controller.animation.humanoid.charging",
+            "description": "人形实体：蓄力（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.damage_nearby_mobs"
+            "name": "controller.animation.humanoid.damage_nearby_mobs",
+            "description": "人形实体：伤害附近生物（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.holding"
+            "name": "controller.animation.humanoid.holding",
+            "description": "人形实体：持物（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.holding_spyglass"
+            "name": "controller.animation.humanoid.holding_spyglass",
+            "description": "人形实体：手持望远镜（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.look_at_target"
+            "name": "controller.animation.humanoid.look_at_target",
+            "description": "人形实体：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.melee_spear"
+            "name": "controller.animation.humanoid.melee_spear",
+            "description": "人形实体：持矛近战（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.move"
+            "name": "controller.animation.humanoid.move",
+            "description": "人形实体：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.riding"
+            "name": "controller.animation.humanoid.riding",
+            "description": "人形实体：骑乘（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.riding_legs_only"
+            "name": "controller.animation.humanoid.riding_legs_only",
+            "description": "人形实体：仅控制骑乘时的腿部（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.sneaking"
+            "name": "controller.animation.humanoid.sneaking",
+            "description": "人形实体：潜行（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.swimming"
+            "name": "controller.animation.humanoid.swimming",
+            "description": "人形实体：游泳（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.humanoid.use_item_progress"
+            "name": "controller.animation.humanoid.use_item_progress",
+            "description": "人形实体：物品使用进度（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.iron_golem.arm_movement"
+            "name": "controller.animation.iron_golem.arm_movement",
+            "description": "铁傀儡：手臂活动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.iron_golem.move"
+            "name": "controller.animation.iron_golem.move",
+            "description": "铁傀儡：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.llama.baby"
+            "name": "controller.animation.llama.baby",
+            "description": "羊驼：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.llama.move"
+            "name": "controller.animation.llama.move",
+            "description": "羊驼：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.magma_cube.general"
+            "name": "controller.animation.magma_cube.general",
+            "description": "岩浆怪：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.mooshroom.baby"
+            "name": "controller.animation.mooshroom.baby",
+            "description": "哞菇：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.mooshroom.move"
+            "name": "controller.animation.mooshroom.move",
+            "description": "哞菇：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.mooshroom.setup"
+            "name": "controller.animation.mooshroom.setup",
+            "description": "哞菇：初始化（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.nautilus.general"
+            "name": "controller.animation.nautilus.general",
+            "description": "鹦鹉螺：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.nautilus.sound"
+            "name": "controller.animation.nautilus.sound",
+            "description": "鹦鹉螺：音效（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot.baby"
+            "name": "controller.animation.ocelot.baby",
+            "description": "豹猫：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot.look_at_target"
+            "name": "controller.animation.ocelot.look_at_target",
+            "description": "豹猫：看向目标（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot.move"
+            "name": "controller.animation.ocelot.move",
+            "description": "豹猫：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot_v1.0.baby"
+            "name": "controller.animation.ocelot_v1.0.baby",
+            "description": "豹猫：幼年（版本 1.0）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot_v1.0.look_at_target"
+            "name": "controller.animation.ocelot_v1.0.look_at_target",
+            "description": "豹猫：看向目标（版本 1.0）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot_v1.0.move"
+            "name": "controller.animation.ocelot_v1.0.move",
+            "description": "豹猫：移动（版本 1.0）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ocelot_v1.0.setup"
+            "name": "controller.animation.ocelot_v1.0.setup",
+            "description": "豹猫：初始化（版本 1.0）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.panda.baby"
+            "name": "controller.animation.panda.baby",
+            "description": "熊猫：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.panda.move"
+            "name": "controller.animation.panda.move",
+            "description": "熊猫：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.panda.sneezing"
+            "name": "controller.animation.panda.sneezing",
+            "description": "熊猫：打喷嚏（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.panda.unhappy"
+            "name": "controller.animation.panda.unhappy",
+            "description": "熊猫：不满（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.parrot.move"
+            "name": "controller.animation.parrot.move",
+            "description": "鹦鹉：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.parrot.setup"
+            "name": "controller.animation.parrot.setup",
+            "description": "鹦鹉：初始化（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.persona.blink"
+            "name": "controller.animation.persona.blink",
+            "description": "角色创建器：眨眼（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.phantom.base_pose"
+            "name": "controller.animation.phantom.base_pose",
+            "description": "幻翼：基础姿势（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.phantom.move"
+            "name": "controller.animation.phantom.move",
+            "description": "幻翼：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.piglin.attack"
+            "name": "controller.animation.piglin.attack",
+            "description": "猪灵：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.pillager.attack"
+            "name": "controller.animation.pillager.attack",
+            "description": "掠夺者：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.pillager.root"
+            "name": "controller.animation.pillager.root",
+            "description": "掠夺者：根系（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.base"
+            "name": "controller.animation.player.base",
+            "description": "玩家：基础（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.crossbow"
+            "name": "controller.animation.player.crossbow",
+            "description": "玩家：弩（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.first_person_attack"
+            "name": "controller.animation.player.first_person_attack",
+            "description": "玩家：第一人称攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.first_person_map"
+            "name": "controller.animation.player.first_person_map",
+            "description": "玩家：第一人称地图（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.first_person_melee_spear"
+            "name": "controller.animation.player.first_person_melee_spear",
+            "description": "玩家：第一人称持矛近战（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.hudplayer"
+            "name": "controller.animation.player.hudplayer",
+            "description": "玩家：界面中的玩家（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.melee_spear"
+            "name": "controller.animation.player.melee_spear",
+            "description": "玩家：持矛近战（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.player.root"
+            "name": "controller.animation.player.root",
+            "description": "玩家：根系（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.polar_bear.move"
+            "name": "controller.animation.polar_bear.move",
+            "description": "北极熊：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.polarbear.baby"
+            "name": "controller.animation.polarbear.baby",
+            "description": "北极熊：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.polarbear.move"
+            "name": "controller.animation.polarbear.move",
+            "description": "北极熊：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.rabbit.baby"
+            "name": "controller.animation.rabbit.baby",
+            "description": "兔子：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.rabbit.general"
+            "name": "controller.animation.rabbit.general",
+            "description": "兔子：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.rabbit.general.v2"
+            "name": "controller.animation.rabbit.general.v2",
+            "description": "兔子：通用（版本 2）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ravager.head_movement"
+            "name": "controller.animation.ravager.head_movement",
+            "description": "劫掠兽：头部活动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.ravager.move"
+            "name": "controller.animation.ravager.move",
+            "description": "劫掠兽：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sheep.move"
+            "name": "controller.animation.sheep.move",
+            "description": "绵羊：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.shield.wield"
+            "name": "controller.animation.shield.wield",
+            "description": "盾牌：挥动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.shulker.facing"
+            "name": "controller.animation.shulker.facing",
+            "description": "潜影贝：朝向（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.shulker.move"
+            "name": "controller.animation.shulker.move",
+            "description": "潜影贝：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.silverfish.move"
+            "name": "controller.animation.silverfish.move",
+            "description": "蠹虫：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.skeleton.attack"
+            "name": "controller.animation.skeleton.attack",
+            "description": "骷髅：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.baby"
+            "name": "controller.animation.sniffer.baby",
+            "description": "嗅探兽：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.dig"
+            "name": "controller.animation.sniffer.dig",
+            "description": "嗅探兽：挖掘（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.feeling_happy"
+            "name": "controller.animation.sniffer.feeling_happy",
+            "description": "嗅探兽：高兴（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.general"
+            "name": "controller.animation.sniffer.general",
+            "description": "嗅探兽：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.long_sniff"
+            "name": "controller.animation.sniffer.long_sniff",
+            "description": "嗅探兽：长时间嗅闻（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.search"
+            "name": "controller.animation.sniffer.search",
+            "description": "嗅探兽：搜寻（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.sniffsniff"
+            "name": "controller.animation.sniffer.sniffsniff",
+            "description": "嗅探兽：连续嗅闻（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.stand_up"
+            "name": "controller.animation.sniffer.stand_up",
+            "description": "嗅探兽：起身（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sniffer.walk"
+            "name": "controller.animation.sniffer.walk",
+            "description": "嗅探兽：行走（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.snowgolem.move"
+            "name": "controller.animation.snowgolem.move",
+            "description": "雪傀儡：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.snowgolem.move.v1.8"
+            "name": "controller.animation.snowgolem.move.v1.8",
+            "description": "雪傀儡：移动（版本 1.8）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.spear.held"
+            "name": "controller.animation.spear.held",
+            "description": "矛：手持（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.spear.hit"
+            "name": "controller.animation.spear.hit",
+            "description": "矛：击打（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.spider.move"
+            "name": "controller.animation.spider.move",
+            "description": "蜘蛛：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sulfur_cube.offset"
+            "name": "controller.animation.sulfur_cube.offset",
+            "description": "硫方怪：偏移（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.sulfur_cube.swelling"
+            "name": "controller.animation.sulfur_cube.swelling",
+            "description": "硫方怪：膨胀（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.tadpole.general"
+            "name": "controller.animation.tadpole.general",
+            "description": "蝌蚪：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.trident.wield"
+            "name": "controller.animation.trident.wield",
+            "description": "三叉戟：挥动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.tripod_camera.base_pose"
+            "name": "controller.animation.tripod_camera.base_pose",
+            "description": "三脚架摄像机：基础姿势（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.turtle.general"
+            "name": "controller.animation.turtle.general",
+            "description": "海龟：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.turtle.move"
+            "name": "controller.animation.turtle.move",
+            "description": "海龟：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.vex.charge"
+            "name": "controller.animation.vex.charge",
+            "description": "恼鬼：蓄力（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.vex.idle"
+            "name": "controller.animation.vex.idle",
+            "description": "恼鬼：待机（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.vex.move"
+            "name": "controller.animation.vex.move",
+            "description": "恼鬼：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager.baby"
+            "name": "controller.animation.villager.baby",
+            "description": "村民：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager.general"
+            "name": "controller.animation.villager.general",
+            "description": "村民：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager.move"
+            "name": "controller.animation.villager.move",
+            "description": "村民：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager_v2.baby"
+            "name": "controller.animation.villager_v2.baby",
+            "description": "村民：幼年（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager_v2.general"
+            "name": "controller.animation.villager_v2.general",
+            "description": "村民：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager_v2.move"
+            "name": "controller.animation.villager_v2.move",
+            "description": "村民：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.villager_v2.raise_arms"
+            "name": "controller.animation.villager_v2.raise_arms",
+            "description": "村民：抬起双臂（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.vindicator.base"
+            "name": "controller.animation.vindicator.base",
+            "description": "卫道士：基础（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.vindicator.base.v1.0"
+            "name": "controller.animation.vindicator.base.v1.0",
+            "description": "卫道士：基础（版本 1.0）（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.warden.hurt"
+            "name": "controller.animation.warden.hurt",
+            "description": "监守者：受伤（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.warden.melee_attacking"
+            "name": "controller.animation.warden.melee_attacking",
+            "description": "监守者：近战攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.warden.roar"
+            "name": "controller.animation.warden.roar",
+            "description": "监守者：咆哮（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.warden.shiver"
+            "name": "controller.animation.warden.shiver",
+            "description": "监守者：发抖（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.warden.sniff"
+            "name": "controller.animation.warden.sniff",
+            "description": "监守者：嗅闻（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.warden.sonic_boom"
+            "name": "controller.animation.warden.sonic_boom",
+            "description": "监守者：音波攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.witch.general"
+            "name": "controller.animation.witch.general",
+            "description": "女巫：通用（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wither_boss.move"
+            "name": "controller.animation.wither_boss.move",
+            "description": "凋灵：移动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wither_skeleton.attack"
+            "name": "controller.animation.wither_skeleton.attack",
+            "description": "凋灵骷髅：攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.angry"
+            "name": "controller.animation.wolf.angry",
+            "description": "狼：愤怒（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.baby_scaling"
+            "name": "controller.animation.wolf.baby_scaling",
+            "description": "狼：幼体缩放（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.head_rot_z"
+            "name": "controller.animation.wolf.head_rot_z",
+            "description": "狼：头部绕Z轴转动（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.look_at"
+            "name": "controller.animation.wolf.look_at",
+            "description": "狼：看向（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.setup"
+            "name": "controller.animation.wolf.setup",
+            "description": "狼：初始化（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.shaking"
+            "name": "controller.animation.wolf.shaking",
+            "description": "狼：摇晃（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.sitting"
+            "name": "controller.animation.wolf.sitting",
+            "description": "狼：坐姿（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.wolf.tail_default"
+            "name": "controller.animation.wolf.tail_default",
+            "description": "狼：默认尾部姿势（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.zombie.attack_bare_hand"
+            "name": "controller.animation.zombie.attack_bare_hand",
+            "description": "僵尸：徒手攻击（AI翻译，仅供参考）"
         },
         {
-            "name": "controller.animation.zombie.swimming"
+            "name": "controller.animation.zombie.swimming",
+            "description": "僵尸：游泳（AI翻译，仅供参考）"
         }
     ]
 }

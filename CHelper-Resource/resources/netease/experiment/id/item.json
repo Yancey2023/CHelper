@@ -51,6 +51,10 @@
             "description": "金合欢树苗"
         },
         {
+            "name": "acacia_shelf",
+            "description": "金合欢木展示架"
+        },
+        {
             "name": "acacia_sign",
             "description": "金合欢木告示牌"
         },
@@ -243,6 +247,10 @@
             "description": "竹筏"
         },
         {
+            "name": "bamboo_shelf",
+            "description": "竹展示架"
+        },
+        {
             "name": "bamboo_sign",
             "description": "竹告示牌"
         },
@@ -375,6 +383,10 @@
             "description": "白桦树苗"
         },
         {
+            "name": "birch_shelf",
+            "description": "白桦木展示架"
+        },
+        {
             "name": "birch_sign",
             "description": "白桦木告示牌"
         },
@@ -415,12 +427,28 @@
             "description": "黑色混凝土粉末"
         },
         {
+            "name": "black_concrete_slab",
+            "description": "黑色混凝土台阶"
+        },
+        {
+            "name": "black_concrete_stairs",
+            "description": "黑色混凝土楼梯"
+        },
+        {
+            "name": "black_cushion",
+            "description": "黑色坐垫"
+        },
+        {
             "name": "black_dye",
             "description": "黑色染料"
         },
         {
             "name": "black_glazed_terracotta",
             "description": "黑色带釉陶瓦"
+        },
+        {
+            "name": "black_harness",
+            "description": "黑色挽具"
         },
         {
             "name": "black_shulker_box",
@@ -441,6 +469,14 @@
         {
             "name": "black_wool",
             "description": "黑色羊毛"
+        },
+        {
+            "name": "black_wool_slab",
+            "description": "黑色羊毛台阶"
+        },
+        {
+            "name": "black_wool_stairs",
+            "description": "黑色羊毛楼梯"
         },
         {
             "name": "blackstone",
@@ -499,12 +535,32 @@
             "description": "蓝色混凝土粉末"
         },
         {
+            "name": "blue_concrete_slab",
+            "description": "蓝色混凝土台阶"
+        },
+        {
+            "name": "blue_concrete_stairs",
+            "description": "蓝色混凝土楼梯"
+        },
+        {
+            "name": "blue_cushion",
+            "description": "蓝色坐垫"
+        },
+        {
             "name": "blue_dye",
             "description": "蓝色染料"
         },
         {
+            "name": "blue_egg",
+            "description": "蓝色鸡蛋"
+        },
+        {
             "name": "blue_glazed_terracotta",
             "description": "蓝色带釉陶瓦"
+        },
+        {
+            "name": "blue_harness",
+            "description": "蓝色挽具"
         },
         {
             "name": "blue_ice",
@@ -535,12 +591,20 @@
             "description": "蓝色羊毛"
         },
         {
+            "name": "blue_wool_slab",
+            "description": "蓝色羊毛台阶"
+        },
+        {
+            "name": "blue_wool_stairs",
+            "description": "蓝色羊毛楼梯"
+        },
+        {
             "name": "bogged_spawn_egg",
             "description": "沼骸刷怪蛋"
         },
         {
             "name": "bolt_armor_trim_smithing_template",
-            "description": "镶铆盔甲纹饰锻造模板"
+            "description": "镶铆盔甲纹饰 锻造模板"
         },
         {
             "name": "bone",
@@ -651,12 +715,32 @@
             "description": "棕色混凝土粉末"
         },
         {
+            "name": "brown_concrete_slab",
+            "description": "棕色混凝土台阶"
+        },
+        {
+            "name": "brown_concrete_stairs",
+            "description": "棕色混凝土楼梯"
+        },
+        {
+            "name": "brown_cushion",
+            "description": "棕色坐垫"
+        },
+        {
             "name": "brown_dye",
             "description": "棕色染料"
         },
         {
+            "name": "brown_egg",
+            "description": "棕色鸡蛋"
+        },
+        {
             "name": "brown_glazed_terracotta",
             "description": "棕色带釉陶瓦"
+        },
+        {
+            "name": "brown_harness",
+            "description": "棕色挽具"
         },
         {
             "name": "brown_mushroom",
@@ -685,6 +769,14 @@
         {
             "name": "brown_wool",
             "description": "棕色羊毛"
+        },
+        {
+            "name": "brown_wool_slab",
+            "description": "棕色羊毛台阶"
+        },
+        {
+            "name": "brown_wool_stairs",
+            "description": "棕色羊毛楼梯"
         },
         {
             "name": "brush",
@@ -719,8 +811,16 @@
             "description": "烈焰纹样陶片"
         },
         {
+            "name": "bush",
+            "description": "灌木丛"
+        },
+        {
             "name": "cactus",
             "description": "仙人掌"
+        },
+        {
+            "name": "cactus_flower",
+            "description": "仙人掌花"
         },
         {
             "name": "cake",
@@ -733,6 +833,10 @@
         {
             "name": "calibrated_sculk_sensor",
             "description": "校频幽匿感测体"
+        },
+        {
+            "name": "camel_husk_spawn_egg",
+            "description": "骆驼尸壳刷怪蛋"
         },
         {
             "name": "camel_spawn_egg",
@@ -773,10 +877,6 @@
         {
             "name": "cave_spider_spawn_egg",
             "description": "洞穴蜘蛛刷怪蛋"
-        },
-        {
-            "name": "chain",
-            "description": "锁链"
         },
         {
             "name": "chain_command_block",
@@ -851,6 +951,10 @@
             "description": "樱花树苗"
         },
         {
+            "name": "cherry_shelf",
+            "description": "樱花木展示架"
+        },
+        {
             "name": "cherry_sign",
             "description": "樱花木告示牌"
         },
@@ -895,6 +999,10 @@
             "description": "雕纹书架"
         },
         {
+            "name": "chiseled_cinnabar",
+            "description": "雕纹朱砂"
+        },
+        {
             "name": "chiseled_copper",
             "description": "雕纹铜块"
         },
@@ -931,6 +1039,10 @@
             "description": "雕纹石砖"
         },
         {
+            "name": "chiseled_sulfur",
+            "description": "雕纹硫黄"
+        },
+        {
             "name": "chiseled_tuff",
             "description": "雕纹凝灰岩"
         },
@@ -949,6 +1061,38 @@
         {
             "name": "chorus_plant",
             "description": "紫颂植株"
+        },
+        {
+            "name": "cinnabar",
+            "description": "朱砂"
+        },
+        {
+            "name": "cinnabar_brick_slab",
+            "description": "朱砂砖台阶"
+        },
+        {
+            "name": "cinnabar_brick_stairs",
+            "description": "朱砂砖楼梯"
+        },
+        {
+            "name": "cinnabar_brick_wall",
+            "description": "朱砂砖墙"
+        },
+        {
+            "name": "cinnabar_bricks",
+            "description": "朱砂砖"
+        },
+        {
+            "name": "cinnabar_slab",
+            "description": "朱砂台阶"
+        },
+        {
+            "name": "cinnabar_stairs",
+            "description": "朱砂楼梯"
+        },
+        {
+            "name": "cinnabar_wall",
+            "description": "朱砂墙"
         },
         {
             "name": "clay",
@@ -984,7 +1128,7 @@
         },
         {
             "name": "coast_armor_trim_smithing_template",
-            "description": "海岸盔甲纹饰锻造模板"
+            "description": "海岸盔甲纹饰 锻造模板"
         },
         {
             "name": "cobbled_deepslate",
@@ -1087,28 +1231,108 @@
             "description": "曲奇"
         },
         {
+            "name": "copper_axe",
+            "description": "铜斧"
+        },
+        {
+            "name": "copper_bars",
+            "description": "铜栏杆"
+        },
+        {
             "name": "copper_block",
             "description": "铜块"
+        },
+        {
+            "name": "copper_boots",
+            "description": "铜靴子"
         },
         {
             "name": "copper_bulb",
             "description": "铜灯"
         },
         {
+            "name": "copper_chain",
+            "description": "铜链"
+        },
+        {
+            "name": "copper_chest",
+            "description": "铜箱子"
+        },
+        {
+            "name": "copper_chestplate",
+            "description": "铜胸甲"
+        },
+        {
             "name": "copper_door",
             "description": "铜门"
+        },
+        {
+            "name": "copper_golem_spawn_egg",
+            "description": "铜傀儡刷怪蛋"
+        },
+        {
+            "name": "copper_golem_statue",
+            "description": "铜傀儡像"
         },
         {
             "name": "copper_grate",
             "description": "铜格栅"
         },
         {
+            "name": "copper_helmet",
+            "description": "铜头盔"
+        },
+        {
+            "name": "copper_hoe",
+            "description": "铜锄"
+        },
+        {
+            "name": "copper_horse_armor",
+            "description": "铜马铠"
+        },
+        {
             "name": "copper_ingot",
             "description": "铜锭"
         },
         {
+            "name": "copper_lantern",
+            "description": "铜灯笼"
+        },
+        {
+            "name": "copper_leggings",
+            "description": "铜护腿"
+        },
+        {
+            "name": "copper_nautilus_armor",
+            "description": "铜鹦鹉螺铠"
+        },
+        {
+            "name": "copper_nugget",
+            "description": "铜粒"
+        },
+        {
             "name": "copper_ore",
             "description": "铜矿石"
+        },
+        {
+            "name": "copper_pickaxe",
+            "description": "铜镐"
+        },
+        {
+            "name": "copper_shovel",
+            "description": "铜锹"
+        },
+        {
+            "name": "copper_spear",
+            "description": "铜矛"
+        },
+        {
+            "name": "copper_sword",
+            "description": "铜剑"
+        },
+        {
+            "name": "copper_torch",
+            "description": "铜火把"
         },
         {
             "name": "copper_trapdoor",
@@ -1215,6 +1439,10 @@
             "description": "绯红菌索"
         },
         {
+            "name": "crimson_shelf",
+            "description": "绯红木展示架"
+        },
+        {
             "name": "crimson_sign",
             "description": "绯红木告示牌"
         },
@@ -1291,12 +1519,28 @@
             "description": "青色混凝土粉末"
         },
         {
+            "name": "cyan_concrete_slab",
+            "description": "青色混凝土台阶"
+        },
+        {
+            "name": "cyan_concrete_stairs",
+            "description": "青色混凝土楼梯"
+        },
+        {
+            "name": "cyan_cushion",
+            "description": "青色坐垫"
+        },
+        {
             "name": "cyan_dye",
             "description": "青色染料"
         },
         {
             "name": "cyan_glazed_terracotta",
             "description": "青色带釉陶瓦"
+        },
+        {
+            "name": "cyan_harness",
+            "description": "青色挽具"
         },
         {
             "name": "cyan_shulker_box",
@@ -1317,6 +1561,14 @@
         {
             "name": "cyan_wool",
             "description": "青色羊毛"
+        },
+        {
+            "name": "cyan_wool_slab",
+            "description": "青色羊毛台阶"
+        },
+        {
+            "name": "cyan_wool_stairs",
+            "description": "青色羊毛楼梯"
         },
         {
             "name": "damaged_anvil",
@@ -1377,6 +1629,10 @@
         {
             "name": "dark_oak_sapling",
             "description": "深色橡树树苗"
+        },
+        {
+            "name": "dark_oak_shelf",
+            "description": "深色橡木展示架"
         },
         {
             "name": "dark_oak_sign",
@@ -1595,6 +1851,10 @@
             "description": "钻石护腿"
         },
         {
+            "name": "diamond_nautilus_armor",
+            "description": "钻石鹦鹉螺铠"
+        },
+        {
             "name": "diamond_ore",
             "description": "钻石矿石"
         },
@@ -1605,6 +1865,10 @@
         {
             "name": "diamond_shovel",
             "description": "钻石锹"
+        },
+        {
+            "name": "diamond_spear",
+            "description": "钻石矛"
         },
         {
             "name": "diamond_sword",
@@ -1663,6 +1927,10 @@
             "description": "龙首"
         },
         {
+            "name": "dried_ghast",
+            "description": "失水恶魂"
+        },
+        {
             "name": "dried_kelp",
             "description": "干海带"
         },
@@ -1684,7 +1952,7 @@
         },
         {
             "name": "dune_armor_trim_smithing_template",
-            "description": "沙丘盔甲纹饰锻造模板"
+            "description": "沙丘盔甲纹饰 锻造模板"
         },
         {
             "name": "echo_shard",
@@ -1807,16 +2075,36 @@
             "description": "斑驳的铜块"
         },
         {
+            "name": "exposed_copper_bars",
+            "description": "斑驳的铜栏杆"
+        },
+        {
             "name": "exposed_copper_bulb",
             "description": "斑驳的铜灯"
+        },
+        {
+            "name": "exposed_copper_chain",
+            "description": "斑驳的铜链"
+        },
+        {
+            "name": "exposed_copper_chest",
+            "description": "斑驳的铜箱子"
         },
         {
             "name": "exposed_copper_door",
             "description": "斑驳的铜门"
         },
         {
+            "name": "exposed_copper_golem_statue",
+            "description": "斑驳的铜傀儡像"
+        },
+        {
             "name": "exposed_copper_grate",
             "description": "斑驳的铜格栅"
+        },
+        {
+            "name": "exposed_copper_lantern",
+            "description": "斑驳的铜灯笼"
         },
         {
             "name": "exposed_copper_trapdoor",
@@ -1835,8 +2123,12 @@
             "description": "斑驳的切制铜楼梯"
         },
         {
+            "name": "exposed_lightning_rod",
+            "description": "斑驳的避雷针"
+        },
+        {
             "name": "eye_armor_trim_smithing_template",
-            "description": "眼眸盔甲纹饰锻造模板"
+            "description": "眼眸盔甲纹饰 锻造模板"
         },
         {
             "name": "farmland",
@@ -1883,6 +2175,10 @@
             "description": "火珊瑚扇"
         },
         {
+            "name": "firefly_bush",
+            "description": "萤火虫灌木丛"
+        },
+        {
             "name": "firework_rocket",
             "description": "烟花火箭"
         },
@@ -1908,7 +2204,7 @@
         },
         {
             "name": "flow_armor_trim_smithing_template",
-            "description": "涡流盔甲纹饰锻造模板"
+            "description": "涡流盔甲纹饰 锻造模板"
         },
         {
             "name": "flow_banner_pattern",
@@ -2063,6 +2359,10 @@
             "description": "金胸甲"
         },
         {
+            "name": "golden_dandelion",
+            "description": "金蒲公英"
+        },
+        {
             "name": "golden_helmet",
             "description": "金头盔"
         },
@@ -2079,6 +2379,10 @@
             "description": "金护腿"
         },
         {
+            "name": "golden_nautilus_armor",
+            "description": "金鹦鹉螺铠"
+        },
+        {
             "name": "golden_pickaxe",
             "description": "金镐"
         },
@@ -2089,6 +2393,10 @@
         {
             "name": "golden_shovel",
             "description": "金锹"
+        },
+        {
+            "name": "golden_spear",
+            "description": "金矛"
         },
         {
             "name": "golden_sword",
@@ -2143,12 +2451,28 @@
             "description": "灰色混凝土粉末"
         },
         {
+            "name": "gray_concrete_slab",
+            "description": "灰色混凝土台阶"
+        },
+        {
+            "name": "gray_concrete_stairs",
+            "description": "灰色混凝土楼梯"
+        },
+        {
+            "name": "gray_cushion",
+            "description": "灰色坐垫"
+        },
+        {
             "name": "gray_dye",
             "description": "灰色染料"
         },
         {
             "name": "gray_glazed_terracotta",
             "description": "灰色带釉陶瓦"
+        },
+        {
+            "name": "gray_harness",
+            "description": "灰色挽具"
         },
         {
             "name": "gray_shulker_box",
@@ -2171,6 +2495,14 @@
             "description": "灰色羊毛"
         },
         {
+            "name": "gray_wool_slab",
+            "description": "灰色羊毛台阶"
+        },
+        {
+            "name": "gray_wool_stairs",
+            "description": "灰色羊毛楼梯"
+        },
+        {
             "name": "green_bundle",
             "description": "绿色收纳袋"
         },
@@ -2191,12 +2523,28 @@
             "description": "绿色混凝土粉末"
         },
         {
+            "name": "green_concrete_slab",
+            "description": "绿色混凝土台阶"
+        },
+        {
+            "name": "green_concrete_stairs",
+            "description": "绿色混凝土楼梯"
+        },
+        {
+            "name": "green_cushion",
+            "description": "绿色坐垫"
+        },
+        {
             "name": "green_dye",
             "description": "绿色染料"
         },
         {
             "name": "green_glazed_terracotta",
             "description": "绿色带釉陶瓦"
+        },
+        {
+            "name": "green_harness",
+            "description": "绿色挽具"
         },
         {
             "name": "green_shulker_box",
@@ -2217,6 +2565,14 @@
         {
             "name": "green_wool",
             "description": "绿色羊毛"
+        },
+        {
+            "name": "green_wool_slab",
+            "description": "绿色羊毛台阶"
+        },
+        {
+            "name": "green_wool_stairs",
+            "description": "绿色羊毛楼梯"
         },
         {
             "name": "grindstone",
@@ -2241,6 +2597,10 @@
         {
             "name": "hanging_roots",
             "description": "垂根"
+        },
+        {
+            "name": "happy_ghast_spawn_egg",
+            "description": "快乐恶魂刷怪蛋"
         },
         {
             "name": "hardened_clay",
@@ -2316,7 +2676,7 @@
         },
         {
             "name": "host_armor_trim_smithing_template",
-            "description": "雇主盔甲纹饰锻造模板"
+            "description": "雇主盔甲纹饰 锻造模板"
         },
         {
             "name": "howl_pottery_sherd",
@@ -2379,6 +2739,10 @@
             "description": "铁靴子"
         },
         {
+            "name": "iron_chain",
+            "description": "铁链"
+        },
+        {
             "name": "iron_chestplate",
             "description": "铁胸甲"
         },
@@ -2411,6 +2775,10 @@
             "description": "铁护腿"
         },
         {
+            "name": "iron_nautilus_armor",
+            "description": "铁鹦鹉螺铠"
+        },
+        {
             "name": "iron_nugget",
             "description": "铁粒"
         },
@@ -2425,6 +2793,10 @@
         {
             "name": "iron_shovel",
             "description": "铁锹"
+        },
+        {
+            "name": "iron_spear",
+            "description": "铁矛"
         },
         {
             "name": "iron_sword",
@@ -2491,6 +2863,10 @@
             "description": "丛林树苗"
         },
         {
+            "name": "jungle_shelf",
+            "description": "丛林木展示架"
+        },
+        {
             "name": "jungle_sign",
             "description": "丛林木告示牌"
         },
@@ -2551,6 +2927,10 @@
             "description": "拴绳"
         },
         {
+            "name": "leaf_litter",
+            "description": "枯叶堆"
+        },
+        {
             "name": "leather",
             "description": "皮革"
         },
@@ -2596,7 +2976,7 @@
         },
         {
             "name": "light_block_11",
-            "description": "光源方块（11）"
+            "description": "光源方块"
         },
         {
             "name": "light_block_12",
@@ -2667,12 +3047,28 @@
             "description": "淡蓝色混凝土粉末"
         },
         {
+            "name": "light_blue_concrete_slab",
+            "description": "淡蓝色混凝土台阶"
+        },
+        {
+            "name": "light_blue_concrete_stairs",
+            "description": "淡蓝色混凝土楼梯"
+        },
+        {
+            "name": "light_blue_cushion",
+            "description": "淡蓝色坐垫"
+        },
+        {
             "name": "light_blue_dye",
             "description": "淡蓝色染料"
         },
         {
             "name": "light_blue_glazed_terracotta",
             "description": "淡蓝色带釉陶瓦"
+        },
+        {
+            "name": "light_blue_harness",
+            "description": "淡蓝色挽具"
         },
         {
             "name": "light_blue_shulker_box",
@@ -2695,6 +3091,14 @@
             "description": "淡蓝色羊毛"
         },
         {
+            "name": "light_blue_wool_slab",
+            "description": "淡蓝色羊毛台阶"
+        },
+        {
+            "name": "light_blue_wool_stairs",
+            "description": "淡蓝色羊毛楼梯"
+        },
+        {
             "name": "light_gray_bundle",
             "description": "淡灰色收纳袋"
         },
@@ -2715,8 +3119,24 @@
             "description": "淡灰色混凝土粉末"
         },
         {
+            "name": "light_gray_concrete_slab",
+            "description": "淡灰色混凝土台阶"
+        },
+        {
+            "name": "light_gray_concrete_stairs",
+            "description": "淡灰色混凝土楼梯"
+        },
+        {
+            "name": "light_gray_cushion",
+            "description": "淡灰色坐垫"
+        },
+        {
             "name": "light_gray_dye",
             "description": "淡灰色染料"
+        },
+        {
+            "name": "light_gray_harness",
+            "description": "淡灰色挽具"
         },
         {
             "name": "light_gray_shulker_box",
@@ -2737,6 +3157,14 @@
         {
             "name": "light_gray_wool",
             "description": "淡灰色羊毛"
+        },
+        {
+            "name": "light_gray_wool_slab",
+            "description": "淡灰色羊毛台阶"
+        },
+        {
+            "name": "light_gray_wool_stairs",
+            "description": "淡灰色羊毛楼梯"
         },
         {
             "name": "light_weighted_pressure_plate",
@@ -2775,12 +3203,28 @@
             "description": "黄绿色混凝土粉末"
         },
         {
+            "name": "lime_concrete_slab",
+            "description": "黄绿色混凝土台阶"
+        },
+        {
+            "name": "lime_concrete_stairs",
+            "description": "黄绿色混凝土楼梯"
+        },
+        {
+            "name": "lime_cushion",
+            "description": "黄绿色坐垫"
+        },
+        {
             "name": "lime_dye",
             "description": "黄绿色染料"
         },
         {
             "name": "lime_glazed_terracotta",
             "description": "黄绿色带釉陶瓦"
+        },
+        {
+            "name": "lime_harness",
+            "description": "黄绿色挽具"
         },
         {
             "name": "lime_shulker_box",
@@ -2801,6 +3245,14 @@
         {
             "name": "lime_wool",
             "description": "黄绿色羊毛"
+        },
+        {
+            "name": "lime_wool_slab",
+            "description": "黄绿色羊毛台阶"
+        },
+        {
+            "name": "lime_wool_stairs",
+            "description": "黄绿色羊毛楼梯"
         },
         {
             "name": "lingering_potion",
@@ -2900,12 +3352,28 @@
             "description": "品红色混凝土粉末"
         },
         {
+            "name": "magenta_concrete_slab",
+            "description": "品红色混凝土台阶"
+        },
+        {
+            "name": "magenta_concrete_stairs",
+            "description": "品红色混凝土楼梯"
+        },
+        {
+            "name": "magenta_cushion",
+            "description": "品红色坐垫"
+        },
+        {
             "name": "magenta_dye",
             "description": "品红色染料"
         },
         {
             "name": "magenta_glazed_terracotta",
             "description": "品红色带釉陶瓦"
+        },
+        {
+            "name": "magenta_harness",
+            "description": "品红色挽具"
         },
         {
             "name": "magenta_shulker_box",
@@ -2926,6 +3394,14 @@
         {
             "name": "magenta_wool",
             "description": "品红色羊毛"
+        },
+        {
+            "name": "magenta_wool_slab",
+            "description": "品红色羊毛台阶"
+        },
+        {
+            "name": "magenta_wool_stairs",
+            "description": "品红色羊毛楼梯"
         },
         {
             "name": "magma",
@@ -2990,6 +3466,10 @@
         {
             "name": "mangrove_roots",
             "description": "红树根"
+        },
+        {
+            "name": "mangrove_shelf",
+            "description": "红树木展示架"
         },
         {
             "name": "mangrove_sign",
@@ -3148,6 +3628,10 @@
             "description": "音乐唱片 C418 - blocks"
         },
         {
+            "name": "music_disc_bounce",
+            "description": "音乐唱片"
+        },
+        {
             "name": "music_disc_cat",
             "description": "音乐唱片 C418 - cat"
         },
@@ -3166,6 +3650,9 @@
         {
             "name": "music_disc_far",
             "description": "音乐唱片 C418 - far"
+        },
+        {
+            "name": "music_disc_lava_chicken"
         },
         {
             "name": "music_disc_mall",
@@ -3200,6 +3687,9 @@
             "description": "音乐唱片 C418 - strad"
         },
         {
+            "name": "music_disc_tears"
+        },
+        {
             "name": "music_disc_wait",
             "description": "音乐唱片 C418 - wait"
         },
@@ -3222,6 +3712,10 @@
         {
             "name": "nautilus_shell",
             "description": "鹦鹉螺壳"
+        },
+        {
+            "name": "nautilus_spawn_egg",
+            "description": "鹦鹉螺刷怪蛋"
         },
         {
             "name": "nether_brick",
@@ -3292,12 +3786,20 @@
             "description": "下界合金锄"
         },
         {
+            "name": "netherite_horse_armor",
+            "description": "下界合金马铠"
+        },
+        {
             "name": "netherite_ingot",
             "description": "下界合金锭"
         },
         {
             "name": "netherite_leggings",
             "description": "下界合金护腿"
+        },
+        {
+            "name": "netherite_nautilus_armor",
+            "description": "下界合金鹦鹉螺铠"
         },
         {
             "name": "netherite_pickaxe",
@@ -3312,12 +3814,16 @@
             "description": "下界合金锹"
         },
         {
+            "name": "netherite_spear",
+            "description": "下界合金矛"
+        },
+        {
             "name": "netherite_sword",
             "description": "下界合金剑"
         },
         {
             "name": "netherite_upgrade_smithing_template",
-            "description": "下界合金升级锻造模板"
+            "description": "下界合金升级 锻造模板"
         },
         {
             "name": "netherrack",
@@ -3366,6 +3872,10 @@
         {
             "name": "oak_sapling",
             "description": "橡树树苗"
+        },
+        {
+            "name": "oak_shelf",
+            "description": "橡木展示架"
         },
         {
             "name": "oak_sign",
@@ -3432,12 +3942,32 @@
             "description": "橙色混凝土粉末"
         },
         {
+            "name": "orange_concrete_slab",
+            "description": "橙色混凝土台阶"
+        },
+        {
+            "name": "orange_concrete_stairs",
+            "description": "橙色混凝土楼梯"
+        },
+        {
+            "name": "orange_cushion",
+            "description": "橙色坐垫"
+        },
+        {
             "name": "orange_dye",
             "description": "橙色染料"
         },
         {
             "name": "orange_glazed_terracotta",
             "description": "橙色带釉陶瓦"
+        },
+        {
+            "name": "orange_harness",
+            "description": "橙色挽具"
+        },
+        {
+            "name": "orange_poplar_leaves",
+            "description": "橙色杨树树叶"
         },
         {
             "name": "orange_shulker_box",
@@ -3464,6 +3994,14 @@
             "description": "橙色羊毛"
         },
         {
+            "name": "orange_wool_slab",
+            "description": "橙色羊毛台阶"
+        },
+        {
+            "name": "orange_wool_stairs",
+            "description": "橙色羊毛楼梯"
+        },
+        {
             "name": "oxeye_daisy",
             "description": "滨菊"
         },
@@ -3476,16 +4014,36 @@
             "description": "氧化的铜块"
         },
         {
+            "name": "oxidized_copper_bars",
+            "description": "氧化的铜栏杆"
+        },
+        {
             "name": "oxidized_copper_bulb",
             "description": "氧化的铜灯"
+        },
+        {
+            "name": "oxidized_copper_chain",
+            "description": "氧化的铜链"
+        },
+        {
+            "name": "oxidized_copper_chest",
+            "description": "氧化的铜箱子"
         },
         {
             "name": "oxidized_copper_door",
             "description": "氧化的铜门"
         },
         {
+            "name": "oxidized_copper_golem_statue",
+            "description": "氧化的铜傀儡像"
+        },
+        {
             "name": "oxidized_copper_grate",
             "description": "氧化的铜格栅"
+        },
+        {
+            "name": "oxidized_copper_lantern",
+            "description": "氧化的铜灯笼"
         },
         {
             "name": "oxidized_copper_trapdoor",
@@ -3502,6 +4060,10 @@
         {
             "name": "oxidized_cut_copper_stairs",
             "description": "氧化的切制铜楼梯"
+        },
+        {
+            "name": "oxidized_lightning_rod",
+            "description": "氧化的避雷针"
         },
         {
             "name": "packed_ice",
@@ -3576,6 +4138,10 @@
             "description": "苍白橡树树苗"
         },
         {
+            "name": "pale_oak_shelf",
+            "description": "苍白橡木展示架"
+        },
+        {
             "name": "pale_oak_sign",
             "description": "苍白橡木告示牌"
         },
@@ -3602,6 +4168,10 @@
         {
             "name": "paper",
             "description": "纸"
+        },
+        {
+            "name": "parched_spawn_egg",
+            "description": "焦骸刷怪蛋"
         },
         {
             "name": "parrot_spawn_egg",
@@ -3672,12 +4242,28 @@
             "description": "粉红色混凝土粉末"
         },
         {
+            "name": "pink_concrete_slab",
+            "description": "粉红色混凝土台阶"
+        },
+        {
+            "name": "pink_concrete_stairs",
+            "description": "粉红色混凝土楼梯"
+        },
+        {
+            "name": "pink_cushion",
+            "description": "粉红色坐垫"
+        },
+        {
             "name": "pink_dye",
             "description": "粉红色染料"
         },
         {
             "name": "pink_glazed_terracotta",
             "description": "粉红色带釉陶瓦"
+        },
+        {
+            "name": "pink_harness",
+            "description": "粉红色挽具"
         },
         {
             "name": "pink_petals",
@@ -3706,6 +4292,14 @@
         {
             "name": "pink_wool",
             "description": "粉红色羊毛"
+        },
+        {
+            "name": "pink_wool_slab",
+            "description": "粉红色羊毛台阶"
+        },
+        {
+            "name": "pink_wool_stairs",
+            "description": "粉红色羊毛楼梯"
         },
         {
             "name": "piston",
@@ -3800,6 +4394,22 @@
             "description": "磨制黑石墙"
         },
         {
+            "name": "polished_cinnabar",
+            "description": "磨制朱砂"
+        },
+        {
+            "name": "polished_cinnabar_slab",
+            "description": "磨制朱砂台阶"
+        },
+        {
+            "name": "polished_cinnabar_stairs",
+            "description": "磨制朱砂楼梯"
+        },
+        {
+            "name": "polished_cinnabar_wall",
+            "description": "磨制朱砂墙"
+        },
+        {
             "name": "polished_deepslate",
             "description": "磨制深板岩"
         },
@@ -3840,6 +4450,22 @@
             "description": "磨制花岗岩楼梯"
         },
         {
+            "name": "polished_sulfur",
+            "description": "磨制硫黄"
+        },
+        {
+            "name": "polished_sulfur_slab",
+            "description": "磨制硫黄台阶"
+        },
+        {
+            "name": "polished_sulfur_stairs",
+            "description": "磨制硫黄楼梯"
+        },
+        {
+            "name": "polished_sulfur_wall",
+            "description": "磨制硫黄墙"
+        },
+        {
             "name": "polished_tuff",
             "description": "磨制凝灰岩"
         },
@@ -3856,6 +4482,74 @@
             "description": "磨制凝灰岩墙"
         },
         {
+            "name": "poplar_boat",
+            "description": "杨木船"
+        },
+        {
+            "name": "poplar_button",
+            "description": "杨木按钮"
+        },
+        {
+            "name": "poplar_chest_boat",
+            "description": "杨木运输船"
+        },
+        {
+            "name": "poplar_door",
+            "description": "杨木门"
+        },
+        {
+            "name": "poplar_fence",
+            "description": "杨木栅栏"
+        },
+        {
+            "name": "poplar_fence_gate",
+            "description": "杨木栅栏门"
+        },
+        {
+            "name": "poplar_hanging_sign",
+            "description": "悬挂式杨木告示牌"
+        },
+        {
+            "name": "poplar_log",
+            "description": "杨木原木"
+        },
+        {
+            "name": "poplar_planks",
+            "description": "杨木木板"
+        },
+        {
+            "name": "poplar_pressure_plate",
+            "description": "杨木压力板"
+        },
+        {
+            "name": "poplar_sapling",
+            "description": "杨树树苗"
+        },
+        {
+            "name": "poplar_shelf",
+            "description": "杨木展示架"
+        },
+        {
+            "name": "poplar_sign",
+            "description": "杨木告示牌"
+        },
+        {
+            "name": "poplar_slab",
+            "description": "杨木台阶"
+        },
+        {
+            "name": "poplar_stairs",
+            "description": "杨木楼梯"
+        },
+        {
+            "name": "poplar_trapdoor",
+            "description": "杨木活板门"
+        },
+        {
+            "name": "poplar_wood",
+            "description": "杨木"
+        },
+        {
             "name": "popped_chorus_fruit",
             "description": "爆裂紫颂果"
         },
@@ -3870,6 +4564,10 @@
         {
             "name": "potato",
             "description": "马铃薯"
+        },
+        {
+            "name": "potent_sulfur",
+            "description": "烈性硫黄"
         },
         {
             "name": "potion",
@@ -4013,12 +4711,28 @@
             "description": "紫色混凝土粉末"
         },
         {
+            "name": "purple_concrete_slab",
+            "description": "紫色混凝土台阶"
+        },
+        {
+            "name": "purple_concrete_stairs",
+            "description": "紫色混凝土楼梯"
+        },
+        {
+            "name": "purple_cushion",
+            "description": "紫色坐垫"
+        },
+        {
             "name": "purple_dye",
             "description": "紫色染料"
         },
         {
             "name": "purple_glazed_terracotta",
             "description": "紫色带釉陶瓦"
+        },
+        {
+            "name": "purple_harness",
+            "description": "紫色挽具"
         },
         {
             "name": "purple_shulker_box",
@@ -4039,6 +4753,14 @@
         {
             "name": "purple_wool",
             "description": "紫色羊毛"
+        },
+        {
+            "name": "purple_wool_slab",
+            "description": "紫色羊毛台阶"
+        },
+        {
+            "name": "purple_wool_stairs",
+            "description": "紫色羊毛楼梯"
         },
         {
             "name": "purpur_block",
@@ -4110,7 +4832,7 @@
         },
         {
             "name": "raiser_armor_trim_smithing_template",
-            "description": "牧民盔甲纹饰锻造模板"
+            "description": "牧民盔甲纹饰 锻造模板"
         },
         {
             "name": "ravager_spawn_egg",
@@ -4165,12 +4887,28 @@
             "description": "红色混凝土粉末"
         },
         {
+            "name": "red_concrete_slab",
+            "description": "红色混凝土台阶"
+        },
+        {
+            "name": "red_concrete_stairs",
+            "description": "红色混凝土楼梯"
+        },
+        {
+            "name": "red_cushion",
+            "description": "红色坐垫"
+        },
+        {
             "name": "red_dye",
             "description": "红色染料"
         },
         {
             "name": "red_glazed_terracotta",
             "description": "红色带釉陶瓦"
+        },
+        {
+            "name": "red_harness",
+            "description": "红色挽具"
         },
         {
             "name": "red_mushroom",
@@ -4197,6 +4935,10 @@
             "description": "红色下界砖墙"
         },
         {
+            "name": "red_poplar_leaves",
+            "description": "红色杨树树叶"
+        },
+        {
             "name": "red_sand",
             "description": "红沙"
         },
@@ -4215,6 +4957,10 @@
         {
             "name": "red_sandstone_wall",
             "description": "红砂岩墙"
+        },
+        {
+            "name": "red_shrub",
+            "description": "红灌木"
         },
         {
             "name": "red_shulker_box",
@@ -4239,6 +4985,14 @@
         {
             "name": "red_wool",
             "description": "红色羊毛"
+        },
+        {
+            "name": "red_wool_slab",
+            "description": "红色羊毛台阶"
+        },
+        {
+            "name": "red_wool_stairs",
+            "description": "红色羊毛楼梯"
         },
         {
             "name": "redstone",
@@ -4306,7 +5060,7 @@
         },
         {
             "name": "rib_armor_trim_smithing_template",
-            "description": "肋骨盔甲纹饰锻造模板"
+            "description": "肋骨盔甲纹饰 锻造模板"
         },
         {
             "name": "rose_bush",
@@ -4394,11 +5148,11 @@
         },
         {
             "name": "sentry_armor_trim_smithing_template",
-            "description": "哨兵盔甲纹饰锻造模板"
+            "description": "哨兵盔甲纹饰 锻造模板"
         },
         {
             "name": "shaper_armor_trim_smithing_template",
-            "description": "塑造盔甲纹饰锻造模板"
+            "description": "塑造盔甲纹饰 锻造模板"
         },
         {
             "name": "sheaf_pottery_sherd",
@@ -4413,12 +5167,20 @@
             "description": "绵羊刷怪蛋"
         },
         {
+            "name": "shelf_mushroom",
+            "description": "层孔菇"
+        },
+        {
             "name": "shelter_pottery_sherd",
             "description": "树荫纹样陶片"
         },
         {
             "name": "shield",
             "description": "盾牌"
+        },
+        {
+            "name": "short_dry_grass",
+            "description": "矮枯草丛"
         },
         {
             "name": "short_grass",
@@ -4438,7 +5200,7 @@
         },
         {
             "name": "silence_armor_trim_smithing_template",
-            "description": "幽静盔甲纹饰锻造模板"
+            "description": "幽静盔甲纹饰 锻造模板"
         },
         {
             "name": "silver_glazed_terracotta",
@@ -4558,7 +5320,7 @@
         },
         {
             "name": "snout_armor_trim_smithing_template",
-            "description": "猪鼻盔甲纹饰锻造模板"
+            "description": "猪鼻盔甲纹饰 锻造模板"
         },
         {
             "name": "snow",
@@ -4606,7 +5368,7 @@
         },
         {
             "name": "spire_armor_trim_smithing_template",
-            "description": "尖塔盔甲纹饰锻造模板"
+            "description": "尖塔盔甲纹饰 锻造模板"
         },
         {
             "name": "splash_potion",
@@ -4718,6 +5480,10 @@
             "description": "云杉树苗"
         },
         {
+            "name": "spruce_shelf",
+            "description": "云杉木展示架"
+        },
+        {
             "name": "spruce_sign",
             "description": "云杉木告示牌"
         },
@@ -4798,6 +5564,10 @@
             "description": "石锹"
         },
         {
+            "name": "stone_spear",
+            "description": "石矛"
+        },
+        {
             "name": "stone_stairs",
             "description": "圆石楼梯"
         },
@@ -4808,6 +5578,10 @@
         {
             "name": "stonecutter_block",
             "description": "切石机"
+        },
+        {
+            "name": "straw_bed",
+            "description": "麦秆床"
         },
         {
             "name": "stray_spawn_egg",
@@ -4898,6 +5672,14 @@
             "description": "去皮苍白橡木"
         },
         {
+            "name": "stripped_poplar_log",
+            "description": "去皮杨木原木"
+        },
+        {
+            "name": "stripped_poplar_wood",
+            "description": "去皮杨木"
+        },
+        {
             "name": "stripped_spruce_log",
             "description": "去皮云杉原木"
         },
@@ -4930,6 +5712,50 @@
             "description": "甘蔗"
         },
         {
+            "name": "sulfur",
+            "description": "硫黄"
+        },
+        {
+            "name": "sulfur_brick_slab",
+            "description": "硫黄砖台阶"
+        },
+        {
+            "name": "sulfur_brick_stairs",
+            "description": "硫黄砖楼梯"
+        },
+        {
+            "name": "sulfur_brick_wall",
+            "description": "硫黄砖墙"
+        },
+        {
+            "name": "sulfur_bricks",
+            "description": "硫黄砖"
+        },
+        {
+            "name": "sulfur_cube_bucket",
+            "description": "硫方怪桶"
+        },
+        {
+            "name": "sulfur_cube_spawn_egg",
+            "description": "硫方怪刷怪蛋"
+        },
+        {
+            "name": "sulfur_slab",
+            "description": "硫黄台阶"
+        },
+        {
+            "name": "sulfur_spike",
+            "description": "硫黄尖锥"
+        },
+        {
+            "name": "sulfur_stairs",
+            "description": "硫黄楼梯"
+        },
+        {
+            "name": "sulfur_wall",
+            "description": "硫黄墙"
+        },
+        {
             "name": "sunflower",
             "description": "向日葵"
         },
@@ -4958,6 +5784,10 @@
             "description": "蝌蚪刷怪蛋"
         },
         {
+            "name": "tall_dry_grass",
+            "description": "高枯草丛"
+        },
+        {
             "name": "tall_grass",
             "description": "高草丛"
         },
@@ -4967,7 +5797,7 @@
         },
         {
             "name": "tide_armor_trim_smithing_template",
-            "description": "潮汐盔甲纹饰锻造模板"
+            "description": "潮汐盔甲纹饰 锻造模板"
         },
         {
             "name": "tinted_glass",
@@ -5115,7 +5945,7 @@
         },
         {
             "name": "vex_armor_trim_smithing_template",
-            "description": "恼鬼盔甲纹饰锻造模板"
+            "description": "恼鬼盔甲纹饰 锻造模板"
         },
         {
             "name": "vex_spawn_egg",
@@ -5139,7 +5969,7 @@
         },
         {
             "name": "ward_armor_trim_smithing_template",
-            "description": "监守盔甲纹饰锻造模板"
+            "description": "监守盔甲纹饰 锻造模板"
         },
         {
             "name": "warden_spawn_egg",
@@ -5194,6 +6024,10 @@
             "description": "诡异菌索"
         },
         {
+            "name": "warped_shelf",
+            "description": "诡异木展示架"
+        },
+        {
             "name": "warped_sign",
             "description": "诡异木告示牌"
         },
@@ -5234,16 +6068,36 @@
             "description": "涂蜡的铜块"
         },
         {
+            "name": "waxed_copper_bars",
+            "description": "涂蜡的铜栏杆"
+        },
+        {
             "name": "waxed_copper_bulb",
             "description": "涂蜡的铜灯"
+        },
+        {
+            "name": "waxed_copper_chain",
+            "description": "涂蜡的铜链"
+        },
+        {
+            "name": "waxed_copper_chest",
+            "description": "涂蜡的铜箱子"
         },
         {
             "name": "waxed_copper_door",
             "description": "涂蜡的铜门"
         },
         {
+            "name": "waxed_copper_golem_statue",
+            "description": "涂蜡的铜傀儡像"
+        },
+        {
             "name": "waxed_copper_grate",
             "description": "涂蜡的铜格栅"
+        },
+        {
+            "name": "waxed_copper_lantern",
+            "description": "涂蜡的铜灯笼"
         },
         {
             "name": "waxed_copper_trapdoor",
@@ -5270,16 +6124,36 @@
             "description": "涂蜡的斑驳铜块"
         },
         {
+            "name": "waxed_exposed_copper_bars",
+            "description": "涂蜡的斑驳铜栏杆"
+        },
+        {
             "name": "waxed_exposed_copper_bulb",
             "description": "涂蜡的斑驳铜灯"
+        },
+        {
+            "name": "waxed_exposed_copper_chain",
+            "description": "涂蜡的斑驳铜链"
+        },
+        {
+            "name": "waxed_exposed_copper_chest",
+            "description": "涂蜡的斑驳铜箱子"
         },
         {
             "name": "waxed_exposed_copper_door",
             "description": "涂蜡的斑驳铜门"
         },
         {
+            "name": "waxed_exposed_copper_golem_statue",
+            "description": "涂蜡的斑驳铜傀儡像"
+        },
+        {
             "name": "waxed_exposed_copper_grate",
             "description": "涂蜡的斑驳铜格栅"
+        },
+        {
+            "name": "waxed_exposed_copper_lantern",
+            "description": "涂蜡的斑驳铜灯笼"
         },
         {
             "name": "waxed_exposed_copper_trapdoor",
@@ -5298,6 +6172,14 @@
             "description": "涂蜡的斑驳切制铜楼梯"
         },
         {
+            "name": "waxed_exposed_lightning_rod",
+            "description": "涂蜡的斑驳避雷针"
+        },
+        {
+            "name": "waxed_lightning_rod",
+            "description": "涂蜡的避雷针"
+        },
+        {
             "name": "waxed_oxidized_chiseled_copper",
             "description": "涂蜡的氧化雕纹铜块"
         },
@@ -5306,16 +6188,36 @@
             "description": "涂蜡的氧化铜块"
         },
         {
+            "name": "waxed_oxidized_copper_bars",
+            "description": "涂蜡的氧化铜栏杆"
+        },
+        {
             "name": "waxed_oxidized_copper_bulb",
             "description": "涂蜡的氧化铜灯"
+        },
+        {
+            "name": "waxed_oxidized_copper_chain",
+            "description": "涂蜡的氧化铜链"
+        },
+        {
+            "name": "waxed_oxidized_copper_chest",
+            "description": "涂蜡的氧化铜箱子"
         },
         {
             "name": "waxed_oxidized_copper_door",
             "description": "涂蜡的氧化铜门"
         },
         {
+            "name": "waxed_oxidized_copper_golem_statue",
+            "description": "涂蜡的氧化铜傀儡像"
+        },
+        {
             "name": "waxed_oxidized_copper_grate",
             "description": "涂蜡的氧化铜格栅"
+        },
+        {
+            "name": "waxed_oxidized_copper_lantern",
+            "description": "涂蜡的氧化铜灯笼"
         },
         {
             "name": "waxed_oxidized_copper_trapdoor",
@@ -5334,6 +6236,10 @@
             "description": "涂蜡的氧化切制铜楼梯"
         },
         {
+            "name": "waxed_oxidized_lightning_rod",
+            "description": "涂蜡的氧化避雷针"
+        },
+        {
             "name": "waxed_weathered_chiseled_copper",
             "description": "涂蜡的锈蚀雕纹铜块"
         },
@@ -5342,16 +6248,36 @@
             "description": "涂蜡的锈蚀铜块"
         },
         {
+            "name": "waxed_weathered_copper_bars",
+            "description": "涂蜡的锈蚀铜栏杆"
+        },
+        {
             "name": "waxed_weathered_copper_bulb",
             "description": "涂蜡的锈蚀铜灯"
+        },
+        {
+            "name": "waxed_weathered_copper_chain",
+            "description": "涂蜡的锈蚀铜链"
+        },
+        {
+            "name": "waxed_weathered_copper_chest",
+            "description": "涂蜡的锈蚀铜箱子"
         },
         {
             "name": "waxed_weathered_copper_door",
             "description": "涂蜡的锈蚀铜门"
         },
         {
+            "name": "waxed_weathered_copper_golem_statue",
+            "description": "涂蜡的锈蚀铜傀儡像"
+        },
+        {
             "name": "waxed_weathered_copper_grate",
             "description": "涂蜡的锈蚀铜格栅"
+        },
+        {
+            "name": "waxed_weathered_copper_lantern",
+            "description": "涂蜡的锈蚀铜灯笼"
         },
         {
             "name": "waxed_weathered_copper_trapdoor",
@@ -5370,8 +6296,12 @@
             "description": "涂蜡的锈蚀切制铜楼梯"
         },
         {
+            "name": "waxed_weathered_lightning_rod",
+            "description": "涂蜡的锈蚀避雷针"
+        },
+        {
             "name": "wayfinder_armor_trim_smithing_template",
-            "description": "向导盔甲纹饰锻造模板"
+            "description": "向导盔甲纹饰 锻造模板"
         },
         {
             "name": "weathered_chiseled_copper",
@@ -5382,16 +6312,36 @@
             "description": "锈蚀的铜块"
         },
         {
+            "name": "weathered_copper_bars",
+            "description": "锈蚀的铜栏杆"
+        },
+        {
             "name": "weathered_copper_bulb",
             "description": "锈蚀的铜灯"
+        },
+        {
+            "name": "weathered_copper_chain",
+            "description": "锈蚀的铜链"
+        },
+        {
+            "name": "weathered_copper_chest",
+            "description": "锈蚀的铜箱子"
         },
         {
             "name": "weathered_copper_door",
             "description": "锈蚀的铜门"
         },
         {
+            "name": "weathered_copper_golem_statue",
+            "description": "锈蚀的铜傀儡像"
+        },
+        {
             "name": "weathered_copper_grate",
             "description": "锈蚀的铜格栅"
+        },
+        {
+            "name": "weathered_copper_lantern",
+            "description": "锈蚀的铜灯笼"
         },
         {
             "name": "weathered_copper_trapdoor",
@@ -5408,6 +6358,10 @@
         {
             "name": "weathered_cut_copper_stairs",
             "description": "锈蚀的切制铜楼梯"
+        },
+        {
+            "name": "weathered_lightning_rod",
+            "description": "锈蚀的避雷针"
         },
         {
             "name": "web",
@@ -5450,12 +6404,28 @@
             "description": "白色混凝土粉末"
         },
         {
+            "name": "white_concrete_slab",
+            "description": "白色混凝土台阶"
+        },
+        {
+            "name": "white_concrete_stairs",
+            "description": "白色混凝土楼梯"
+        },
+        {
+            "name": "white_cushion",
+            "description": "白色坐垫"
+        },
+        {
             "name": "white_dye",
             "description": "白色染料"
         },
         {
             "name": "white_glazed_terracotta",
             "description": "白色带釉陶瓦"
+        },
+        {
+            "name": "white_harness",
+            "description": "白色挽具"
         },
         {
             "name": "white_shulker_box",
@@ -5482,8 +6452,20 @@
             "description": "白色羊毛"
         },
         {
+            "name": "white_wool_slab",
+            "description": "白色羊毛台阶"
+        },
+        {
+            "name": "white_wool_stairs",
+            "description": "白色羊毛楼梯"
+        },
+        {
             "name": "wild_armor_trim_smithing_template",
-            "description": "荒野盔甲纹饰锻造模板"
+            "description": "荒野盔甲纹饰 锻造模板"
+        },
+        {
+            "name": "wildflowers",
+            "description": "野花簇"
         },
         {
             "name": "wind_charge",
@@ -5527,7 +6509,7 @@
         },
         {
             "name": "wooden_door",
-            "description": "橡木门"
+            "description": "木门"
         },
         {
             "name": "wooden_hoe",
@@ -5544,6 +6526,10 @@
         {
             "name": "wooden_shovel",
             "description": "木锹"
+        },
+        {
+            "name": "wooden_spear",
+            "description": "木矛"
         },
         {
             "name": "wooden_sword",
@@ -5574,12 +6560,32 @@
             "description": "黄色混凝土粉末"
         },
         {
+            "name": "yellow_concrete_slab",
+            "description": "黄色混凝土台阶"
+        },
+        {
+            "name": "yellow_concrete_stairs",
+            "description": "黄色混凝土楼梯"
+        },
+        {
+            "name": "yellow_cushion",
+            "description": "黄色坐垫"
+        },
+        {
             "name": "yellow_dye",
             "description": "黄色染料"
         },
         {
             "name": "yellow_glazed_terracotta",
             "description": "黄色带釉陶瓦"
+        },
+        {
+            "name": "yellow_harness",
+            "description": "黄色挽具"
+        },
+        {
+            "name": "yellow_poplar_leaves",
+            "description": "黄色杨树树叶"
         },
         {
             "name": "yellow_shulker_box",
@@ -5602,6 +6608,14 @@
             "description": "黄色羊毛"
         },
         {
+            "name": "yellow_wool_slab",
+            "description": "黄色羊毛台阶"
+        },
+        {
+            "name": "yellow_wool_stairs",
+            "description": "黄色羊毛楼梯"
+        },
+        {
             "name": "zoglin_spawn_egg",
             "description": "僵尸疣猪兽刷怪蛋"
         },
@@ -5612,6 +6626,10 @@
         {
             "name": "zombie_horse_spawn_egg",
             "description": "僵尸马刷怪蛋"
+        },
+        {
+            "name": "zombie_nautilus_spawn_egg",
+            "description": "僵尸鹦鹉螺刷怪蛋"
         },
         {
             "name": "zombie_pigman_spawn_egg",

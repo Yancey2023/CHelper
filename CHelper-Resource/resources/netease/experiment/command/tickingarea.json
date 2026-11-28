@@ -83,10 +83,10 @@
         },
         "preload": {
             "type": "TEXT",
-            "description": "指定常加载区域是否预加载",
+            "description": "查询或设置常加载区域是否预加载",
             "data": {
                 "name": "preload",
-                "description": "指定常加载区域是否预加载"
+                "description": "查询或设置常加载区域是否预加载"
             }
         },
         "<position: x y z>": {

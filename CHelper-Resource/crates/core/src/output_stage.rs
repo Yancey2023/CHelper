@@ -1,8 +1,13 @@
 //! Build a complete resource directory before replacing the previous output.
 
 use anyhow::{bail, Context, Result};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+const INVENTORY: &str = "resource-sha256.json";
+type Inventory = BTreeMap<String, String>;
 
 pub(crate) struct OutputStage {
     target: PathBuf,
@@ -47,7 +52,11 @@ impl OutputStage {
             // cache, or document directory accidentally selected in config.
             for entry in std::fs::read_dir(&target)? {
                 let entry = entry?;
-                if !entry.file_type()?.is_dir()
+                let file_type = entry.file_type()?;
+                if file_type.is_file() && entry.file_name() == INVENTORY {
+                    continue;
+                }
+                if !file_type.is_dir()
                     || !matches!(
                         entry.file_name().to_str(),
                         Some("release" | "beta" | "netease" | "old2new")
@@ -74,8 +83,52 @@ impl OutputStage {
         for edition in ["release", "beta", "netease"] {
             let source = self.target.join(edition);
             if source.is_dir() && !editions.iter().any(|selected| selected == edition) {
-                copy_directory(&source, &self.stage.join(edition))?;
+                copy_directory(&source, &self.stage.join(edition), None)?;
             }
+        }
+        Ok(())
+    }
+
+    pub(crate) fn write_inventory(&self) -> Result<()> {
+        let mut inventory = Inventory::new();
+        collect_inventory(&self.stage, "", &mut inventory)?;
+        std::fs::write(
+            self.stage.join(INVENTORY),
+            serde_json::to_vec_pretty(&inventory)?,
+        )?;
+        Ok(())
+    }
+
+    pub(crate) fn copy_snapshot(&self, source: &Path) -> Result<()> {
+        Self::check_target(source)?;
+        let inventory = source.join(INVENTORY);
+        let expected: Inventory = serde_json::from_slice(
+            &std::fs::read(&inventory)
+                .with_context(|| format!("缺少完整生成的文件清单: {}", inventory.display()))?,
+        )
+        .with_context(|| format!("生成文件清单无效: {}", inventory.display()))?;
+        for entry in std::fs::read_dir(source)? {
+            let entry = entry?;
+            if entry.file_name() == INVENTORY {
+                continue;
+            }
+            copy_directory(
+                &entry.path(),
+                &self.stage.join(entry.file_name()),
+                Some("json"),
+            )?;
+        }
+        let mut actual = Inventory::new();
+        collect_inventory(&self.stage, "", &mut actual)?;
+        for (path, checksum) in &expected {
+            match actual.get(path) {
+                None => bail!("生成资源缺少清单中的文件: {path}"),
+                Some(found) if found != checksum => bail!("生成资源与清单摘要不符: {path}"),
+                Some(_) => {}
+            }
+        }
+        if let Some(path) = actual.keys().find(|path| !expected.contains_key(*path)) {
+            bail!("生成资源包含清单之外的文件: {path}");
         }
         Ok(())
     }
@@ -115,14 +168,36 @@ impl OutputStage {
     }
 }
 
-fn copy_directory(source: &Path, target: &Path) -> Result<()> {
+fn collect_inventory(root: &Path, prefix: &str, inventory: &mut Inventory) -> Result<()> {
+    for entry in std::fs::read_dir(root)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        let name = name.to_str().context("资源文件名不是 UTF-8")?;
+        let relative = format!("{prefix}{name}");
+        let file_type = entry.file_type()?;
+        if file_type.is_dir() {
+            collect_inventory(&entry.path(), &format!("{relative}/"), inventory)?;
+        } else if file_type.is_file() && entry.path().extension() == Some("json".as_ref()) {
+            let digest = Sha256::digest(std::fs::read(entry.path())?);
+            inventory.insert(relative, hex::encode(digest));
+        } else {
+            bail!("资源目录包含非普通 JSON 文件: {}", entry.path().display());
+        }
+    }
+    Ok(())
+}
+
+fn copy_directory(source: &Path, target: &Path, extension: Option<&str>) -> Result<()> {
     std::fs::create_dir(target)?;
     for entry in std::fs::read_dir(source)? {
         let entry = entry?;
         let output = target.join(entry.file_name());
         if entry.file_type()?.is_dir() {
-            copy_directory(&entry.path(), &output)?;
+            copy_directory(&entry.path(), &output, extension)?;
         } else if entry.file_type()?.is_file() {
+            if extension.is_some_and(|extension| output.extension() != Some(extension.as_ref())) {
+                bail!("资源目录包含非 JSON 文件: {}", entry.path().display());
+            }
             std::fs::copy(entry.path(), output)?;
         } else {
             bail!("旧资源输出包含非普通文件或目录: {}", entry.path().display());
@@ -235,6 +310,71 @@ mod tests {
             std::fs::read_to_string(target.join("beta/current")).unwrap(),
             "new"
         );
+    }
+
+    #[test]
+    fn sync_rejects_missing_or_changed_files_without_replacing_the_snapshot() {
+        let fixture = Fixture::new();
+        let source = fixture.0.join("generated");
+        let snapshot = fixture.0.join("resources");
+        let stale = snapshot.join("netease/vanilla/id/controlScheme.json");
+        crate::write_crlf(&stale, "{}").unwrap();
+
+        let generation = OutputStage::new(&source).unwrap();
+        for edition in ["release", "beta", "netease"] {
+            for branch in ["vanilla", "experiment"] {
+                let pack = generation.path().join(edition).join(branch);
+                crate::manifest::write_manifest(&pack, edition, branch, "1.2.3").unwrap();
+                for file in [
+                    "id/block.json",
+                    "command/execute.json",
+                    "suggestion_media.json",
+                ] {
+                    crate::write_crlf(&pack.join(file), "{}").unwrap();
+                }
+            }
+        }
+        let legacy = "old2new/blockFixData.json";
+        let command = "release/vanilla/command/give.json";
+        crate::write_crlf(&generation.path().join(legacy), "{}").unwrap();
+        crate::write_crlf(&generation.path().join(command), r#"{"name":["give"]}"#).unwrap();
+        generation.write_inventory().unwrap();
+        generation.publish().unwrap();
+
+        let sync = || crate::pipeline::sync_snapshot(&fixture.0, &source);
+        let inventory_path = source.join(INVENTORY);
+        let inventory = std::fs::read(&inventory_path).unwrap();
+        std::fs::remove_file(&inventory_path).unwrap();
+        assert!(sync().unwrap_err().to_string().contains("缺少完整生成"));
+        assert!(stale.is_file());
+        std::fs::write(&inventory_path, inventory).unwrap();
+
+        let command_path = source.join(command);
+        let contents = std::fs::read(&command_path).unwrap();
+        std::fs::remove_file(&command_path).unwrap();
+        assert!(sync().unwrap_err().to_string().contains(command));
+        assert!(stale.is_file());
+        std::fs::write(&command_path, "{}").unwrap();
+        assert!(sync().unwrap_err().to_string().contains("摘要不符"));
+        assert!(stale.is_file());
+        std::fs::write(&command_path, contents).unwrap();
+
+        let unexpected = source.join("release/vanilla/extra.json");
+        std::fs::write(&unexpected, "{}").unwrap();
+        assert!(sync().unwrap_err().to_string().contains("清单之外"));
+        assert!(stale.is_file());
+        std::fs::remove_file(unexpected).unwrap();
+
+        sync().unwrap();
+        assert!(!stale.exists());
+        let manifest = "beta/experiment/manifest.json";
+        assert_eq!(
+            std::fs::read(snapshot.join(manifest)).unwrap(),
+            std::fs::read(source.join(manifest)).unwrap()
+        );
+        assert!(snapshot.join(legacy).is_file());
+        assert!(snapshot.join(command).is_file());
+        assert!(!snapshot.join(INVENTORY).exists());
     }
 
     #[test]

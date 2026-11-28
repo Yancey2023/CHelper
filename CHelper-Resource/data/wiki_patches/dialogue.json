@@ -3,12 +3,6 @@
     "reason": "为场景和打开对话的玩家参数提供简短brief，保留其Wiki用途说明。",
     "replacements": [
         {
-            "old": "{{argument|be=1|player: target|CommandSelector<Player>}}",
-            "new": "{{argument|be=1|player: target|players: target|CommandSelector<Player>}}",
-            "expected_matches": 1,
-            "reason": "基岩版change语法使用players: target，而open语法使用player: target；将实际语法中的别名列在同一参数标题下，以便两个分支共用该参数说明。"
-        },
-        {
             "old": ":指定从导入的行为包中对话文件显示的场景。",
             "new": ":指定从导入的行为包中对话文件显示的场景。brief: 场景名称",
             "expected_matches": 1,
@@ -21,16 +15,16 @@
             "reason": "open和change的条件已并入sceneName参数用途句，避免同一参数出现多个用途候选；原文条件均完整保留。"
         },
         {
-            "old": ":指定打开NPC对话框的目标玩家，{{arg desc|be=CommandSelector<Player>}}",
-            "new": ":在<code>open</code>中指定对话玩家；在<code>change</code>中限定被改变对话的玩家。brief: 对话玩家\n:{{arg desc|be=CommandSelector<Player>}}",
+            "old": "{{argument|be=1|player: target|CommandSelector<Player>}}\n:指定打开NPC对话框的目标玩家，{{arg desc|be=CommandSelector<Player>}}",
+            "new": "=== open ===\n{{argument|be=1|player: target|CommandSelector<Player>}}\n:指定要打开NPC对话框的玩家。brief: 对话玩家\n:{{arg desc|be=CommandSelector<Player>}}\n\n=== change ===\n{{argument|be=1|players: target|CommandSelector<Player>}}\n:指定要更改NPC对话的玩家。brief: 对话玩家\n:{{arg desc|be=CommandSelector<Player>}}",
             "expected_matches": 1,
-            "reason": "按用户授权删除必选/可选标记及省略状态说明；保留显式指定玩家时的用途和效果。"
+            "reason": "按Wiki语法分别说明open的player和change的players，避免一个节点显示另一个分支的用途。"
         },
         {
             "old": "* 在<code>open</code>中为必选参数，用于指定打开对话的目标玩家；\n* 在<code>change</code>中为可选参数，用于决定是否仅改变该NPC对该玩家的对话，若为空，则改变该NPC对全局的对话。",
             "new": "",
             "expected_matches": 1,
-            "reason": "open和change的条件已并入player参数用途句，避免同一参数出现多个用途候选；原文条件均完整保留。"
+            "reason": "两个分支的玩家用途已分别提取到所属参数块。"
         },
         {
             "old": "且必须为单个NPC。",

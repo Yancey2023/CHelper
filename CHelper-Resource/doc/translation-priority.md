@@ -19,14 +19,16 @@
 
 补充规则：
 
-- `"EMPTY"` 是 caidlist 运行时写回翻译文件的"未找到"标记。遇到它视为**硬性未找到**
-  （对齐 JS `matchTranslation` 在 autoMatch 之前返回 notFound 的行为），不再向更低级别回退。
+- `"EMPTY"` 表示 caidlist 没有译文。生成器会继续尝试本地 AI 候选译文。
 - 文件为 JSONC（支持 `//` 注释与尾逗号），格式 `{ "ID": "中文译名" }`。
+- AI 候选可用 `{"untranslated": "原文", "translation": "候选译文"}` 标记已知的上游未译值。
+  若 caidlist 的解析结果与 `untranslated` 一致，生成器继续尝试 AI 候选。引用 AI 译文的描述
+  会在句尾标记一次。
 - 生成完成时会汇总存在部分漏译的类别，并在 `output/untranslated/<版本>/<分支>/`
   按类别写出未翻译 ID 的 JSON 数组。某类别没有漏译 ID 时删除对应旧文件；
   同一类别完全没有译文时保留清单，但不计入“部分漏译”警告。
 
-## 引用 DSL（第 3 级翻译文件的值语法）
+## 翻译引用 DSL
 
 对齐 caidlist `src/util/templateMatch.js`：
 
@@ -56,6 +58,9 @@
 - 模板中任一引用解析失败 → 整个值置空（并告警）。
 
 ### 标准译名表（ST）级联
+
+编写引用时，优先使用 `ST` 中与对象或完整变体对应的词条。标准表缺少该条目时，
+可用 `BE` 引用基岩版的具体名称。变体或曲目专名需要对应到具体词条。
 
 ST 数据是 `{ BlockSprite: {...}, ItemSprite: {...}, …, ExclusiveBlockSprite: {...} }` 的
 子表集合。每个类别按优先级级联（优先子表的键先命中，其余子表按原顺序拼入）：
@@ -96,7 +101,8 @@ caidlist 在翻译文件缺失某 ID 时会自动猜测并**写回**翻译文件
 | entityEvent / entityFamily / animation / animationController | `entityEventsMap` / `entityFamilyMap` / `animationMap` / `animationControllerMap` 的键 | 同名下划线文件 |
 | sound → music | `package.sounds` | `sound.json`；music 为 `music.` / `record.` 前缀子集 |
 | gameRuleInteger / gameRuleBoolean | `gamerules` | `gamerule.json` + wiki 第 2 级；按 wiki 类型表拆分 |
-| entitySlot / damageCause / inputPermission / cameraPreset / cameraEasing / recipe / hudElement / feature / featureRule / controlScheme | 对应 autocompletion 键（受版本开关控制） | 同名下划线文件 |
+| cameraPreset | `cameraPresets`（受版本开关控制） | 中文 Minecraft Wiki《命令/camera》的 `preset` 参数选项 |
+| entitySlot / damageCause / inputPermission / cameraEasing / recipe / hudElement / feature / featureRule / controlScheme | 对应 autocompletion 键（受版本开关控制） | 同名下划线文件 |
 | lootTable | `package.lootTables` | `loot_table.json`；键含 `/` 时输出为 JSON 引号化形式 |
 | gameMode | `data/game_mode.json`（手工） | — |
 | particleEmitter | wiki《基岩版粒子》页 | — |

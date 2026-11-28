@@ -59,6 +59,10 @@
             "description": "骆驼"
         },
         {
+            "name": "camel_husk",
+            "description": "骆驼尸壳"
+        },
+        {
             "name": "cat",
             "description": "猫"
         },
@@ -87,6 +91,10 @@
             "description": "命令方块矿车"
         },
         {
+            "name": "copper_golem",
+            "description": "铜傀儡"
+        },
+        {
             "name": "cow",
             "description": "牛"
         },
@@ -97,6 +105,10 @@
         {
             "name": "creeper",
             "description": "苦力怕"
+        },
+        {
+            "name": "cushion",
+            "description": "坐垫"
         },
         {
             "name": "dolphin",
@@ -199,6 +211,10 @@
             "description": "守卫者"
         },
         {
+            "name": "happy_ghast",
+            "description": "快乐恶魂"
+        },
+        {
             "name": "hoglin",
             "description": "疣猪兽"
         },
@@ -259,6 +275,10 @@
             "description": "骡"
         },
         {
+            "name": "nautilus",
+            "description": "鹦鹉螺"
+        },
+        {
             "name": "npc",
             "description": "NPC"
         },
@@ -277,6 +297,10 @@
         {
             "name": "panda",
             "description": "熊猫"
+        },
+        {
+            "name": "parched",
+            "description": "焦骸"
         },
         {
             "name": "parrot",
@@ -391,6 +415,10 @@
             "description": "炽足兽"
         },
         {
+            "name": "sulfur_cube",
+            "description": "硫方怪"
+        },
+        {
             "name": "tadpole",
             "description": "蝌蚪"
         },
@@ -489,6 +517,10 @@
         {
             "name": "zombie_horse",
             "description": "僵尸马"
+        },
+        {
+            "name": "zombie_nautilus",
+            "description": "僵尸鹦鹉螺"
         },
         {
             "name": "zombie_pigman",

@@ -3,8 +3,8 @@
     "reason": "为资源中复用的同名相机实体目标提供一致短名；不改写两处不同的用途原文。",
     "replacements": [
         {
-            "old": "{{argument|be=1|red: int|int}}、{{argument|be=1|green: int|int}}和{{argument|be=1|blue: int|int}}\n: 指定相机视角的RGB颜色。\n: {{arg desc|be=int}}且必须在0和255之间（含）。\r\n: 覆盖层淡入完成后为完全不透明，且不能指定半透明值。颜色在一条淡入淡出生效期间不变，新指令所给的颜色被忽略。\r\n: 省略<code>color</code>时默认为0、0、0，即黑色。",
-            "new": "; 关键字 <code>color</code>\r\n: 指定淡入淡出使用的颜色，并通过红、绿、蓝分量设置。brief: 颜色\r\n: 覆盖层淡入完成后为完全不透明，不能指定半透明值；一条淡入淡出生效期间颜色不变，新指令所给颜色会被忽略。默认颜色为黑色（0、0、0）。\r\n\r\n{{argument|be=1|red: int|int}}\r\n: 指定相机视角颜色的红色分量。brief: 红色分量\r\n\r\n{{argument|be=1|green: int|int}}\r\n: 指定相机视角颜色的绿色分量。brief: 绿色分量\r\n\r\n{{argument|be=1|blue: int|int}}\r\n: 指定相机视角颜色的蓝色分量。brief: 蓝色分量",
+            "old": "{{argument|be=1|red: int|int}}、{{argument|be=1|green: int|int}}和{{argument|be=1|blue: int|int}}\n: 指定相机视角的RGB颜色。\n: {{arg desc|be=int}}且必须在0和255之间（含）。\r\n: 覆盖层淡入完成后为完全不透明，且不能指定半透明值。颜色在一条淡入淡出生效期间不变，新命令所给的颜色被忽略。\r\n: 省略<code>color</code>时默认为0、0、0，即黑色。",
+            "new": "; 关键字 <code>color</code>\r\n: 指定淡入淡出使用的颜色，并通过红、绿、蓝分量设置。brief: 颜色\r\n: 覆盖层淡入完成后为完全不透明，不能指定半透明值；一条淡入淡出生效期间颜色不变，新命令所给颜色会被忽略。默认颜色为黑色（0、0、0）。\r\n\r\n{{argument|be=1|red: int|int}}\r\n: 指定相机视角颜色的红色分量。brief: 红色分量\r\n\r\n{{argument|be=1|green: int|int}}\r\n: 指定相机视角颜色的绿色分量。brief: 绿色分量\r\n\r\n{{argument|be=1|blue: int|int}}\r\n: 指定相机视角颜色的蓝色分量。brief: 蓝色分量",
             "expected_matches": 1,
             "reason": "按用户授权删除省略color时的行为表述，保留颜色用途、显式颜色限制和独立默认颜色。"
         },
@@ -123,13 +123,13 @@
             "reason": "人工补充说明：为简化语法树中的 inline 动作补充用途；不是中文 Minecraft Wiki 原文。"
         },
         {
-            "old": ": 已有一条淡入淡出正在播放时，新指令与之合并：淡入时长取两者中的较快者，开始淡出与结束的时刻取两者中的较晚者，透明度以当前值为起点，颜色取正在播放的一条。<ref name=\"camera-fade\">[https://learn.microsoft.com/zh-cn/minecraft/creator/documents/CameraSystem/CameraCommandIntroduction Camera System Introduction]，章节“Combining fades”和“Limitations on fades”，Microsoft Learn。</ref>\n: 单条命令的三段时长各自不超过10秒，合并后的总时长可超过10秒。三段之和不足0.5秒时，保持段延长至补足0.5秒。\n: 省略<code>time</code>时默认为1、0.5、1。",
-            "new": ": 已有一条淡入淡出正在播放时，新指令与之合并：淡入时长取两者中的较快者，开始淡出与结束的时刻取两者中的较晚者，透明度以当前值为起点，颜色取正在播放的一条。\n: 单条命令的三段时长各自不超过10秒，合并后的总时长可超过10秒。三段之和不足0.5秒时，保持段延长至补足0.5秒。\n: 三段时长默认值为1、0.5、1秒。",
+            "old": ": 已有一条淡入淡出正在播放时，新命令与之合并：淡入时长取两者中的较快者，开始淡出与结束的时刻取两者中的较晚者，透明度以当前值为起点，颜色取正在播放的一条。<ref name=\"camera-fade\">[https://learn.microsoft.com/zh-cn/minecraft/creator/documents/CameraSystem/CameraCommandIntroduction Camera System Introduction]，章节“Combining fades”和“Limitations on fades”，Microsoft Learn。</ref>\n: 单条命令的三段时长各自不超过10秒，合并后的总时长可超过10秒。三段之和不足0.5秒时，保持段延长至补足0.5秒。\n: 省略<code>time</code>时默认为1、0.5、1。",
+            "new": ": 已有一条淡入淡出正在播放时，新命令与之合并：淡入时长取两者中的较快者，开始淡出与结束的时刻取两者中的较晚者，透明度以当前值为起点，颜色取正在播放的一条。\n: 单条命令的三段时长各自不超过10秒，合并后的总时长可超过10秒。三段之和不足0.5秒时，保持段延长至补足0.5秒。\n: 三段时长默认值为1、0.5、1秒。",
             "expected_matches": 1,
             "reason": "按用户授权删除省略time时的行为表述，保留时长约束和独立默认数值。"
         },
         {
-            "old": "{{argument|be=1|fadeInSeconds: float|float}}、{{argument|be=1|holdSeconds: float|float}}和{{argument|be=1|fadeOutSeconds: float|float}}\r\n: 指定相机视角的淡入、保持和淡出持续时间，单位为秒。\r\n: {{arg desc|be=float}}且必须在0.0和10.0之间（含）\r\n: 已有一条淡入淡出正在播放时，新指令与之合并：淡入时长取两者中的较快者，开始淡出与结束的时刻取两者中的较晚者，透明度以当前值为起点，颜色取正在播放的一条。\r\n: 单条命令的三段时长各自不超过10秒，合并后的总时长可超过10秒。三段之和不足0.5秒时，保持段延长至补足0.5秒。\r\n: 三段时长默认值为1、0.5、1秒。",
+            "old": "{{argument|be=1|fadeInSeconds: float|float}}、{{argument|be=1|holdSeconds: float|float}}和{{argument|be=1|fadeOutSeconds: float|float}}\r\n: 指定相机视角的淡入、保持和淡出持续时间，单位为秒。\r\n: {{arg desc|be=float}}且必须在0.0和10.0之间（含）\r\n: 已有一条淡入淡出正在播放时，新命令与之合并：淡入时长取两者中的较快者，开始淡出与结束的时刻取两者中的较晚者，透明度以当前值为起点，颜色取正在播放的一条。\r\n: 单条命令的三段时长各自不超过10秒，合并后的总时长可超过10秒。三段之和不足0.5秒时，保持段延长至补足0.5秒。\r\n: 三段时长默认值为1、0.5、1秒。",
             "new": "; 关键字 <code>time</code>\r\n: 指定淡入、保持和淡出的持续时间，单位为秒。\r\n: 已有一条淡入淡出正在播放时，新指令与之合并：淡入时长取较快者，开始淡出与结束时刻取较晚者，透明度从当前值开始，颜色沿用正在播放的一条。\r\n: \r\n: 三段时长默认值依次为1、0.5、1秒。\r\n: brief: 三段时长\r\n\r\n{{argument|be=1|fadeInSeconds: float|float}}\r\n: 指定淡入持续时间，单位为秒。brief: 淡入时长\r\n: {{arg desc|be=float}}\r\n\r\n{{argument|be=1|holdSeconds: float|float}}\r\n: 指定保持持续时间，单位为秒。brief: 保持时长\r\n: {{arg desc|be=float}}\r\n\r\n{{argument|be=1|fadeOutSeconds: float|float}}\r\n: 指定淡出持续时间，单位为秒。brief: 淡出时长\r\n: {{arg desc|be=float}}",
             "expected_matches": 1,
             "reason": "按用户授权删除省略time时的行为表述，保留时长用途、范围、合并效果与默认数值。"
@@ -202,7 +202,7 @@
         },
         {
             "old": "== 参数 ==\n{{info needed section}}",
-            "new": "== 参数 ==\n{{info needed section}}\n; 关键字 <code>set</code>\n: 设置指定玩家的相机视角或预设。\n; 关键字 <code>ease</code>\n: 控制相机视角过渡。brief: 过渡设置\n; 关键字 <code>entity_offset</code>\n: 指定相机相对于实体的偏移量。\n; 关键字 <code>facing</code>\n: 指定相机朝向的实体或坐标。\n; 关键字 <code>pos</code>\n: 指定相机位置；仅在使用<code>minecraft:free</code>预设时有效。\n; 关键字 <code>rot</code>\n: 设置相机X、Y轴旋转角度；<code>minecraft:follow_orbit</code>预设下还会修改玩家朝向。\n; 关键字 <code>view_offset</code>\n: 指定<code>minecraft:follow_orbit</code>预设下相机视角的偏移量。\n; 关键字 <code>target_entity</code>\n: <code>attach_to_entity</code>中指定固定目标；<code>target_entity</code>中指定聚焦目标，仅在<code>minecraft:free</code>预设下有效。\n; 关键字 <code>target_center_offset</code>\n: 指定<code>minecraft:free</code>预设下相机相对于目标实体中心的偏移量。",
+            "new": "== 参数 ==\n{{info needed section}}\n; 关键字 <code>set</code>\n: 设置指定玩家的相机视角或预设。\n; 关键字 <code>ease</code>\n: 控制相机视角过渡。brief: 过渡设置\n; 关键字 <code>entity_offset</code>\n: 指定相机相对于实体的偏移量。\n; 关键字 <code>facing</code>\n: 指定相机朝向的实体或坐标。\n; 关键字 <code>pos</code>\n: 指定相机位置；仅在使用<code>minecraft:free</code>预设时有效。\n; 关键字 <code>rot</code>\n: 设置相机X、Y轴旋转角度；<code>minecraft:follow_orbit</code>预设下还会修改玩家朝向。\n; 关键字 <code>view_offset</code>\n: 指定<code>minecraft:follow_orbit</code>预设下相机视角的偏移量。\n; 关键字 <code>target_entity</code>\n: 将相机视角聚焦到指定实体。只在使用<code>minecraft:free</code>预设时有效。\n; 关键字 <code>target_center_offset</code>\n: 指定<code>minecraft:free</code>预设下相机相对于目标实体中心的偏移量。",
             "expected_matches": 1,
             "reason": "依据同页参数说明，分别为set、ease及组合参数关键字写明简短用途；为避免同一text节点重复拼接各轴说明，组节点概括输入组成，轴向参数仍由各自参数条目说明。"
         },
@@ -267,7 +267,7 @@
             "reason": "删除default输入的限制句，值名由参数syntax自身保留。"
         },
         {
-            "old": "覆盖层淡入完成后为完全不透明，不能指定半透明值；一条淡入淡出生效期间颜色不变，新指令所给颜色会被忽略。",
+            "old": "覆盖层淡入完成后为完全不透明，不能指定半透明值；一条淡入淡出生效期间颜色不变，新命令所给颜色会被忽略。",
             "new": "",
             "expected_matches": 1,
             "reason": "精简color关键字说明，仅保留颜色用途；透明度和生效期间行为属于次要限制及副作用。"

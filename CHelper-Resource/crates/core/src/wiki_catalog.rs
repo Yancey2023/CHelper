@@ -2,9 +2,11 @@
 
 use crate::command_descriptions::{parameters_for_node, EnrichmentReport, ExtractedField};
 use crate::command_doc::{WikiCommandDocument, WikiOption};
+use crate::command_documentation::option_definition;
 use crate::config::Config;
 use crate::{jfmt::to_string_pretty4, parse_jsonc, write_crlf};
 use anyhow::{bail, Context, Result};
+use indexmap::IndexMap;
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -110,22 +112,28 @@ fn catalog_owners(
 fn collect_options(
     options: &[WikiOption],
     source: &str,
+    game_mode: bool,
     output: &mut BTreeMap<String, Vec<ExtractedField>>,
 ) {
     for option in options {
-        if !option.description.trim().is_empty() {
+        let description = if game_mode {
+            option_definition(&option.description)
+        } else {
+            &option.description
+        };
+        if !description.trim().is_empty() {
             for value in &option.values {
                 output
                     .entry(value.clone())
                     .or_default()
                     .push(ExtractedField {
                         target: String::new(),
-                        value: option.description.clone(),
+                        value: description.to_owned(),
                         sources: vec![format!("{source}:option@{}", option.line)],
                     });
             }
         }
-        collect_options(&option.options, source, output);
+        collect_options(&option.options, source, game_mode, output);
     }
 }
 
@@ -135,11 +143,13 @@ fn has_closed_options(parameter: &crate::command_doc::WikiParameter) -> bool {
             || parameter.description.contains("见下表"))
 }
 
-fn enrich_catalog(
-    catalog: &mut Value,
+type OptionCandidates = BTreeMap<String, Vec<ExtractedField>>;
+
+fn catalog_options(
     documents: &[(&str, &str, &WikiCommandDocument)],
-) -> Result<(EnrichmentReport, Vec<String>)> {
-    let mut candidates = BTreeMap::<String, Vec<ExtractedField>>::new();
+    game_mode: bool,
+) -> (OptionCandidates, BTreeSet<String>) {
+    let mut candidates = OptionCandidates::new();
     let mut unsupported = BTreeSet::new();
     for (_command, node, document) in documents {
         for parameter in parameters_for_node(node, document) {
@@ -153,9 +163,41 @@ fn enrich_catalog(
                 parameter.line
             );
             unsupported.extend(parameter.unavailable_values.iter().cloned());
-            collect_options(&parameter.options, &source, &mut candidates);
+            collect_options(&parameter.options, &source, game_mode, &mut candidates);
         }
     }
+    (candidates, unsupported)
+}
+
+pub(crate) fn camera_preset_descriptions(
+    document: &WikiCommandDocument,
+    presets: Vec<String>,
+) -> Result<IndexMap<String, String>> {
+    let (candidates, unsupported) =
+        catalog_options(&[("camera", "<preset: string>", document)], false);
+    let mut result = IndexMap::new();
+    for preset in presets.into_iter().filter(|id| !id.starts_with("example:")) {
+        let Some(fields) = candidates.get(&preset) else {
+            if unsupported.contains(&preset) {
+                continue;
+            }
+            bail!("{preset}: /camera 的 Wiki 预设列表缺少说明");
+        };
+        let description = &fields[0].value;
+        if fields.iter().any(|field| &field.value != description) {
+            bail!("{preset}: /camera 的 Wiki 预设列表有不同的说明");
+        }
+        result.insert(preset, description.clone());
+    }
+    Ok(result)
+}
+
+fn enrich_catalog(
+    catalog: &mut Value,
+    documents: &[(&str, &str, &WikiCommandDocument)],
+) -> Result<(EnrichmentReport, Vec<String>)> {
+    let game_mode = catalog["id"].as_str() == Some("gameMode");
+    let (candidates, unsupported) = catalog_options(documents, game_mode);
     let content = catalog
         .get_mut("content")
         .and_then(Value::as_array_mut)
@@ -367,6 +409,37 @@ mod tests {
     use crate::wiki_extract::parse_document;
 
     #[test]
+    fn camera_presets_use_wiki_descriptions_for_the_current_pack() {
+        let page = concat!(
+            "控制相机。\n== 参数 ==\n",
+            "{{argument|be=1|preset: string|basic_string}}\n",
+            ": 指定要使用的相机预设。\n",
+            ": 必须为以下其中之一：\n",
+            ":* <code>minecraft:control_scheme_camera</code> — 控制方案相机。{{in exp|exg=cameras2}}\n",
+            ":* <code>minecraft:first_person</code> — 第一人称视角。\n",
+            ":* <code>minecraft:free</code> — 自由视角。\n",
+        );
+        let document = parse_document("camera", "wiki", page, 12).unwrap();
+        let presets = [
+            "minecraft:free",
+            "example:example_free",
+            "minecraft:first_person",
+        ];
+        let result =
+            camera_preset_descriptions(&document, presets.map(str::to_owned).to_vec()).unwrap();
+        assert_eq!(
+            result.into_iter().collect::<Vec<_>>(),
+            vec![
+                ("minecraft:free".into(), "自由视角。".into()),
+                ("minecraft:first_person".into(), "第一人称视角。".into()),
+            ]
+        );
+        let error =
+            camera_preset_descriptions(&document, vec!["minecraft:unknown".into()]).unwrap_err();
+        assert!(error.to_string().contains("minecraft:unknown"));
+    }
+
+    #[test]
     fn referenced_catalog_cannot_pass_validation_with_no_ids() {
         assert!(require_catalog_entries("slots", &serde_json::json!({"content":[]})).is_err());
         assert!(require_catalog_entries("slots", &serde_json::json!({})).is_err());
@@ -388,6 +461,26 @@ mod tests {
         assert_eq!(catalog["content"][1]["name"], "unknown");
         assert!(catalog["content"][1].get("description").is_none());
         assert_eq!(catalog["id"], "slots");
+    }
+
+    #[test]
+    fn game_mode_refresh_keeps_aliases_and_only_exports_mode_names() {
+        let source = concat!(
+            "切换模式。\n==参数==\n",
+            "{{argument|be=1|gameMode: GameMode|enum}}\n",
+            ": 必须为以下其中之一：\n",
+            ":* <code>default</code>（可简写为{{cd|d}}或{{cd|5}}）代表世界默认模式{{only|be}}\n",
+        );
+        let doc = parse_document("gamemode", "wiki", source, 12).unwrap();
+        let mut catalog = serde_json::json!({
+            "id": "gameMode",
+            "content": [{"name": "default"}, {"name": "d"}, {"name": "5"}]
+        });
+        let (report, _) = enrich_catalog(&mut catalog, &[("gamemode", "gameMode", &doc)]).unwrap();
+        assert!(report.missing_fields.is_empty());
+        for item in catalog["content"].as_array().unwrap() {
+            assert_eq!(item["description"], "世界默认模式");
+        }
     }
 
     #[test]

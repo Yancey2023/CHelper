@@ -34,7 +34,7 @@
         },
         "[players: target]": {
             "type": "TARGET_SELECTOR",
-            "description": "在open中指定对话玩家； 在change中限定被改变对话的玩家",
+            "description": "指定要更改NPC对话的玩家",
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,
@@ -51,7 +51,7 @@
         },
         "<player: target>": {
             "type": "TARGET_SELECTOR",
-            "description": "在open中指定对话玩家； 在change中限定被改变对话的玩家",
+            "description": "指定要打开NPC对话框的玩家",
             "isOnlyOne": false,
             "isMustPlayer": true,
             "isMustNPC": false,

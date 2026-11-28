@@ -6,15 +6,15 @@
     "description": "传送实体（玩家、生物等）到指定的地点；部分语法还会设置其旋转角度",
     "syntax": [
         "/teleport <destination: target>",
-        "/teleport <destination: x y z> [checkForBlocks: Boolean]",
-        "/teleport <destination: x y z> [yRot: value] [xRot: value] [checkForBlocks: Boolean]",
-        "/teleport <destination: x y z> facing <lookAtEntity: target> [checkForBlocks: Boolean]",
-        "/teleport <destination: x y z> facing <lookAtPosition: x y z> [checkForBlocks: Boolean]",
-        "/teleport <victim: target> <destination: target> [checkForBlocks: Boolean]",
-        "/teleport <victim: target> <destination: x y z> [checkForBlocks: Boolean]",
-        "/teleport <victim: target> <destination: x y z> [yRot: value] [xRot: value] [checkForBlocks: Boolean]",
-        "/teleport <victim: target> <destination: x y z> facing <lookAtEntity: target> [checkForBlocks: Boolean]",
-        "/teleport <victim: target> <destination: x y z> facing <lookAtPosition: x y z> [checkForBlocks: Boolean]"
+        "/teleport <destination: x y z> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <destination: x y z> [yRot: value] [xRot: value] [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <destination: x y z> facing <lookAtEntity: target> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <destination: x y z> facing <lookAtPosition: x y z> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <victim: target> <destination: target> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <victim: target> <destination: x y z> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <victim: target> <destination: x y z> [yRot: value] [xRot: value] [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <victim: target> <destination: x y z> facing <lookAtEntity: target> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]",
+        "/teleport <victim: target> <destination: x y z> facing <lookAtPosition: x y z> [checkForBlocks: Boolean] [forceProvidedPositionOnDimensionChange: Boolean]"
     ],
     "node": {
         "<destination: x y z>": {
@@ -80,6 +80,13 @@
             "isMustNPC": false,
             "isWildcard": false,
             "brief": "要被传送的实体"
+        },
+        "[forceProvidedPositionOnDimensionChange: Boolean]": {
+            "type": "BOOLEAN",
+            "brief": "跨维坐标强制",
+            "description": "指定维度变更时是否强制使用提供的坐标",
+            "descriptionTrue": "强制使用提供的坐标",
+            "descriptionFalse": "不强制使用提供的坐标"
         }
     }
 }

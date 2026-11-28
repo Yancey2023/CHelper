@@ -55,6 +55,10 @@
             "description": "绯红森林"
         },
         {
+            "name": "minecraft:fog_dappled_forest",
+            "description": "用于斑驳森林的水下雾设置"
+        },
+        {
             "name": "minecraft:fog_deep_cold_ocean",
             "description": "冷水深海"
         },
@@ -277,6 +281,10 @@
         {
             "name": "minecraft:fog_stone_beach",
             "description": "石岸"
+        },
+        {
+            "name": "minecraft:fog_sulfur_caves",
+            "description": "硫黄洞穴"
         },
         {
             "name": "minecraft:fog_sunflower_plains",

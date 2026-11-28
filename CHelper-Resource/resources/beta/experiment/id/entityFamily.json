@@ -3,7 +3,8 @@
     "type": "normal",
     "content": [
         {
-            "name": "actor"
+            "name": "actor",
+            "description": "实体（AI翻译，仅供参考）"
         },
         {
             "name": "adult_piglin",
@@ -50,23 +51,28 @@
             "description": "美西螈"
         },
         {
-            "name": "baby_husk"
+            "name": "baby_husk",
+            "description": "幼年尸壳（AI翻译，仅供参考）"
         },
         {
-            "name": "baby_piglin"
+            "name": "baby_piglin",
+            "description": "幼年猪灵（AI翻译，仅供参考）"
         },
         {
             "name": "baby_turtle",
             "description": "幼年海龟"
         },
         {
-            "name": "baby_undead"
+            "name": "baby_undead",
+            "description": "幼年亡灵生物（AI翻译，仅供参考）"
         },
         {
-            "name": "baby_zombie"
+            "name": "baby_zombie",
+            "description": "幼年僵尸（AI翻译，仅供参考）"
         },
         {
-            "name": "baby_zombie_pigman"
+            "name": "baby_zombie_pigman",
+            "description": "幼年僵尸猪灵（AI翻译，仅供参考）"
         },
         {
             "name": "bat",
@@ -97,7 +103,8 @@
             "description": "旋风人"
         },
         {
-            "name": "breeze_wind_charge_projectile"
+            "name": "breeze_wind_charge_projectile",
+            "description": "风弹（AI翻译，仅供参考）"
         },
         {
             "name": "butcher",
@@ -204,7 +211,8 @@
             "description": "火球"
         },
         {
-            "name": "fireworks_rocket"
+            "name": "fireworks_rocket",
+            "description": "烟花火箭（AI翻译，仅供参考）"
         },
         {
             "name": "fish",
@@ -215,7 +223,8 @@
             "description": "渔夫"
         },
         {
-            "name": "fishing_hook"
+            "name": "fishing_hook",
+            "description": "浮漂（AI翻译，仅供参考）"
         },
         {
             "name": "fletcher",
@@ -278,7 +287,8 @@
             "description": "尸壳"
         },
         {
-            "name": "husk_rider"
+            "name": "husk_rider",
+            "description": "尸壳骑乘者（AI翻译，仅供参考）"
         },
         {
             "name": "ice_ball",
@@ -541,7 +551,8 @@
             "description": "蝌蚪"
         },
         {
-            "name": "thrown_trident"
+            "name": "thrown_trident",
+            "description": "三叉戟（AI翻译，仅供参考）"
         },
         {
             "name": "tnt",
@@ -624,14 +635,16 @@
             "description": "凋灵之首"
         },
         {
-            "name": "wither_skull_dangerous"
+            "name": "wither_skull_dangerous",
+            "description": "蓝色凋灵之首（AI翻译，仅供参考）"
         },
         {
             "name": "wolf",
             "description": "狼"
         },
         {
-            "name": "xp_bottle"
+            "name": "xp_bottle",
+            "description": "附魔之瓶（AI翻译，仅供参考）"
         },
         {
             "name": "zoglin",
@@ -658,7 +671,8 @@
             "description": "僵尸猪灵"
         },
         {
-            "name": "zombie_rider"
+            "name": "zombie_rider",
+            "description": "僵尸骑乘者（AI翻译，仅供参考）"
         },
         {
             "name": "zombie_villager",

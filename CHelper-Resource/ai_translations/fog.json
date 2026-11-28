@@ -1,0 +1,10 @@
+{
+    "minecraft:fog_dappled_forest": "{{biome!minecraft:dappled_forest}}",
+    "minecraft:fog_dry": "干燥",
+    "minecraft:fog_humid": "潮湿",
+    "minecraft:fog_ice_caves": "{{biome!minecraft:ice_caves}}",
+    "minecraft:fog_lush_caves": "{{biome!minecraft:lush_caves}}",
+    "minecraft:fog_roofed_forest_mutated": "{{biome!minecraft:roofed_forest_mutated}}",
+    "minecraft:fog_semi_humid": "半湿润",
+    "minecraft:fog_sulfur_caves": "{{biome!minecraft:sulfur_caves}}"
+}

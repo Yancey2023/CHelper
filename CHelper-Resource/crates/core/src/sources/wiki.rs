@@ -436,6 +436,15 @@ fn parse_gamerule_descriptions(
 pub async fn fetch_particle_descriptions(http: &HttpCache) -> Result<IndexMap<String, String>> {
     let url = raw_url("基岩版粒子");
     let content = http.get_text(&url, TTL).await?;
+    parse_particle_descriptions(&content)
+}
+
+fn parse_particle_descriptions(content: &str) -> Result<IndexMap<String, String>> {
+    static ENVIRONMENT_NOTE_RE: OnceLock<Regex> = OnceLock::new();
+    let environment_note = cached_regex(
+        &ENVIRONMENT_NOTE_RE,
+        r"[\s。，；．.,;']*(该粒子只能在(?:水|空气)中生成和存在)[\s。．.']*$",
+    );
     let rows: Vec<&str> = content.split('\n').collect();
     let mut result = IndexMap::new();
     let mut row_index = 0usize;
@@ -452,21 +461,9 @@ pub async fn fetch_particle_descriptions(http: &HttpCache) -> Result<IndexMap<St
         let description: String = rows[row_index + 2].chars().skip(1).collect();
         let description = remove_reference(&description)?;
         let description = remove_tag(&description)?;
-        let mut description = remove_html(&description);
-        description = description
-            .replace(
-                "。''该粒子只能在空气中生成和存在。''",
-                "（该粒子只能在空气中生成和存在）",
-            )
-            .replace(
-                "。''该粒子只能在水中生成和存在。''",
-                "（该粒子只能在水中生成和存在）",
-            )
-            .replace(
-                "。该粒子只能在水中生成和存在。",
-                "（该粒子只能在水中生成和存在）",
-            );
-        result.insert(name, description);
+        let description = remove_html(&description);
+        let description = environment_note.replace(&description, "（${1}）");
+        result.insert(name, description.into_owned());
         row_index += 1;
     }
     Ok(result)
@@ -476,6 +473,40 @@ pub async fn fetch_particle_descriptions(http: &HttpCache) -> Result<IndexMap<St
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn particle_environment_notes_use_parentheses() {
+        let source = concat!(
+            "|-\n|splash\n|飞溅粒子。''该粒子只能在[[水]]中生成和存在''\n",
+            "|-\n|bubble\n|气泡粒子，该粒子只能在[[水]]中生成和存在\n",
+            "|-\n|ink\n|墨汁粒子（该粒子未被使用）{{info needed}}''，该粒子只能在[[水]]中生成和存在''\n",
+            "|-\n|rain\n|雨滴粒子。''该粒子只能在[[空气]]中生成和存在。''\n",
+            "|-\n|trail\n|轨迹粒子（该粒子只能在水中生成和存在）\n",
+            "|-\n|cloud\n|云雾粒子\n",
+        );
+        let particles = parse_particle_descriptions(source).unwrap();
+        assert_eq!(
+            particles["minecraft:splash"],
+            "飞溅粒子（该粒子只能在水中生成和存在）"
+        );
+        assert_eq!(
+            particles["minecraft:bubble"],
+            "气泡粒子（该粒子只能在水中生成和存在）"
+        );
+        assert_eq!(
+            particles["minecraft:ink"],
+            "墨汁粒子（该粒子未被使用）（该粒子只能在水中生成和存在）"
+        );
+        assert_eq!(
+            particles["minecraft:rain"],
+            "雨滴粒子（该粒子只能在空气中生成和存在）"
+        );
+        assert_eq!(
+            particles["minecraft:trail"],
+            "轨迹粒子（该粒子只能在水中生成和存在）"
+        );
+        assert_eq!(particles["minecraft:cloud"], "云雾粒子");
+    }
 
     #[test]
     fn gamerule_source_patches_are_scoped_and_reject_drift() {

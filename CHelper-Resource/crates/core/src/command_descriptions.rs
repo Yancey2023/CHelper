@@ -807,6 +807,75 @@ mod tests {
     use super::*;
 
     #[test]
+    fn versioned_edition_headings_do_not_leak_into_the_previous_argument() {
+        let source = concat!(
+            "管理状态效果。\n== 参数 ==\n",
+            "{{argument|targets|entity|player: target|CommandSelector<Actor>}}\n",
+            ": 指定目标。\n\n",
+            "{{el|je|short=1}}（[[Java版26.4|26.4]]前）：{{argument|effect|resource}}\n",
+            ": 指定旧版Java效果。\n\n",
+            "{{el|je|short=1}}（[[Java版26.4|26.4]]起）：{{argument|effect|resource_or_tag}}\n",
+            ": 指定新版Java效果。\n\n",
+            "{{el|be|short=1}}：{{argument|be=1|effect: Effect|Enum}}\n",
+            ": 指定给予或者需要移除的效果。\n",
+        );
+        let document = crate::wiki_extract::parse_document("effect", "wiki", source, 12).unwrap();
+        let mut resource = serde_json::json!({"node": {
+            "<player: target>": {"type": "TARGET_SELECTOR"},
+            "<effect: Effect>": {"type": "NORMAL_ID"}
+        }});
+        let report = enrich_command(&mut resource, &document, 12).unwrap();
+        assert!(report.missing_fields.is_empty());
+        assert_eq!(
+            resource["node"]["<player: target>"]["description"],
+            "指定目标。"
+        );
+        assert_eq!(
+            resource["node"]["<effect: Effect>"]["description"],
+            "指定给予或者需要移除的效果。"
+        );
+        let java: Vec<_> = document
+            .parameters
+            .iter()
+            .filter(|p| p.edition.as_deref() == Some("je"))
+            .collect();
+        assert_eq!(java.len(), 2);
+        assert_eq!(java[0].description, "指定旧版Java效果。");
+        assert_eq!(java[1].description, "指定新版Java效果。");
+    }
+
+    #[test]
+    fn documented_literal_keeps_its_purpose_separate_from_a_same_named_argument() {
+        let source = concat!(
+            "生成战利品。\n== 参数 ==\n",
+            "; 关键字 <code>entity</code>\n",
+            ": 替换实体的物品栏槽位。\n",
+            "{{argument|entity: target|entity|be=1}}\n",
+            ": 指定要替换物品的实体。\n",
+        );
+        let document = crate::wiki_extract::parse_document("loot", "wiki", source, 12).unwrap();
+        let mut resource = serde_json::json!({
+            "syntax": ["/loot replace entity <entity: target>"],
+            "node": {
+                "entity": {"type": "TEXT", "data": {"name": "entity", "description": ""}},
+                "<entity: target>": {"type": "TARGET_SELECTOR"}
+            }
+        });
+        let report = enrich_command(&mut resource, &document, 12).unwrap();
+        assert!(report.missing_fields.is_empty());
+        let nodes = &resource["node"];
+        assert_eq!(nodes["entity"]["description"], "替换实体的物品栏槽位。");
+        assert_eq!(
+            nodes["entity"]["data"]["description"],
+            "替换实体的物品栏槽位。"
+        );
+        assert_eq!(
+            nodes["<entity: target>"]["description"],
+            "指定要替换物品的实体。"
+        );
+    }
+
+    #[test]
     fn unit_annotations_cannot_be_published_as_plain_integers() {
         let document =
             crate::wiki_extract::parse_document("demo", "wiki", "用途。\n==参数==\n", 12).unwrap();

@@ -109,6 +109,12 @@
             "new": "指定常加载区域内要选择的坐标。",
             "expected_matches": 1,
             "reason": "精简position用途，删除对remove、preload等子命令的罗列，保留其选择区域内坐标的职责。"
+        },
+        {
+            "old": "== 参数 ==",
+            "new": "== 参数 ==\n; 关键字 <code>preload</code>\n: 查询或设置常加载区域是否预加载。brief: 预加载设置",
+            "expected_matches": 1,
+            "reason": "根据同页语法说明，单独说明关键字的动作，同名参数继续描述取值。"
         }
     ]
 }

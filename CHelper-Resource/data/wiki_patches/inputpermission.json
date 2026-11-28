@@ -25,10 +25,10 @@
             "old": "在<code>query</code>语法中，指定状态后，仅当当前权限状态与所指定状态一致时命令才执行成功。"
         },
         {
-            "old": ":指定权限的状态。",
-            "new": ":指定权限状态；query时用于筛选结果。brief: 权限的状态",
+            "old": "{{argument|state: state|enum|be=1}}\n:指定权限的状态。\n:必须为以下其中之一：\n:* {{cd|enabled}} — 启用\n:* {{cd|disabled}} — 禁用",
+            "new": "=== query ===\n{{argument|state: state|enum|be=1}}\n:按指定权限状态筛选查询结果。brief: 权限的状态\n:必须为以下其中之一：\n:* {{cd|enabled}} — 启用\n:* {{cd|disabled}} — 禁用\n\n=== set ===\n{{argument|state: state|enum|be=1}}\n:指定要设置的权限状态。brief: 权限的状态\n:必须为以下其中之一：\n:* {{cd|enabled}} — 启用\n:* {{cd|disabled}} — 禁用",
             "expected_matches": 1,
-            "reason": "精简state参数说明，保留query分支用于筛选权限状态的职责。"
+            "reason": "按语法给query的可选state和set的必选state分别说明用途，两者均使用原有启用和禁用选项。"
         }
     ]
 }

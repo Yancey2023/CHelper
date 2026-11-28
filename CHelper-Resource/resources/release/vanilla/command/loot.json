@@ -145,10 +145,10 @@
         },
         "entity": {
             "type": "TEXT",
-            "description": "kill时指定被模拟杀死的实体； replace entity时指定要修改物品栏的实体",
+            "description": "从指定槽位起按序替换实体物品栏槽位",
             "data": {
                 "name": "entity",
-                "description": "kill时指定被模拟杀死的实体； replace entity时指定要修改物品栏的实体"
+                "description": "从指定槽位起按序替换实体物品栏槽位"
             }
         },
         "<slotType: EntityEquipmentSlot>": {

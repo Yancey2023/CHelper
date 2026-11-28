@@ -2,6 +2,7 @@
 
 use crate::cache::{HttpCache, RepoSource};
 use crate::chelper::{write_resource_pack, ChelperInput};
+use crate::command_doc::WikiCommandDocument;
 use crate::command_documentation::{
     enrich_option_catalog, export_documented_commands, extract_command_docs, require_complete,
 };
@@ -10,6 +11,7 @@ use crate::command_patch::{
 };
 use crate::command_wiki::{archive_command_pages, CommandWikiReport};
 use crate::config::Config;
+use crate::output_stage::OutputStage;
 use crate::resource_definitions::ResourceDefinitions;
 use crate::resource_text::normalize_exported_descriptions;
 use crate::sources::bedrock_lang::fetch_bedrock_lang;
@@ -21,13 +23,15 @@ use crate::sources::wiki::{
 };
 use crate::suggestion_media;
 use crate::support;
-use crate::translate::{st_priority, CategoryLevels, DataDrivenContext, ResultMaps, Translator};
+use crate::translate::{
+    st_priority, AiTranslationCoverage, CategoryLevels, DataDrivenContext, ResultMaps, Translator,
+};
 use crate::{jfmt::to_string_pretty4, manifest::write_manifest, write_crlf};
 use anyhow::{bail, Context, Result};
 use indexmap::IndexMap;
 use serde_json::Value;
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 #[derive(Debug, serde::Serialize)]
@@ -55,6 +59,7 @@ pub struct GenerateReport {
     pub documented_commands: usize,
     pub patched_wiki_pages: usize,
     pub documentation_warnings: usize,
+    pub superseded_ai_translations: BTreeMap<PathBuf, Vec<String>>,
 }
 
 /// 支持的版本：release / beta 用 master 的对应数据目录；netease 用 netease 源的 version/release。
@@ -83,7 +88,7 @@ pub async fn generate(cfg: &Config, editions: &[String], refresh: bool) -> Resul
             );
         }
     }
-    let stage = crate::output_stage::OutputStage::new(&cfg.output_dir)?;
+    let stage = OutputStage::new(&cfg.output_dir)?;
     let project = cfg.project_root.canonicalize()?;
     let resources = project
         .join("resources")
@@ -102,17 +107,84 @@ pub async fn generate(cfg: &Config, editions: &[String], refresh: bool) -> Resul
     stage.preserve_unselected(editions)?;
     let mut staged_cfg = cfg.clone();
     staged_cfg.output_dir = stage.path().to_path_buf();
-    let report = generate_staged(&staged_cfg, editions, refresh, &static_definitions).await?;
-    for ((edition, branch), definitions) in &static_definitions {
-        definitions.write_to(
-            &cfg.project_root
-                .join("resources")
-                .join(edition)
-                .join(branch),
-        )?;
+    let mut ai_coverage = AiTranslationCoverage::new();
+    let mut report = generate_staged(
+        &staged_cfg,
+        editions,
+        refresh,
+        &static_definitions,
+        &mut ai_coverage,
+    )
+    .await?;
+    if ["release", "beta", "netease"]
+        .into_iter()
+        .all(|required| editions.iter().any(|edition| edition == required))
+    {
+        stage.write_inventory()?;
+        for ((file, id), covered) in ai_coverage {
+            if covered {
+                report
+                    .superseded_ai_translations
+                    .entry(file)
+                    .or_default()
+                    .push(id);
+            }
+        }
     }
     stage.publish()?;
+    for (file, ids) in &report.superseded_ai_translations {
+        tracing::warn!(
+            "{} 中的 AI 候选译文已由上游或已复核译文覆盖，可在复核后删除对应 ID: {}",
+            file.display(),
+            ids.join(", ")
+        );
+    }
+    report.warnings += report.superseded_ai_translations.len();
     Ok(report)
+}
+
+/// Publish the complete generated resource tree after review.
+pub fn sync_snapshot(project_root: &Path, source: &Path) -> Result<()> {
+    let source = source
+        .canonicalize()
+        .with_context(|| format!("找不到生成资源目录: {}", source.display()))?;
+    let snapshot = project_root.canonicalize()?.join("resources");
+    if source.starts_with(&snapshot) || snapshot.starts_with(&source) {
+        bail!("生成资源目录与内置快照目录不能重叠: {}", source.display());
+    }
+
+    let stage = OutputStage::new(&snapshot)?;
+    stage.copy_snapshot(&source)?;
+    for edition in ["release", "beta", "netease"] {
+        for branch in ["vanilla", "experiment"] {
+            let pack = stage.path().join(edition).join(branch);
+            let manifest_path = pack.join("manifest.json");
+            let manifest: Value = serde_json::from_slice(
+                &std::fs::read(&manifest_path)
+                    .with_context(|| format!("缺少 {edition}/{branch} 生成清单"))?,
+            )
+            .with_context(|| format!("{edition}/{branch} 生成清单无效"))?;
+            if manifest["versionType"].as_str() != Some(edition)
+                || manifest["branch"].as_str() != Some(branch)
+                || !manifest["version"].as_str().is_some_and(|v| !v.is_empty())
+            {
+                bail!("{edition}/{branch} 的生成清单与资源目录不匹配");
+            }
+            for file in [
+                "id/block.json",
+                "command/execute.json",
+                "suggestion_media.json",
+            ] {
+                if !pack.join(file).is_file() {
+                    bail!("缺少生成资源 {edition}/{branch}/{file}");
+                }
+            }
+        }
+    }
+    if !stage.path().join("old2new/blockFixData.json").is_file() {
+        bail!("缺少生成资源 old2new/blockFixData.json");
+    }
+    stage.publish()
 }
 
 async fn generate_staged(
@@ -120,6 +192,7 @@ async fn generate_staged(
     editions: &[String],
     refresh: bool,
     static_definitions: &BTreeMap<(String, String), ResourceDefinitions>,
+    ai_coverage: &mut AiTranslationCoverage,
 ) -> Result<GenerateReport> {
     let http = Arc::new(HttpCache::new(&cfg.cache_dir)?);
     let mut report = GenerateReport::default();
@@ -177,6 +250,11 @@ async fn generate_staged(
         cfg.command_wiki_dir.join("gamemode/extracted.json"),
     )?)?;
     let game_mode_sources = enrich_option_catalog(&mut game_mode, &gamemode_document, "gameMode")?;
+    let camera_path = cfg.command_wiki_dir.join("camera/extracted.json");
+    let camera_source = std::fs::read(&camera_path)
+        .with_context(|| format!("读取 /camera Wiki 文档失败: {}", camera_path.display()))?;
+    let camera_document = serde_json::from_slice(&camera_source)
+        .with_context(|| format!("解析 /camera Wiki 文档失败: {}", camera_path.display()))?;
     std::fs::create_dir_all(cfg.command_docs_dir.join("catalogs"))?;
     std::fs::write(
         cfg.command_docs_dir.join("catalogs/gameMode.sources.json"),
@@ -243,7 +321,11 @@ async fn generate_staged(
             tracing::info!("[{edition}/{branch}] 加载枚举并匹配翻译…");
             let enums = Enums::load(&snapshot, version_dir, branch)
                 .with_context(|| format!("[{edition}/{branch}] 加载枚举失败"))?;
-            let (result_maps, warnings) = match_branches(
+            let BranchTranslations {
+                result_maps,
+                warnings,
+                ai_coverage: branch_coverage,
+            } = match_branches(
                 cfg,
                 edition,
                 branch,
@@ -254,7 +336,9 @@ async fn generate_staged(
                 &java_lang,
                 &bedrock_lang,
                 &gamerule_wiki,
+                &camera_document,
             )?;
+            merge_ai_coverage(ai_coverage, branch_coverage);
             for w in &warnings {
                 tracing::debug!("[{edition}/{branch}] {w}");
             }
@@ -355,6 +439,15 @@ async fn generate_staged(
     Ok(report)
 }
 
+fn merge_ai_coverage(coverage: &mut AiTranslationCoverage, branch: AiTranslationCoverage) {
+    for (candidate, covered) in branch {
+        coverage
+            .entry(candidate)
+            .and_modify(|all_covered| *all_covered &= covered)
+            .or_insert(covered);
+    }
+}
+
 /// Write one JSON ID array per category and remove stale/empty category files.
 fn write_untranslated_ids(
     root: &Path,
@@ -421,6 +514,12 @@ fn write_untranslated_ids(
     Ok((missing_total, partial_categories, warnings))
 }
 
+struct BranchTranslations {
+    result_maps: ResultMaps,
+    warnings: Vec<String>,
+    ai_coverage: AiTranslationCoverage,
+}
+
 #[allow(clippy::too_many_arguments)]
 fn match_branches(
     cfg: &Config,
@@ -433,7 +532,8 @@ fn match_branches(
     java_lang: &JavaLang,
     bedrock_lang: &IndexMap<String, String>,
     gamerule_wiki: &IndexMap<String, String>,
-) -> Result<(ResultMaps, Vec<String>)> {
+    camera_document: &WikiCommandDocument,
+) -> Result<BranchTranslations> {
     let je_map = java_lang.zh_cn.as_object().cloned().unwrap_or_default();
     let be_map: serde_json::Map<String, Value> = bedrock_lang
         .iter()
@@ -500,7 +600,7 @@ fn match_branches(
         enums,
         MergeMode::Prefix,
     );
-    // effect / enchant / fog
+    // effect / enchant
     let levels = build_levels(cfg, snapshot, "effect", None)?;
     run(
         &mut translator,
@@ -518,15 +618,6 @@ fn match_branches(
         enums.array("enchantments"),
         &levels,
         st_priority::ENCHANT,
-    );
-    let levels = build_levels(cfg, snapshot, "fog", None)?;
-    run(
-        &mut translator,
-        st,
-        "fog",
-        enums.array("fogs"),
-        &levels,
-        st_priority::BIOME,
     );
     // location（原始数组去 minecraft: 前缀，结果表恢复原始键序）
     let levels = build_levels(cfg, snapshot, "location", None)?;
@@ -568,6 +659,16 @@ fn match_branches(
         );
         postprocess_namespace_merge(&mut translator, "biome", "biomes", enums, MergeMode::Strip);
     }
+    // fog 的说明可以引用已匹配的生物群系译名。
+    let levels = build_levels(cfg, snapshot, "fog", None)?;
+    run(
+        &mut translator,
+        st,
+        "fog",
+        enums.array("fogs"),
+        &levels,
+        st_priority::BIOME,
+    );
     // 实体相关（package 数据派生）
     let levels = build_levels(cfg, snapshot, "entity_event", None)?;
     run(
@@ -698,26 +799,28 @@ fn match_branches(
     }
     // cameraPreset / cameraEasing
     if support::camera_command(core_version, branch) {
-        let levels = build_levels(cfg, snapshot, "camera_preset", None)?;
-        let presets: Vec<String> = enums
-            .array("cameraPresets")
-            .into_iter()
-            .filter(|e| !e.starts_with("example:"))
-            .collect();
-        run(
-            &mut translator,
-            st,
-            "cameraPreset",
-            presets,
-            &levels,
-            st_priority::FULL,
-        );
+        let presets = crate::wiki_catalog::camera_preset_descriptions(
+            camera_document,
+            enums.array("cameraPresets"),
+        )
+        .with_context(|| format!("[{edition}/{branch}] 读取相机预设 Wiki 说明失败"))?;
+        translator.results.insert("cameraPreset".into(), presets);
         let levels = build_levels(cfg, snapshot, "camera_easing", None)?;
+        let mut easings = enums.array("cameraEasings");
+        if edition == "netease" {
+            // 缺少说明的扩展曲线也使用已复核的缓动译文。
+            let extras = cfg.netease_extra_dir.join(branch).join("cameraEasing.json");
+            for (id, description) in optional_object(&extras)?.into_iter().flatten() {
+                if description.as_str() == Some("") && !easings.contains(&id) {
+                    easings.push(id);
+                }
+            }
+        }
         run(
             &mut translator,
             st,
             "cameraEasing",
-            enums.array("cameraEasings"),
+            easings,
             &levels,
             st_priority::FULL,
         );
@@ -798,7 +901,11 @@ fn match_branches(
     }
 
     let warnings = translator.take_warnings();
-    Ok((translator.results, warnings))
+    Ok(BranchTranslations {
+        result_maps: translator.results,
+        warnings,
+        ai_coverage: translator.ai_coverage,
+    })
 }
 
 /// postProcessor 的回退查找方向（复刻 generate.js 中两类 postProcessor）。
@@ -912,16 +1019,18 @@ fn build_levels(
     category_file: &str,
     wiki: Option<&IndexMap<String, String>>,
 ) -> Result<CategoryLevels> {
+    let ai_file = cfg
+        .ai_translations_dir
+        .join(format!("{category_file}.json"));
+    let ai = optional_object(&ai_file)?;
     Ok(CategoryLevels {
         human: optional_object(&cfg.translations_dir.join(format!("{category_file}.json")))?,
         wiki: wiki.cloned(),
         caidlist: optional_object(
             &Path::new(snapshot.root()).join(format!("translation/{category_file}.json")),
         )?,
-        ai: optional_object(
-            &cfg.ai_translations_dir
-                .join(format!("{category_file}.json")),
-        )?,
+        ai_file: ai.as_ref().map(|_| ai_file),
+        ai,
     })
 }
 
@@ -940,4 +1049,27 @@ fn load_jsonc_file(path: &Path) -> Result<Value> {
     let text =
         std::fs::read_to_string(path).with_context(|| format!("读取失败: {}", path.display()))?;
     crate::parse_jsonc(&text).with_context(|| format!("解析失败: {}", path.display()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ai_cleanup_candidate_must_be_covered_wherever_it_is_matched() {
+        let file = PathBuf::from("ai_translations/sound.json");
+        let shared = (file.clone(), "shared".to_owned());
+        let preview_only = (file, "preview_only".to_owned());
+        let mut coverage = AiTranslationCoverage::new();
+        merge_ai_coverage(
+            &mut coverage,
+            BTreeMap::from([(shared.clone(), true), (preview_only.clone(), true)]),
+        );
+        merge_ai_coverage(&mut coverage, BTreeMap::from([(shared.clone(), false)]));
+        merge_ai_coverage(&mut coverage, BTreeMap::from([(shared.clone(), true)]));
+        assert_eq!(
+            coverage,
+            BTreeMap::from([(shared, false), (preview_only, true)])
+        );
+    }
 }

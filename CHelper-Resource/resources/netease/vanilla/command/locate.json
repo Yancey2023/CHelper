@@ -5,15 +5,15 @@
     "description": "定位最近的结构、生物群系，支持时也可定位兴趣点",
     "syntax": [
         "/locate biome <biome: Biome>",
-        "/locate structure <structure: Structure> [useNewChunksOnly: Boolean]"
+        "/locate structure <structure: string> [useNewChunksOnly: Boolean]"
     ],
     "node": {
         "biome": {
             "type": "TEXT",
-            "description": "指定要定位的生物群系ID",
+            "description": "定位最近的指定生物群系",
             "data": {
                 "name": "biome",
-                "description": "指定要定位的生物群系ID"
+                "description": "定位最近的指定生物群系"
             }
         },
         "<biome: Biome>": {
@@ -25,13 +25,13 @@
         },
         "structure": {
             "type": "TEXT",
-            "description": "指定要定位的结构ID",
+            "description": "定位最近的指定结构",
             "data": {
                 "name": "structure",
-                "description": "指定要定位的结构ID"
+                "description": "定位最近的指定结构"
             }
         },
-        "<structure: Structure>": {
+        "<structure: string>": {
             "type": "NORMAL_ID",
             "brief": "结构ID",
             "description": "指定要定位的结构ID",

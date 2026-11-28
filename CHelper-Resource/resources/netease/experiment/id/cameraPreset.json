@@ -3,6 +3,10 @@
     "type": "normal",
     "content": [
         {
+            "name": "minecraft:control_scheme_camera",
+            "description": "控制方案相机"
+        },
+        {
             "name": "minecraft:first_person",
             "description": "第一人称视角"
         },

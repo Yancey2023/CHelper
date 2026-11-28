@@ -1,11 +1,11 @@
 {
     "name": "[内置] 测试版实验性玩法",
     "description": "CHelper内置资源包",
-    "version": "1.26.70.20",
+    "version": "1.26.70.26",
     "versionType": "beta",
     "branch": "experiment",
     "author": "Yancey",
-    "packId": "BasicPack-1.26.70.20-experiment",
+    "packId": "BasicPack-1.26.70.26-experiment",
     "versionCode": 1,
     "isBasicPack": true,
     "isDefault": true

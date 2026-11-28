@@ -135,8 +135,8 @@ impl Default for Config {
             netease: Source {
                 repo: "XeroAlpha/caidlist".into(),
                 ref_: String::new(),
-                // master 历史上 release 数据停留在 1.21.50.07（对应网易 1.21.50.07）的最后一个提交
-                commit: Some("5c780d1d048779067e5dc60b8a3345ad578baf9e".into()),
+                // 基岩版 26.52 的 release 数据（1.26.52.3）。
+                commit: Some("f719874fcee61f6f0286de0c7f8b862c0d423a0e".into()),
             },
             bedrock_lang: BedrockLangConfig::default(),
             java_manifest_url: "https://piston-meta.mojang.com/mc/game/version_manifest.json"

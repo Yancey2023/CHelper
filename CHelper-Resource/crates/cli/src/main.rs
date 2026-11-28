@@ -39,6 +39,12 @@ enum Command {
         #[arg(long)]
         output_dir: Option<PathBuf>,
     },
+    /// 将复核后的生成资源同步到内置快照
+    SyncSnapshot {
+        /// 生成资源目录，默认使用配置中的输出目录
+        #[arg(long)]
+        source: Option<PathBuf>,
+    },
     /// 从中文 Wiki 自动刷新内置资源包中的补全媒体网址
     RefreshSuggestionMedia {
         /// 版本列表（release / beta / netease，缺省为全部）
@@ -119,6 +125,13 @@ async fn main() -> Result<()> {
             };
             let report = pipeline::generate(&cfg, &editions, refresh).await?;
             println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Command::SyncSnapshot { source } => {
+            let source = source
+                .map(|path| project_root.join(path))
+                .unwrap_or(cfg.output_dir);
+            pipeline::sync_snapshot(&project_root, &source)?;
+            println!("已将 {} 同步到内置资源快照", source.display());
         }
         Command::RefreshSuggestionMedia { editions, refresh } => {
             let editions = if editions.is_empty() {

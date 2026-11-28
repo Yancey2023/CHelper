@@ -7,6 +7,10 @@
             "description": "第一人称视角"
         },
         {
+            "name": "minecraft:fixed_boom",
+            "description": "固定镜头视角的轨道相机"
+        },
+        {
             "name": "minecraft:follow_orbit",
             "description": "轨道相机"
         },

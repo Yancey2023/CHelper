@@ -130,6 +130,12 @@
             "new": "",
             "expected_matches": 1,
             "reason": "删除count参数的具体槽位处理步骤，保留连续槽位数量用途。"
+        },
+        {
+            "old": "== 参数 ==",
+            "new": "== 参数 ==\n; 关键字 <code>entity</code>\n: 从指定槽位起按序替换实体物品栏槽位。brief: 替换实体槽位",
+            "expected_matches": 1,
+            "reason": "根据同页语法说明，单独说明关键字的动作，同名参数继续描述取值。"
         }
     ]
 }

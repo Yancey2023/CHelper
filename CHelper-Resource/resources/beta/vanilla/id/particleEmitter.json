@@ -256,7 +256,7 @@
         },
         {
             "name": "minecraft:falling_dust",
-            "description": "下落尘埃粒子（该粒子未被使用）"
+            "description": "下落的尘埃粒子（该粒子未被使用）"
         },
         {
             "name": "minecraft:falling_dust_concrete_powder_particle",

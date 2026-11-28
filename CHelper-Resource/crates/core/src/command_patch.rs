@@ -32,8 +32,7 @@ pub fn write_old2new_resources(source: &Path, output: &Path) -> Result<usize> {
     copy_reviewed_directory(&source.join("old2new"), &output.join("old2new"))
 }
 
-/// The pinned international 1.21.50 snapshot does not describe China's existing place extensions.
-/// Keep their reviewed catalogs rather than inventing IDs or removing the command's capabilities.
+/// Preserve China's reviewed place catalogs when using an older international snapshot.
 pub fn write_netease_extension_ids(source: &Path, output: &Path) -> Result<usize> {
     let mut files = 0;
     for category in ["feature", "featureRule"] {

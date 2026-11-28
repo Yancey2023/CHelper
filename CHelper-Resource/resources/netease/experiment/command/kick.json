@@ -8,10 +8,12 @@
     ],
     "node": {
         "<name: target>": {
-            "type": "STRING",
+            "type": "TARGET_SELECTOR",
             "description": "指定要踢出的玩家",
-            "canContainSpace": true,
-            "ignoreLater": false,
+            "isOnlyOne": false,
+            "isMustPlayer": true,
+            "isMustNPC": false,
+            "isWildcard": false,
             "brief": "要踢出的玩家"
         },
         "[reason: message]": {

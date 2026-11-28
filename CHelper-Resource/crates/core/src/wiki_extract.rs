@@ -567,6 +567,13 @@ fn extract_parameters(
     max_brief_chars: usize,
     warnings: &mut Vec<String>,
 ) -> Vec<WikiParameter> {
+    static VERSIONED_EDITION_HEADING: OnceLock<Regex> = OnceLock::new();
+    let versioned_edition_heading = VERSIONED_EDITION_HEADING.get_or_init(|| {
+        Regex::new(
+            r"^(?:Java版|基岩版|Bedrock版)?\s*[（(]\s*(?:版本\s*)?[vV]?\d+(?:\.\d+)+[^。！？，；（）()]*[）)]$",
+        )
+        .unwrap()
+    });
     let (region_start, region_end) = command_region(lines, command).unwrap_or((0, lines.len()));
     let Some((start, section_level)) =
         find_section_heading(lines, region_start, region_end, "参数")
@@ -657,11 +664,15 @@ fn extract_parameters(
         }
 
         let mut arguments = find_named_template_spans(trimmed, "argument");
+        let mut heading_edition = None;
         if let Some((_, start)) = arguments.first() {
-            let prefix = render_wikitext(strip_leading_colons(&trimmed[..*start]));
+            let markup = strip_leading_colons(&trimmed[..*start]);
+            let prefix = render_wikitext(markup);
             let prefix = prefix.trim_matches([';', ':', '：', ' ']);
-            let heading_prefix =
-                prefix.is_empty() || matches!(prefix, "Java版" | "基岩版" | "Bedrock版");
+            heading_edition = latest_edition_marker(markup).or_else(|| edition_label(prefix));
+            let heading_prefix = prefix.is_empty()
+                || matches!(prefix, "Java版" | "基岩版" | "Bedrock版")
+                || (heading_edition.is_some() && versioned_edition_heading.is_match(prefix));
             if leading_colons(trimmed) > 1 || !heading_prefix {
                 // Argument references in prose are markup, not new definitions.
                 arguments.clear();
@@ -673,6 +684,7 @@ fn extract_parameters(
                 .map(|(template, start)| {
                     argument_template_edition(template)
                         .or_else(|| latest_edition_marker(&trimmed[..*start]))
+                        .or_else(|| heading_edition.clone())
                         .or_else(|| section_edition.clone())
                 })
                 .collect();
@@ -702,10 +714,7 @@ fn extract_parameters(
                     finalize_parameter(parameter, command, max_brief_chars, warnings, &mut output);
                 }
             }
-            for (template, template_start) in arguments {
-                let edition = argument_template_edition(&template)
-                    .or_else(|| latest_edition_marker(&trimmed[..template_start]))
-                    .or_else(|| section_edition.clone());
+            for ((template, _), edition) in arguments.into_iter().zip(editions) {
                 let parameter_index = current
                     .iter()
                     .position(|parameter| parameter.edition == edition);

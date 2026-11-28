@@ -397,6 +397,12 @@
             "new": ":* <code>%=</code> — 将目标分数除以来源分数并取余。",
             "expected_matches": 1,
             "reason": "精简operation取余枚举用途，保留求余动作，删除同义词和版本符号细节。"
+        },
+        {
+            "old": "== 参数 ==",
+            "new": "== 参数 ==\n; 关键字 <code>operation</code>\n: 对目标分数和来源分数执行指定操作。brief: 分数运算",
+            "expected_matches": 1,
+            "reason": "根据同页语法说明，单独说明关键字的动作，同名参数继续描述取值。"
         }
     ]
 }

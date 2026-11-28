@@ -2491,6 +2491,70 @@
                 "description": "方解石"
             },
             {
+                "name": "calcite_pillar",
+                "description": "方解石柱",
+                "properties": [
+                    {
+                        "name": "pillar_axis",
+                        "defaultValue": "y"
+                    }
+                ]
+            },
+            {
+                "name": "calcite_slab",
+                "description": "方解石台阶",
+                "properties": [
+                    {
+                        "name": "minecraft:vertical_half",
+                        "defaultValue": "bottom"
+                    }
+                ]
+            },
+            {
+                "name": "calcite_stairs",
+                "description": "方解石楼梯",
+                "properties": [
+                    {
+                        "name": "minecraft:corner",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "upside_down_bit",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "weirdo_direction",
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            {
+                "name": "calcite_wall",
+                "description": "方解石墙",
+                "properties": [
+                    {
+                        "name": "wall_connection_type_east",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_north",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_south",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_west",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_post_bit",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            {
                 "name": "calibrated_sculk_sensor",
                 "description": "校频幽匿感测体",
                 "properties": [
@@ -2974,6 +3038,10 @@
                 "description": "雕纹下界砖块"
             },
             {
+                "name": "chiseled_packed_ice",
+                "description": "雕纹浮冰"
+            },
+            {
                 "name": "chiseled_polished_blackstone",
                 "description": "雕纹磨制黑石"
             },
@@ -3023,6 +3091,10 @@
                         ]
                     }
                 ]
+            },
+            {
+                "name": "chiseled_soulshale",
+                "description": "雕纹灵魂页岩"
             },
             {
                 "name": "chiseled_stone_bricks",
@@ -10447,6 +10519,64 @@
                 "description": "浮冰"
             },
             {
+                "name": "packed_ice_brick_slab",
+                "description": "浮冰砖台阶",
+                "properties": [
+                    {
+                        "name": "minecraft:vertical_half",
+                        "defaultValue": "bottom"
+                    }
+                ]
+            },
+            {
+                "name": "packed_ice_brick_stairs",
+                "description": "浮冰砖楼梯",
+                "properties": [
+                    {
+                        "name": "minecraft:corner",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "upside_down_bit",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "weirdo_direction",
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            {
+                "name": "packed_ice_brick_wall",
+                "description": "浮冰砖墙",
+                "properties": [
+                    {
+                        "name": "wall_connection_type_east",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_north",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_south",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_west",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_post_bit",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            {
+                "name": "packed_ice_bricks",
+                "description": "浮冰砖"
+            },
+            {
                 "name": "packed_mud",
                 "description": "泥坯"
             },
@@ -11376,6 +11506,122 @@
             {
                 "name": "polished_blackstone_wall",
                 "description": "磨制黑石墙",
+                "properties": [
+                    {
+                        "name": "wall_connection_type_east",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_north",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_south",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_west",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_post_bit",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            {
+                "name": "polished_calcite",
+                "description": "磨制方解石"
+            },
+            {
+                "name": "polished_calcite_brick_slab",
+                "description": "磨制方解石砖台阶",
+                "properties": [
+                    {
+                        "name": "minecraft:vertical_half",
+                        "defaultValue": "bottom"
+                    }
+                ]
+            },
+            {
+                "name": "polished_calcite_brick_stairs",
+                "description": "磨制方解石砖楼梯",
+                "properties": [
+                    {
+                        "name": "minecraft:corner",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "upside_down_bit",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "weirdo_direction",
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            {
+                "name": "polished_calcite_brick_wall",
+                "description": "磨制方解石砖墙",
+                "properties": [
+                    {
+                        "name": "wall_connection_type_east",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_north",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_south",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_west",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_post_bit",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            {
+                "name": "polished_calcite_bricks",
+                "description": "磨制方解石砖"
+            },
+            {
+                "name": "polished_calcite_slab",
+                "description": "磨制方解石台阶",
+                "properties": [
+                    {
+                        "name": "minecraft:vertical_half",
+                        "defaultValue": "bottom"
+                    }
+                ]
+            },
+            {
+                "name": "polished_calcite_stairs",
+                "description": "磨制方解石楼梯",
+                "properties": [
+                    {
+                        "name": "minecraft:corner",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "upside_down_bit",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "weirdo_direction",
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            {
+                "name": "polished_calcite_wall",
+                "description": "磨制方解石墙",
                 "properties": [
                     {
                         "name": "wall_connection_type_east",
@@ -14069,6 +14315,64 @@
             {
                 "name": "snow",
                 "description": "雪块"
+            },
+            {
+                "name": "snow_brick_slab",
+                "description": "雪砖台阶",
+                "properties": [
+                    {
+                        "name": "minecraft:vertical_half",
+                        "defaultValue": "bottom"
+                    }
+                ]
+            },
+            {
+                "name": "snow_brick_stairs",
+                "description": "雪砖楼梯",
+                "properties": [
+                    {
+                        "name": "minecraft:corner",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "upside_down_bit",
+                        "defaultValue": false
+                    },
+                    {
+                        "name": "weirdo_direction",
+                        "defaultValue": 0
+                    }
+                ]
+            },
+            {
+                "name": "snow_brick_wall",
+                "description": "雪砖墙",
+                "properties": [
+                    {
+                        "name": "wall_connection_type_east",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_north",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_south",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_connection_type_west",
+                        "defaultValue": "none"
+                    },
+                    {
+                        "name": "wall_post_bit",
+                        "defaultValue": false
+                    }
+                ]
+            },
+            {
+                "name": "snow_bricks",
+                "description": "雪砖"
             },
             {
                 "name": "snow_layer",
@@ -17651,60 +17955,6 @@
         ],
         "blockPropertyDescriptions": {
             "common": [
-                {
-                    "propertyName": "age",
-                    "description": "积累随机刻数",
-                    "values": [
-                        {
-                            "valueName": 0
-                        },
-                        {
-                            "valueName": 1
-                        },
-                        {
-                            "valueName": 2
-                        },
-                        {
-                            "valueName": 3
-                        },
-                        {
-                            "valueName": 4
-                        },
-                        {
-                            "valueName": 5
-                        },
-                        {
-                            "valueName": 6
-                        },
-                        {
-                            "valueName": 7
-                        },
-                        {
-                            "valueName": 8
-                        },
-                        {
-                            "valueName": 9
-                        },
-                        {
-                            "valueName": 10
-                        },
-                        {
-                            "valueName": 11
-                        },
-                        {
-                            "valueName": 12
-                        },
-                        {
-                            "valueName": 13
-                        },
-                        {
-                            "valueName": 14
-                        },
-                        {
-                            "valueName": 15
-                        }
-                    ]
-                },
                 {
                     "propertyName": "age_bit",
                     "values": [
@@ -22781,6 +23031,68 @@
                 },
                 {
                     "blocks": [
+                        "cactus",
+                        "sugar_cane"
+                    ],
+                    "properties": [
+                        {
+                            "propertyName": "age",
+                            "description": "积累随机刻数",
+                            "values": [
+                                {
+                                    "valueName": 0
+                                },
+                                {
+                                    "valueName": 1
+                                },
+                                {
+                                    "valueName": 2
+                                },
+                                {
+                                    "valueName": 3
+                                },
+                                {
+                                    "valueName": 4
+                                },
+                                {
+                                    "valueName": 5
+                                },
+                                {
+                                    "valueName": 6
+                                },
+                                {
+                                    "valueName": 7
+                                },
+                                {
+                                    "valueName": 8
+                                },
+                                {
+                                    "valueName": 9
+                                },
+                                {
+                                    "valueName": 10
+                                },
+                                {
+                                    "valueName": 11
+                                },
+                                {
+                                    "valueName": 12
+                                },
+                                {
+                                    "valueName": 13
+                                },
+                                {
+                                    "valueName": 14
+                                },
+                                {
+                                    "valueName": 15
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "blocks": [
                         "soul_fire"
                     ],
                     "properties": [
@@ -23514,6 +23826,66 @@
                                 {
                                     "valueName": true,
                                     "description": "浮空，具有底部"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "blocks": [
+                        "reeds"
+                    ],
+                    "properties": [
+                        {
+                            "propertyName": "age",
+                            "values": [
+                                {
+                                    "valueName": 0
+                                },
+                                {
+                                    "valueName": 1
+                                },
+                                {
+                                    "valueName": 2
+                                },
+                                {
+                                    "valueName": 3
+                                },
+                                {
+                                    "valueName": 4
+                                },
+                                {
+                                    "valueName": 5
+                                },
+                                {
+                                    "valueName": 6
+                                },
+                                {
+                                    "valueName": 7
+                                },
+                                {
+                                    "valueName": 8
+                                },
+                                {
+                                    "valueName": 9
+                                },
+                                {
+                                    "valueName": 10
+                                },
+                                {
+                                    "valueName": 11
+                                },
+                                {
+                                    "valueName": 12
+                                },
+                                {
+                                    "valueName": 13
+                                },
+                                {
+                                    "valueName": 14
+                                },
+                                {
+                                    "valueName": 15
                                 }
                             ]
                         }

@@ -9,7 +9,7 @@
             "reason": "中文《命令/gametest》原文对tag参数称其为测试名称，与中文《基岩版26.70.21》中SetA/SetB标签筛选示例及《游戏测试》基岩版GameTest框架用标签分类的语境不符；将共享tag节点用途更正为筛选标签，仍保留所有旧语法消费。"
         },
         {
-            "old": ": <code>gametest runset [tag: string] [rotationSteps: int]</code>\n:: 创建和执行所有测试。",
+            "old": ": <code>gametest runset [tag: string] [rotationSteps: int]</code>{{until|BE 26.70}}\n: <code>gametest runset <tag list (optional flags 'withoutTags' and 'rotationSteps'): message></code>{{upcoming|BE 26.70}}\n:: 创建和执行所有测试。",
             "new": ": <code>gametest runset [tag: string] [rotationSteps: int]</code>\n:: 创建并执行测试。\n: <code>gametest runset <tag list (optional flags 'withoutTags' and 'rotationSteps'): message></code>\n:: 创建并执行测试。",
             "expected_matches": 1,
             "reason": "中文《基岩版26.70.21》GameTest命令段记录新增多标签runset，并提供标签并集、withoutTags排除和显式rotationSteps旗标的例子；caidlist 1.26.70.21 mcpews原始语法与参数签名一致。旧页面语法保留并注明旧版本范围。"
@@ -21,8 +21,14 @@
             "reason": "人工补充stopOnFailure用途、brief及true/false行为；两态说明保持一般化，不推断运行集合或重复机制。"
         },
         {
+            "old": "{{argument|be=1|tag list (optional flags 'withoutTags' and 'rotationSteps'): message|CommandMessage}}\n: {{info needed}}\n: {{arg desc|be=CommandMessage}}",
+            "new": "{{argument|be=1|tag list (optional flags 'withoutTags' and 'rotationSteps'): message|message}}\n: 指定要执行的测试标签。可指定多个标签，匹配其中任一标签的测试；在 <code>withoutTags</code> 后指定要排除的标签；使用 <code>rotationSteps</code> 旗标指定旋转步数。\n: brief: 测试标签列表",
+            "expected_matches": 1,
+            "reason": "以已复核的多标签用途和简短说明替换Wiki参数段的待补说明。"
+        },
+        {
             "old": "== 结果 ==",
-            "new": "{{argument|be=1|tag list (optional flags 'withoutTags' and 'rotationSteps'): message|message}}\n: 指定要执行的测试标签。可指定多个标签，匹配其中任一标签的测试；在 <code>withoutTags</code> 后指定要排除的标签；使用 <code>rotationSteps</code> 旗标指定旋转步数。\n: brief: 测试标签列表\n\n== 版本差异 ==\n旧语法适用于基岩版1.26.70.20及更早版本；自基岩版1.26.70.21起，`runset`使用多标签语法，并以`withoutTags`和`rotationSteps`旗标指定筛选条件及旋转步数。\n\n== 结果 ==",
+            "new": "== 版本差异 ==\n旧语法适用于基岩版1.26.70.20及更早版本；自基岩版1.26.70.21起，`runset`使用多标签语法，并以`withoutTags`和`rotationSteps`旗标指定筛选条件及旋转步数。\n\n== 结果 ==",
             "expected_matches": 1,
             "reason": "中文《基岩版26.70.21》GameTest命令段记载新runset允许多个标签并集、withoutTags排除和显式rotationSteps旗标，并分别给出具体命令示例；版本语法切换点由该更新页与caidlist 1.26.70.21 beta命令数据共同确认。"
         },

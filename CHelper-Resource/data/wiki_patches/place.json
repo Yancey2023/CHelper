@@ -44,6 +44,12 @@
             "new": ": 指定要放置的结构地物。",
             "expected_matches": 1,
             "reason": "删除对其他文档的引用，保留structure关键字和参数的用途。"
+        },
+        {
+            "old": "== 参数 ==",
+            "new": "== 参数 ==\n; 关键字 <code>feature</code>\n: 放置指定地物。\n; 关键字 <code>featurerule</code>\n: 按指定生成规则放置地物。\n; 关键字 <code>structure</code>\n: 放置指定结构地物。",
+            "expected_matches": 1,
+            "reason": "根据同页语法说明，单独说明关键字的动作，同名参数继续描述取值。"
         }
     ]
 }

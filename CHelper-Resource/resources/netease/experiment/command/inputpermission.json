@@ -35,7 +35,7 @@
         "[state: state]": {
             "type": "NORMAL_ID",
             "brief": "权限的状态",
-            "description": "指定权限状态； query时用于筛选结果",
+            "description": "按指定权限状态筛选查询结果",
             "ignoreError": true,
             "contents": [
                 {
@@ -59,7 +59,7 @@
         "<state: state>": {
             "type": "NORMAL_ID",
             "brief": "权限的状态",
-            "description": "指定权限状态； query时用于筛选结果",
+            "description": "指定要设置的权限状态",
             "ignoreError": true,
             "contents": [
                 {

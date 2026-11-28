@@ -15,7 +15,8 @@
 
 use indexmap::IndexMap;
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
+use std::path::PathBuf;
 use std::sync::OnceLock;
 
 /// 单个类别的四级翻译来源（持有所有权，便于按类别构建）。
@@ -29,39 +30,38 @@ pub struct CategoryLevels {
     pub caidlist: Option<serde_json::Map<String, Value>>,
     /// 第 4 级：尚未复核的 AI 翻译。
     pub ai: Option<serde_json::Map<String, Value>>,
+    pub ai_file: Option<PathBuf>,
 }
 
 impl CategoryLevels {
+    fn ai_candidate(&self, id: &str) -> Option<&str> {
+        let entry = self.ai.as_ref()?.get(id)?;
+        entry
+            .as_str()
+            .or_else(|| entry.get("translation")?.as_str())
+            .filter(|value| !value.trim().is_empty() && *value != "EMPTY")
+    }
+
     /// 返回可尝试的原始值（优先级：已复核 > wiki > caidlist > AI）。
-    /// 空值跳过；`"EMPTY"` 是 caidlist 写回的硬性 notFound 标记。
-    fn lookup_candidates(&self, id: &str) -> Vec<RawValue> {
-        // (级别来源, 是否为 wiki 映射) 依优先级排列
-        let sources: [(Option<&dyn LevelSource>, bool); 4] = [
-            (self.human.as_ref().map(|m| m as &dyn LevelSource), false),
-            (self.wiki.as_ref().map(|m| m as &dyn LevelSource), false),
-            (self.caidlist.as_ref().map(|m| m as &dyn LevelSource), false),
-            (self.ai.as_ref().map(|m| m as &dyn LevelSource), true),
-        ];
-        let mut candidates = Vec::new();
-        for (source, is_ai) in sources {
-            let Some(source) = source else { continue };
-            match source.get(id) {
-                Some(s) if s == "EMPTY" => {
-                    candidates.push(RawValue::EmptyMarker);
-                    break;
-                }
-                // 纯空白也没有翻译；继续检查低优先级来源。
-                Some(s) if !s.trim().is_empty() => candidates.push(RawValue::Found {
-                    value: s.to_string(),
-                    is_ai,
-                }),
-                _ => {}
-            }
-        }
-        if candidates.is_empty() {
-            candidates.push(RawValue::Miss);
-        }
-        candidates
+    /// 跳过空值和 caidlist 写回的未找到标记。
+    fn lookup_candidates(&self, id: &str) -> impl Iterator<Item = (&str, bool, Option<&str>)> {
+        let human = self.human.as_ref().and_then(|map| map.get(id));
+        let wiki = self.wiki.as_ref().and_then(|map| map.get(id));
+        let caidlist = self.caidlist.as_ref().and_then(|map| map.get(id));
+        let ai = self.ai.as_ref().and_then(|map| map.get(id));
+        let untranslated = ai.and_then(|entry| entry.get("untranslated")?.as_str());
+        // (译文, 是否为未复核 AI, 已知的上游未翻译值) 依优先级排列。
+        [
+            (human.and_then(Value::as_str), false, None),
+            (wiki.map(String::as_str), false, None),
+            (caidlist.and_then(Value::as_str), false, untranslated),
+            (self.ai_candidate(id), true, None),
+        ]
+        .into_iter()
+        .filter_map(|(value, is_ai, untranslated)| {
+            let value = value?;
+            (!value.trim().is_empty() && value != "EMPTY").then_some((value, is_ai, untranslated))
+        })
     }
 
     /// ID 是否在任一级别中有条目（无论值是否为空）。
@@ -86,30 +86,6 @@ impl CategoryLevels {
                 .map(|m| m.contains_key(id))
                 .unwrap_or(false)
     }
-}
-
-/// 统一 JSON map 与 wiki IndexMap 的查找接口。
-trait LevelSource {
-    fn get(&self, id: &str) -> Option<&str>;
-}
-
-impl LevelSource for serde_json::Map<String, Value> {
-    fn get(&self, id: &str) -> Option<&str> {
-        self.get(id).and_then(|v| v.as_str())
-    }
-}
-
-impl LevelSource for IndexMap<String, String> {
-    fn get(&self, id: &str) -> Option<&str> {
-        IndexMap::get(self, id).map(|s| s.as_str())
-    }
-}
-
-/// lookup_raw 的结果。
-enum RawValue {
-    Found { value: String, is_ai: bool },
-    EmptyMarker,
-    Miss,
 }
 
 /// 标准译名表级联视图（复刻 `cascadeMap`）：优先子表在前，其余子表按插入顺序拼入；
@@ -186,7 +162,11 @@ pub struct Translator<'a> {
     data_driven: Option<DataDrivenContext<'a>>,
     cascades: Vec<(String, CascadeMap)>,
     warnings: Vec<String>,
+    pub(crate) ai_coverage: AiTranslationCoverage,
 }
+
+/// 每个实际匹配的 AI 候选是否已有可独立解析的上游译文。
+pub(crate) type AiTranslationCoverage = BTreeMap<(PathBuf, String), bool>;
 
 const CIRCULAR: &str = "\u{0}circular\u{0}";
 const AI_TRANSLATION_SUFFIX: &str = "（AI翻译，仅供参考）";
@@ -217,6 +197,7 @@ impl<'a> Translator<'a> {
             data_driven,
             cascades: Vec::new(),
             warnings: Vec::new(),
+            ai_coverage: BTreeMap::new(),
         }
     }
 
@@ -263,6 +244,16 @@ impl<'a> Translator<'a> {
                 &mut cache,
             );
             result.insert(original_value.clone(), translation);
+        }
+        if let Some(file) = &levels.ai_file {
+            for (id, (state, translation)) in cache {
+                if levels.ai_candidate(&id).is_some() {
+                    let covered = state == State::Provided
+                        && !translation.trim().is_empty()
+                        && !translation.ends_with(AI_TRANSLATION_SUFFIX);
+                    self.ai_coverage.insert((file.clone(), id), covered);
+                }
+            }
         }
         self.results.insert(name.to_string(), result);
     }
@@ -318,29 +309,18 @@ impl<'a> Translator<'a> {
             let raw = original_value.replace('!', ":");
             return self.resolve_raw(category, "", &raw, levels, st, priority, cache);
         }
-        for candidate in levels.lookup_candidates(original_value) {
-            match candidate {
-                RawValue::Found { value: raw, is_ai } => {
-                    let result = self.resolve_raw(
-                        category,
-                        original_value,
-                        &raw,
-                        levels,
-                        st,
-                        priority,
-                        cache,
-                    );
-                    if result.0 == State::Provided && !result.1.trim().is_empty() {
-                        let mut translation = result.1;
-                        if is_ai {
-                            translation.push_str(AI_TRANSLATION_SUFFIX);
-                        }
-                        return (State::Provided, translation);
-                    }
+        for (raw, is_ai, untranslated) in levels.lookup_candidates(original_value) {
+            let (state, mut translation) =
+                self.resolve_raw(category, original_value, raw, levels, st, priority, cache);
+            if state == State::Provided && untranslated != Some(translation.trim()) {
+                let includes_ai = translation.contains(AI_TRANSLATION_SUFFIX);
+                if includes_ai {
+                    translation = translation.replace(AI_TRANSLATION_SUFFIX, "");
                 }
-                // caidlist 写回的 EMPTY 标记 = 硬性未找到（JS 在 autoMatch 之前返回）
-                RawValue::EmptyMarker => return (State::NotFound, String::new()),
-                RawValue::Miss => return (State::NotFound, String::new()),
+                if is_ai || includes_ai {
+                    translation.push_str(AI_TRANSLATION_SUFFIX);
+                }
+                return (State::Provided, translation);
             }
         }
         (State::NotFound, String::new())
@@ -763,8 +743,8 @@ mod tests {
         let be = map_of(json!({}));
         let st = json!({});
         let human = map_of(json!({"a": "人工A", "b": ""}));
-        let ai = map_of(json!({"b": "AI B", "c": "AI C"}));
-        let caidlist = map_of(json!({"b": "清单B", "d": "清单D"}));
+        let ai = map_of(json!({"b": "AI B", "c": "{{entity!allay}}飞行"}));
+        let caidlist = map_of(json!({"b": "清单B", "c": "EMPTY", "d": "清单D", "e": "EMPTY"}));
         let levels = CategoryLevels {
             human: Some(human),
             caidlist: Some(caidlist),
@@ -772,6 +752,10 @@ mod tests {
             ..Default::default()
         };
         let mut t = Translator::new(&je, &be, None);
+        t.results.insert(
+            "entity".into(),
+            IndexMap::from([("allay".into(), "悦灵".into())]),
+        );
         let arr: Vec<String> = ["a", "b", "c", "d", "e"]
             .iter()
             .map(|s| s.to_string())
@@ -782,9 +766,95 @@ mod tests {
         // b: human="" → 跳过 → caidlist="清单B" 命中，AI 不会被用到
         assert_eq!(m["b"], "清单B");
         // Unreviewed AI fallback carries its source label; reviewed and caidlist values above do not.
-        assert_eq!(m["c"], "AI C（AI翻译，仅供参考）");
+        assert_eq!(m["c"], "悦灵飞行（AI翻译，仅供参考）");
         assert_eq!(m["d"], "清单D");
         assert_eq!(m["e"], "");
+    }
+
+    #[test]
+    fn ai_fallback_for_known_untranslated_values_preserves_reference_labels() {
+        let je = map_of(json!({}));
+        let be = map_of(json!({}));
+        let st = json!({"ItemSprite": {"demo": "Demo"}});
+        let levels = CategoryLevels {
+            human: Some(map_of(json!({"reviewed": "已复核"}))),
+            caidlist: Some(map_of(json!({
+                "demo": "ST: demo",
+                "localized": "上游译名",
+                "variant": "彩色Demo",
+            }))),
+            ai: Some(map_of(json!({
+                "demo": {"untranslated": "Demo", "translation": "示例"},
+                "localized": {"untranslated": "Old", "translation": "备用译名"},
+                "reviewed": {"untranslated": "已复核", "translation": "备用译名"},
+                "variant": {"untranslated": "彩色Demo", "translation": "彩色{{this!demo}}"},
+            }))),
+            ..Default::default()
+        };
+        let mut translator = Translator::new(&je, &be, None);
+        let items = ["demo", "localized", "reviewed", "variant"].map(str::to_owned);
+        translator.match_translations("item", &items, &levels, &st, st_priority::ITEM);
+        assert_eq!(translator.results["item"]["localized"], "上游译名");
+        assert_eq!(translator.results["item"]["reviewed"], "已复核");
+        assert_eq!(
+            translator.results["item"]["variant"],
+            format!("彩色示例{AI_TRANSLATION_SUFFIX}")
+        );
+        let recipe = CategoryLevels {
+            ai: Some(map_of(json!({
+                "dye": "{{item!demo}}+染料~>{{item!variant}}",
+            }))),
+            ..Default::default()
+        };
+        translator.match_translations("recipe", &["dye".into()], &recipe, &st, st_priority::FULL);
+        assert_eq!(
+            translator.results["recipe"]["dye"],
+            format!("示例+染料~>彩色示例{AI_TRANSLATION_SUFFIX}")
+        );
+    }
+
+    #[test]
+    fn ai_cleanup_coverage_requires_a_translation_independent_of_ai() {
+        let lang = serde_json::Map::new();
+        let before = json!({"BlockSprite": {"disc press": "Disc Press"}});
+        let after = json!({"BlockSprite": {"disc press": "唱片压印机"}});
+        let file = PathBuf::from("ai_translations/block.json");
+        let levels = CategoryLevels {
+            caidlist: Some(map_of(json!({
+                "disc_press": "ST: disc press",
+                "ordinary": "已有上游译文",
+                "missing": "ST: missing",
+                "indirect": "{{this!helper}}",
+            }))),
+            ai: Some(map_of(json!({
+                "disc_press": {"untranslated": "Disc Press", "translation": "唱片压制机"},
+                "ordinary": "AI 候选",
+                "missing": "AI 候选",
+                "indirect": "备用译文",
+                "helper": "由 AI 翻译的引用",
+                "absent": "未出现在本资源包中",
+            }))),
+            ai_file: Some(file.clone()),
+            ..Default::default()
+        };
+        let ids = ["disc_press", "ordinary", "missing", "indirect"].map(str::to_owned);
+        let mut previous = Translator::new(&lang, &lang, None);
+        previous.match_translations("block", &ids, &levels, &before, st_priority::BLOCK);
+        assert!(!previous.ai_coverage[&(file.clone(), "disc_press".into())]);
+
+        let mut updated = Translator::new(&lang, &lang, None);
+        updated.match_translations("block", &ids, &levels, &after, st_priority::BLOCK);
+        assert_eq!(updated.results["block"]["disc_press"], "唱片压印机");
+        assert_eq!(
+            updated.ai_coverage,
+            BTreeMap::from([
+                ((file.clone(), "disc_press".into()), true),
+                ((file.clone(), "ordinary".into()), true),
+                ((file.clone(), "missing".into()), false),
+                ((file.clone(), "indirect".into()), false),
+                ((file, "helper".into()), false),
+            ])
+        );
     }
 
     #[test]

@@ -835,6 +835,22 @@
             "description": "方解石"
         },
         {
+            "name": "calcite_pillar",
+            "description": "方解石柱"
+        },
+        {
+            "name": "calcite_slab",
+            "description": "方解石台阶"
+        },
+        {
+            "name": "calcite_stairs",
+            "description": "方解石楼梯"
+        },
+        {
+            "name": "calcite_wall",
+            "description": "方解石墙"
+        },
+        {
             "name": "calibrated_sculk_sensor",
             "description": "校频幽匿感测体"
         },
@@ -1019,6 +1035,10 @@
             "description": "雕纹下界砖块"
         },
         {
+            "name": "chiseled_packed_ice",
+            "description": "雕纹浮冰"
+        },
+        {
             "name": "chiseled_polished_blackstone",
             "description": "雕纹磨制黑石"
         },
@@ -1037,6 +1057,10 @@
         {
             "name": "chiseled_sandstone",
             "description": "雕纹砂岩"
+        },
+        {
+            "name": "chiseled_soulshale",
+            "description": "雕纹灵魂页岩"
         },
         {
             "name": "chiseled_stone_bricks",
@@ -2251,7 +2275,8 @@
             "description": "青蛙刷怪蛋"
         },
         {
-            "name": "frostbite_spawn_egg"
+            "name": "frostbite_spawn_egg",
+            "description": "冻尸刷怪蛋"
         },
         {
             "name": "frosted_ice",
@@ -3671,6 +3696,10 @@
             "description": "音乐唱片 C418 - far"
         },
         {
+            "name": "music_disc_flurry",
+            "description": "音乐唱片"
+        },
+        {
             "name": "music_disc_lava_chicken",
             "description": "音乐唱片 Hyper Potions - Lava Chicken"
         },
@@ -4091,6 +4120,22 @@
             "description": "浮冰"
         },
         {
+            "name": "packed_ice_brick_slab",
+            "description": "浮冰砖台阶"
+        },
+        {
+            "name": "packed_ice_brick_stairs",
+            "description": "浮冰砖楼梯"
+        },
+        {
+            "name": "packed_ice_brick_wall",
+            "description": "浮冰砖墙"
+        },
+        {
+            "name": "packed_ice_bricks",
+            "description": "浮冰砖"
+        },
+        {
             "name": "packed_mud",
             "description": "泥坯"
         },
@@ -4413,6 +4458,38 @@
         {
             "name": "polished_blackstone_wall",
             "description": "磨制黑石墙"
+        },
+        {
+            "name": "polished_calcite",
+            "description": "磨制方解石"
+        },
+        {
+            "name": "polished_calcite_brick_slab",
+            "description": "磨制方解石砖台阶"
+        },
+        {
+            "name": "polished_calcite_brick_stairs",
+            "description": "磨制方解石砖楼梯"
+        },
+        {
+            "name": "polished_calcite_brick_wall",
+            "description": "磨制方解石砖墙"
+        },
+        {
+            "name": "polished_calcite_bricks",
+            "description": "磨制方解石砖"
+        },
+        {
+            "name": "polished_calcite_slab",
+            "description": "磨制方解石台阶"
+        },
+        {
+            "name": "polished_calcite_stairs",
+            "description": "磨制方解石楼梯"
+        },
+        {
+            "name": "polished_calcite_wall",
+            "description": "磨制方解石墙"
         },
         {
             "name": "polished_cinnabar",
@@ -5346,6 +5423,22 @@
         {
             "name": "snow",
             "description": "雪块"
+        },
+        {
+            "name": "snow_brick_slab",
+            "description": "雪砖台阶"
+        },
+        {
+            "name": "snow_brick_stairs",
+            "description": "雪砖楼梯"
+        },
+        {
+            "name": "snow_brick_wall",
+            "description": "雪砖墙"
+        },
+        {
+            "name": "snow_bricks",
+            "description": "雪砖"
         },
         {
             "name": "snow_golem_spawn_egg",
