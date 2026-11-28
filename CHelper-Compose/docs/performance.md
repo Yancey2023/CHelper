@@ -28,6 +28,33 @@ adb -s DEVICE_SERIAL shell am instrument -w -r -e class yancey.chelper.benchmark
 
 使用 Macrobenchmark 生成的 JSON 和 Perfetto trace 比较结果。单独诊断帧数据时启用 `-PcollectFrameMetrics=true`。
 
+### 用 Perfetto 归因超时帧
+
+对每份独立性能包轨迹执行 Android 帧分析查询。Macrobenchmark 轨迹按帧起始时刻筛选到 `measureBlock` 内，手工轨迹覆盖整个采集区间。查询依次输出配对成功的帧数和正 overrun 分布、SurfaceFlinger 的图层分类，以及超时帧在 UI 线程和 RenderThread 的工作片段。 [Android 帧分析查询](../performance/android-frame-audit.sql)
+
+```powershell
+trace_processor query --format csv -f CHelper-Compose/performance/android-frame-audit.sql TRACE_FILE
+```
+
+工作片段的墙钟耗时包含等待。用 `running_ms` 量化 CPU 执行，用 `runnable_ms` 量化已经可运行但未获调度的时间，并用 `uninterruptible_ms` 辅助检查内核等待。最长的直接子片段用于进入详情，避免把重叠的嵌套片段累加。`frames_with_deadline` 缺失时记录采集缺口。数值 overrun 按应用帧统计，SurfaceFlinger 标签按图层统计，同一应用帧可以提交多个图层。
+
+### 跨端场景清单
+
+同一场景分别测量首次进入和重入、短输入和长文档、首次请求和缓存命中等实际路径。持续交互沿用 P99 帧期限目标，同时记录超时帧比例和最大超时。启动、切换配置等离散操作另外记录每次操作的耗时和超时帧数。
+
+| 界面 | 场景 |
+| --- | --- |
+| Android 和 Windows 主界面 | 冷启动、首页重入、页面跳转和返回、旋转或窗口缩放、系统和应用主题切换、设置滚动、背景图片、共用弹窗 |
+| Android 和 Windows 命令工具 | 单字符输入、连续输入、粘贴、选择和撤销、长文档滚动、语法颜色、补全及预览、历史、旧命令转换、枚举、RawText |
+| Android 和 Windows 命令库 | 本地库列表、导入、编辑、详情，高亮和复制，公开库、搜索、筛选、分页、收藏、排行榜、用户、账号、消息、活动、上传与浏览器验证 |
+| Android 和 Windows 独立宿主 | 普通悬浮窗、游龙面板和气泡的展开、收起、拖动、导入和导出。Android 额外测输入法组合和提交以及悬浮窗配置切换 |
+| Web 应用 | 首次加载、Wasm 和资源包失败重试及切换、短输入、粘贴、长输入、编辑滚动、补全滚动、键盘导航、图标与音频预览、IME、移动视口、明暗主题 |
+| Qt 调试界面和文档站 | Qt 的输入、分析结果和资源加载。文档站的首次加载、导航、搜索和长页滚动 |
+
+Android 使用 FrameTimeline 或对应系统版本可用的帧计时。Windows 使用进程对应的实际呈现事件，浏览器优先采集 Chrome 性能轨迹的帧呈现事件。无头浏览器的 `requestAnimationFrame` 间隔、Compose 帧回调和 AWT 绘制耗时只能用来定位问题，各自保留采集方式和统计口径。
+
+### 采集 Baseline Profile
+
 在真机上采集并启用项目自己的 Baseline Profile：
 
 ```powershell

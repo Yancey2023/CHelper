@@ -58,12 +58,12 @@ const { audioPreview, toggleAudio, seekAudio, releaseAudio } = useSuggestionAudi
   toast.error('无法试听该音频'),
 )
 watch(suggestions, releaseAudio)
-const editorValue = ref<EditorValue>({
+const editorValue = shallowRef<EditorValue>({
   text: '',
   selectionStart: 0,
   selectionEnd: 0,
 })
-const syntaxTokens = ref<number[]>([])
+const syntaxTokens = shallowRef<number[]>([])
 
 // 软件内核与命令上下文不参与模板渲染，不需要是响应式数据
 let core: CHelperCore | undefined

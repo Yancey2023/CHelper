@@ -30,18 +30,21 @@ const lightSyntax: Record<number, string> = {
 
 /** 将逐字符 token 合并成连续颜色片段，供只读高亮层渲染。 */
 export function createHighlightRuns(text: string, tokens: number[], dark = false): HighlightRun[] {
+  if (text.length === 0) return []
+
   const colors = dark ? darkSyntax : lightSyntax
   const defaultColor = dark ? 'var(--foreground)' : '#000000'
   const runs: HighlightRun[] = []
-  for (let index = 0; index < text.length; index++) {
+  let start = 0
+  let runColor = colors[tokens[0]] ?? defaultColor
+  for (let index = 1; index < text.length; index++) {
     const color = colors[tokens[index]] ?? defaultColor
-    const previous = runs[runs.length - 1]
-    if (previous?.color === color) {
-      previous.text += text[index]
-    } else {
-      runs.push({ text: text[index], color })
-    }
+    if (color === runColor) continue
+    runs.push({ text: text.slice(start, index), color: runColor })
+    start = index
+    runColor = color
   }
+  runs.push({ text: text.slice(start), color: runColor })
   return runs
 }
 

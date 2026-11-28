@@ -113,7 +113,7 @@ for (const viewport of viewports) {
         title: 'in_quad',
         selector: '[aria-label="缓动曲线"]',
       },
-      { command: 'give @s blue_dye', title: 'blue_dye', selector: '[aria-label="染料色样"]' },
+      { command: 'give @s blue_dye', title: 'blue_dye', selector: 'canvas' },
     ]) {
       await editor.fill(command)
       const text = list.getByText(title, { exact: true })
