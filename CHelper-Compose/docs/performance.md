@@ -48,10 +48,12 @@ trace_processor query --format csv -f CHelper-Compose/performance/android-frame-
 | Android 和 Windows 命令工具 | 单字符输入、连续输入、粘贴、选择和撤销、长文档滚动、语法颜色、补全及预览、历史、旧命令转换、枚举、RawText |
 | Android 和 Windows 命令库 | 本地库列表、导入、编辑、详情，高亮和复制，公开库、搜索、筛选、分页、收藏、排行榜、用户、账号、消息、活动、上传与浏览器验证 |
 | Android 和 Windows 独立宿主 | 普通悬浮窗、游龙面板和气泡的展开、收起、拖动、导入和导出。Android 额外测输入法组合和提交以及悬浮窗配置切换 |
-| Web 应用 | 首次加载、Wasm 和资源包失败重试及切换、短输入、粘贴、长输入、编辑滚动、补全滚动、键盘导航、图标与音频预览、IME、移动视口、明暗主题 |
+| Web 应用 | 首次加载、Wasm 和资源包失败重试及切换、短输入、粘贴、长输入及其全选和删除、编辑滚动、补全滚动、键盘导航、图标与音频预览、IME、移动视口、明暗主题 |
 | Qt 调试界面和文档站 | Qt 的输入、分析结果和资源加载。文档站的首次加载、导航、搜索和长页滚动 |
 
 Android 使用 FrameTimeline 或对应系统版本可用的帧计时。Windows 使用进程对应的实际呈现事件，浏览器优先采集 Chrome 性能轨迹的帧呈现事件。无头浏览器的 `requestAnimationFrame` 间隔、Compose 帧回调和 AWT 绘制耗时只能用来定位问题，各自保留采集方式和统计口径。
+
+用独立的 Chromium 窗口执行 Web 或文档站交互，并在同一页面内用 `performance.mark` 记录 `<场景>:begin` 和 `<场景>:end`。通过 DevTools Protocol 的 `Tracing.start` 启用 `blink.user_timing`、`benchmark` 和 `devtools.timeline`，以 `proto` 格式导出。采集呈现时让页面按正常节奏运行，避免额外请求动画帧。查询会分别输出页面合成帧、带呈现反馈的输入延迟和 Scroll Jank V4。浏览器会合并部分滚动输入，滚动统计以有 V4 记录的呈现帧为分母。 [Chromium 帧分析查询](../performance/chromium-frame-audit.sql) · [Chromium 帧管线](https://chromium.googlesource.com/chromium/src.git/+/main/docs/life_of_a_frame.md)
 
 ### 采集 Baseline Profile
 

@@ -54,6 +54,43 @@ test('loads every bundled resource pack with the generated Wasm core', async ({ 
   expect(errors).toEqual([])
 })
 
+test('keeps UTF-16 code units and owns the syntax snapshot across Wasm calls', async ({ page }) => {
+  await page.goto('/')
+  const result = await page.evaluate(async () => {
+    const modulePath = '/src/core/CPackManager.ts'
+    const { getCore, DEFAULT_BRANCH } = await import(/* @vite-ignore */ modulePath)
+    const core = await getCore(DEFAULT_BRANCH)
+    try {
+      const command = 'say ' + 'a'.repeat(8187) + '🙂\ud800 end'
+      const original = core.createContext(command)
+      try {
+        const tokens: Uint8Array = original.getSyntaxTokens()
+        const expected = tokens.slice()
+        const roundTrip = original.getCommand() === command
+        const nextCommand = '\uFEFFgive @s minecraft:stone ' + 'a'.repeat(300) + '🙂'
+        const next = core.createContext(nextCommand)
+        try {
+          next.getSyntaxTokens()
+          return {
+            roundTrip: roundTrip && next.getCommand() === nextCommand,
+            ownsTokens:
+              tokens instanceof Uint8Array &&
+              tokens.length === command.length &&
+              tokens.every((token, index) => token === expected[index]),
+          }
+        } finally {
+          next.release()
+        }
+      } finally {
+        original.release()
+      }
+    } finally {
+      core.release()
+    }
+  })
+  expect(result).toEqual({ roundTrip: true, ownsTokens: true })
+})
+
 test('exposes typed previews through both Wasm suggestion readers', async ({ page }) => {
   await page.goto('/')
   const previews = await page.evaluate(async () => {

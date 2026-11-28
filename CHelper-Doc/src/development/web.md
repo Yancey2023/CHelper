@@ -65,7 +65,7 @@ export class CommandContext {
   }
 
   getSyntaxTokens() {
-    // 获取每个字符的token类型，用于语法高亮
+    // 返回 Uint8Array 快照，每个 UTF-16 码元对应一个语法 token 类型
   }
 
   getNodeCount() {
@@ -91,3 +91,5 @@ context.release();
 ```
 
 Web 接口在同一个线程上使用。文本改变时调用 `createContext`，光标改变时用新的位置查询。每个上下文在 WASM 内保留最近一个光标位置的补全结果，计数、按索引读取和应用补全共用该结果，上下文释放时一并清理。
+
+`getSyntaxTokens()` 返回的数据由调用方持有，后续 WASM 调用可以继续使用已读取的快照。需要普通数组时，可用 `Array.from()` 转换。

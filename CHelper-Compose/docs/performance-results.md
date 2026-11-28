@@ -19,7 +19,58 @@ Web 输入将每次替换的编辑值和 token 保存为浅响应式快照，并
 
 Windows 使用隔离数据启动当前版本，通过 PresentMon 2.6.0 捕获 16 次离散的窗口尺寸切换。127 条呈现事件中，16 条有 `MsUntilDisplayed`，这些样本从提交到显示耗时 5.14–5.45 ms。该窗口在两次缩放之间有约 450 ms 停顿，连续拖动的帧期限和其余 Windows 交互需要另测。
 
-原始结果在本机 `build/mise-validation/ui-jank-audit/`。真实浏览器窗口呈现、旧 Android 设备及其余交互仍需补测。 [跨端场景清单](performance.md#跨端场景清单)
+原始结果在本机 `build/mise-validation/ui-jank-audit/`。旧 Android 设备、移动浏览器中的真实窗口呈现及其余交互仍需补测。 [跨端场景清单](performance.md#跨端场景清单)
+
+### 浏览器窗口和 Qt 补测
+
+在 Windows 的 Edge 158 可见窗口中，补全列表以约 165 Hz 的浏览器 VSync 连续往返滚动 1,800 像素，Scroll Jank V4 记录 **1/623 帧卡顿**。该帧错过两个 VSync，Chromium 同时标记了输入帧交付减速和快速滚动。连续输入有两组原始轨迹，每组 84 次按键都有呈现反馈。各轮按键到呈现 P95 为 18.85–37.06 ms，最长 60.06 ms。第一组最慢的输入耗时 52.79 ms，其中渲染主线程处理 18.53 ms，合成帧提交到呈现阶段 28.96 ms。该事件内有一个 4.55 ms 的浏览器布局片段。
+
+固定输入 `give @s minecraft:diamond` 的前缀，对照保留补全滚动容器的候选和原实现。两版均在新查询时把滚动位移从 600 重置到 0，并显示正确条目。四轮各 70 次按键，原版输入到呈现 P95 为 21.65、20.08 ms，候选为 21.38、23.22 ms。候选未显示稳定收益，已撤回。
+
+文档站从本地 VitePress 生产包运行，三轮连续滚动内核文档共获得 726 个 Scroll Jank V4 帧，未观察到卡顿帧。首页首次内容绘制在两轮有记录的会话中为 472 和 500 ms，第三轮缺少该指标。首次进入文档的三轮均有一个 55–70 ms 的主线程长任务，首轮其中的布局片段为 42.20 ms。模拟更新日志首次请求失败、重试后渲染 250 节内容，三轮均显示完整结果，未记录 50 ms 以上的长任务。
+
+Qt 合并文本和光标信号重复提交的同一快照，并将补全行文字和图标转换推迟到模型取值时。用 Windows UI Automation 交错测量两个版本，每轮 385 次物品和方块 ID 前缀输入。输入控件调用耗时 P95 从 4.34–4.63 ms 降到 1.69–1.70 ms。两版均能读到 `minecraft:diamond - 钻石`，点击后写回 `give @s minecraft:diamond`。最慢一次调用仍有 12.43 ms。该计时覆盖输入控件与同步处理，屏幕呈现需要独立测量。
+
+原始窗口轨迹、Qt 样本和对照日志在 `build/mise-validation/ui-jank-audit/`。 [Chromium 帧分析查询](../performance/chromium-frame-audit.sql)
+
+### Windows Compose 编辑器实际呈现
+
+独立可见窗口运行共享 `ComposeCommandEditor`，使用固定高亮 token，分别测量短文本替换、通过移动光标滚动 4,927 字符的单行命令，以及编辑器主题切换。以同一个 Windows 性能计数器标记交互边界，按目标进程和 DXGI 交换链匹配 PresentMon 2.6.0 的提交和呈现记录。正式入口中的导航、命令内核和补全加载需要在实际应用中单测。 [PresentMon 指标说明](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md)
+
+首轮原版长命令滚动呈现了 204 帧。203 个区间中有 2 个超过 9.1 ms（约 1.5 个刷新周期），P95 为 6.11 ms，最长 18.29 ms。这两次显示长间隔对应的应用提交间隔为 14.77 和 13.33 ms，后一帧 GPU 活跃时间分别为 0.81 和 1.39 ms。长间隔已在提交阶段出现，呈现队列还放大了第二次间隔。短文本替换的 238 次提交中有 2 次未显示。主题切换的 348 次提交中均有呈现反馈，切换之间的停顿单独保留。
+
+用相同 202 次光标移动交错复测。复用 Foundation 无样式布局和跳过空错误绘制同时启用时，两轮分别出现 25/203 和 55/203 个长显示间隔，原版为 17/203 和 14/203。两版在这个场景的提交都获得呈现反馈，长间隔反映了交互节奏变慢。复用布局的改动已撤回。单独跳过空错误绘制的两轮为 5/203 和 14/203，夹在中间的原版为 5/203。保留跳过空绘制以省去该路径的裁剪、位移和状态读取，这几轮尚不足以确认稳定的帧间隔收益。
+
+### Windows 设置导航首帧
+
+独立窗口以简化首页进入真实的共享 `SettingsContent`，并通过 `ClientNavHost` 往返八次。不启用 JVM 采样时，第一次进入到第一个显示帧为 593.69 ms。后七次进入为 6.70–16.04 ms，339 个显示间隔中有 7 个超过 9.1 ms，最长 60.72 ms。返回阶段共 427 个显示间隔，其中 3 个超过 9.1 ms。
+
+另一次开启 JVM Flight Recorder 的诊断中，首帧在 719.54 ms 显示。在此前窗口中，AWT 事件线程记录了 1,050 次类加载。46 个该线程的执行或原生方法样本中，20 个栈含类加载，23 个含设置页组合，14 个含懒列表和子组合布局，5 个含字体或段落处理。样本类别有重叠。该帧 GPU 活跃时间为 0.40 ms。设置页首次组合、布局和同步类加载是这个夹具中优先排查的路径。完整应用首页已经绘制过中文和其他共享控件，需要在正式入口复核冷态幅度。
+
+原始呈现轨迹位于 `build/mise-validation/ui-jank-audit/windows-editor-fixture/` 和 `build/mise-validation/ui-jank-audit/windows-settings-fixture/`。 [JFR 采样配置](https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-configurations.html)
+
+用共享 `HomeContent` 替换简化首页后，在固定 Temurin 27 和相同类路径下交错测试 HotSpot AOT 缓存。每次启动独立 JVM，记录从启动进程到首页布局完成的时间，并继续用 PresentMon 测量首次进入设置到首帧。缓存模式要求 JVM 加载归档，另用不存在的归档验证启动会失败。
+
+| 模式 | 首页布局完成，两轮 | 设置首帧，两轮 |
+| --- | ---: | ---: |
+| 默认 JVM | 3.74 s、3.11 s | 223.06 ms、285.47 ms |
+| AOT 缓存 | 1.47 s、1.33 s | 79.77 ms、89.23 ms |
+
+AOT 归档约 62.6 MiB。两轮启用缓存的测试中，后续打开设置仍各有 7 个显示间隔超过 9.1 ms，原版为 7 和 8 个。归档用于独立夹具，发行验证还需要打包后的固定类路径和捆绑 JDK。原始记录位于 `build/mise-validation/ui-jank-audit/windows-settings-aot/`。 [JDK AOT 参数](https://docs.oracle.com/en/java/javase/26/docs/specs/man/java.html)
+
+### Web 长文本的 Wasm 传输
+
+用相同的真实 Wasm 和资源包在 Edge 中交错加载原版与改动版。每轮预热 8 次，再各测量 29 次带中文和 emoji 的 `say` 命令。写入命令时只取一次堆视图，语法 token 使用独立的字节数组快照，长 UTF-16 读回走浏览器解码。回归验证了保留 BOM、孤立代理码元和后续 Wasm 调用后的 token 内容。 [浏览器 UTF-16 解码标准](https://encoding.spec.whatwg.org/#interface-textdecoder)
+
+| 500,004 个 UTF-16 码元 | 原版 P95，两轮 | 改动版 P95，两轮 |
+| --- | ---: | ---: |
+| 创建命令上下文，含写入和解析 | 11.9、13.0 ms | 6.3、4.5 ms |
+| 读取语法高亮结果，含内核计算和快照 | 2.2、2.5 ms | 0.8、0.5 ms |
+| 读回命令文本 | 15.0、15.6 ms | 2.9、2.0 ms |
+
+可见 Edge 窗口中，原版和仅优化 Wasm 的版本完成单次同样大小的粘贴分别约需 9.45 和 9.39 秒。主线程轨迹在原生输入处理和更新高亮后各出现一个约 4.3–4.5 秒的布局片段。保留 Geist、改用通用后备字体时耗时 10.01–10.56 秒。输入层和高亮层共用系统等宽字体后，两次临时样式对照约需 1.17–1.19 秒，正式构建复测约需 1.03–1.26 秒。该用时包含基准统一的 120 ms 等待。排版选项 `optimizeSpeed` 未改善该样本。
+
+50 万码元粘贴后的全选或删除仍可能使 Edge 渲染进程以 `0xC00000FD` 退出。直接键盘事件、隐藏高亮，以及只含一个 `contenteditable` 或 `textarea` 的最小页面都复现了崩溃。把可编辑区域的文本拆成 123 个相邻 DOM 节点后也复现。10 万码元的最小控件能够完成全选和删除。50 万码元用例仍高于交互帧预算，原始轨迹与探针日志保存在 `build/mise-validation/ui-jank-audit/`。 [Windows 退出码定义](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debugging-a-stack-overflow)
 
 ## 2026-11-18 长命令单行滚动
 

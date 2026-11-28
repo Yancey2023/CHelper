@@ -88,29 +88,39 @@ function readU32(ptr: number) {
   return { value: wasmModule.HEAPU32[ptr >>> 2], next: ptr + 4 }
 }
 
+const utf16Decoder = new TextDecoder('utf-16le', { fatal: true, ignoreBOM: true })
+
 // 读取 [u32 长度][u16 字符串]（ptr 已 4 对齐），返回 { value, next }
 function readUtf16(ptr: number) {
   const length = readU32(ptr).value
   const dataStart = ptr + 4
   checkMemRange(dataStart, length * 2, `字符串数据(length=${length})`)
-  let result = ''
-  for (let i = 0; i < length; i++) {
-    result += String.fromCharCode(getHEAPU16()[(dataStart + i * 2) >> 1])
+  const next = dataStart + length * 2
+  if (length >= 256) {
+    try {
+      return { value: utf16Decoder.decode(wasmModule.HEAPU8.subarray(dataStart, next)), next }
+    } catch (error) {
+      // 输入可能含有孤立代理码元，逐码元读取可保留原始偏移和内容。
+      if (!(error instanceof TypeError)) throw error
+    }
   }
-  return { value: result, next: dataStart + length * 2 }
+  const memory = getHEAPU16()
+  let value = ''
+  for (let offset = dataStart / 2; offset < next / 2; offset++) {
+    value += String.fromCharCode(memory[offset])
+  }
+  return { value, next }
 }
 
 // 写入 utf16 编码并以0结尾的字符串，返回起始指针（仅用于向 C++ 传入命令文本）
 function writeString(content: string) {
   const ptr = wasmModule._malloc((content.length + 1) * 2)
   const start = ptr / 2
-  const end = start + content.length
-  let i = start
-  while (i < end) {
-    getHEAPU16()[i] = content.charCodeAt(i - start)
-    ++i
+  const memory = getHEAPU16()
+  for (let i = 0; i < content.length; i++) {
+    memory[start + i] = content.charCodeAt(i)
   }
-  getHEAPU16()[i] = 0
+  memory[start + content.length] = 0
   return ptr
 }
 
@@ -223,17 +233,14 @@ function readClickSuggestionResult(ptr: number): ClickSuggestionResult | null {
 }
 
 // 读取 [u32 数量][u8]*
-function readSyntaxTokens(ptr: number): number[] {
+function readSyntaxTokens(ptr: number): Uint8Array {
   if (ptr === 0) {
-    return []
+    return new Uint8Array()
   }
   const count = readU32(align4(ptr))
   checkMemRange(count.next, count.value, '语法 token 数量')
-  const syntaxTokens = []
-  for (let i = 0; i < count.value; i++) {
-    syntaxTokens.push(wasmModule.HEAPU8[count.next + i])
-  }
-  return syntaxTokens
+  // 后续 WASM 调用可复用或增长线性内存，编辑器需持有独立快照。
+  return wasmModule.HEAPU8.slice(count.next, count.next + count.value)
 }
 
 // 命令上下文，持有某条命令解析好的AST

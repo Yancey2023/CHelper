@@ -132,10 +132,10 @@ fun ComposeCommandEditor(
                 highlightRange =
                     if (
                         query.editorMode ||
-                            query.length <= COMMAND_HIGHLIGHT_FULL_LENGTH ||
-                            !query.enabled ||
-                            layout == null ||
-                            query.viewport.width == 0
+                        query.length <= COMMAND_HIGHLIGHT_FULL_LENGTH ||
+                        !query.enabled ||
+                        layout == null ||
+                        query.viewport.width == 0
                     ) {
                         cacheableText = null
                         TextRange.Zero
@@ -173,7 +173,7 @@ fun ComposeCommandEditor(
                         cacheableText =
                             if (
                                 highlightViewport.isLeftToRight &&
-                                    input.text.text == query.text.toString()
+                                input.text.text == query.text.toString()
                             )
                                 input.text.text
                             else null
@@ -262,13 +262,13 @@ fun ComposeCommandEditor(
                     )
                 Box(
                     Modifier.testTag(
-                            when {
-                                useGlyphCache -> "command-glyph-cache"
-                                command.composition != null -> "command-glyph-composition"
-                                !command.selection.collapsed -> "command-glyph-selection"
-                                else -> "command-glyph-native"
-                            }
-                        )
+                        when {
+                            useGlyphCache -> "command-glyph-cache"
+                            command.composition != null -> "command-glyph-composition"
+                            !command.selection.collapsed -> "command-glyph-selection"
+                            else -> "command-glyph-native"
+                        }
+                    )
                         .drawWithCache {
                             val layout = textLayout?.invoke()
                             val stroke = 1.dp.toPx()
@@ -288,14 +288,14 @@ fun ComposeCommandEditor(
                                     val range = highlightRange
                                     val styled =
                                         AnnotatedString.Builder(
-                                                highlightCommand(
-                                                    input.text.text,
-                                                    currentTokens.value,
-                                                    currentDark.value,
-                                                    range.start,
-                                                    range.end,
-                                                )
+                                            highlightCommand(
+                                                input.text.text,
+                                                currentTokens.value,
+                                                currentDark.value,
+                                                range.start,
+                                                range.end,
                                             )
+                                        )
                                             .apply {
                                                 input.text.spanStyles.forEach {
                                                     addStyle(it.item, it.start, it.end)
@@ -367,12 +367,13 @@ fun ComposeCommandEditor(
                                     }
                                 }
                                 if (!selected) drawContent()
-                                if (layout == null) return@onDrawWithContent
+                                if (layout == null || underlines.isEmpty()) return@onDrawWithContent
                                 val scrollX =
                                     when {
                                         editorMode -> 0f
                                         layoutDirection == LayoutDirection.Rtl ->
                                             size.width - layout.size.width + scroll.value
+
                                         else -> -scroll.value.toFloat()
                                     }
                                 val scrollY = if (editorMode) -scroll.value.toFloat() else 0f
@@ -434,10 +435,10 @@ internal fun commandHighlightRange(
     val retainedEnd = if (retained.end == length) length else retained.end - margin
     return if (
         !retained.collapsed &&
-            retained.end <= length &&
-            retained.length <= candidate.length + COMMAND_HIGHLIGHT_CHUNK_SIZE * 2 &&
-            visible.min >= retainedStart &&
-            visible.max <= retainedEnd
+        retained.end <= length &&
+        retained.length <= candidate.length + COMMAND_HIGHLIGHT_CHUNK_SIZE * 2 &&
+        visible.min >= retainedStart &&
+        visible.max <= retainedEnd
     )
         retained
     else candidate
@@ -508,8 +509,8 @@ internal fun commandUnderlineRange(text: CharSequence, start: Int, end: Int): Te
     if (left > 0 && text[left] in '\uDC00'..'\uDFFF' && text[left - 1] in '\uD800'..'\uDBFF') left--
     if (
         right < text.length &&
-            text[right - 1] in '\uD800'..'\uDBFF' &&
-            text[right] in '\uDC00'..'\uDFFF'
+        text[right - 1] in '\uD800'..'\uDBFF' &&
+        text[right] in '\uDC00'..'\uDFFF'
     )
         right++
     return TextRange(left, right)

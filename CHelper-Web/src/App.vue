@@ -63,7 +63,8 @@ const editorValue = shallowRef<EditorValue>({
   selectionStart: 0,
   selectionEnd: 0,
 })
-const syntaxTokens = shallowRef<number[]>([])
+const emptySyntaxTokens = new Uint8Array()
+const syntaxTokens = shallowRef<Uint8Array>(emptySyntaxTokens)
 
 // 软件内核与命令上下文不参与模板渲染，不需要是响应式数据
 let core: CHelperCore | undefined
@@ -162,7 +163,7 @@ function onEditorValueChanged(newEditorValue: EditorValue, refresh = false): voi
     structure.value = '欢迎使用CHelper'
     paramHint.value = '作者：Yancey'
     errorReason.value = ''
-    syntaxTokens.value = []
+    syntaxTokens.value = emptySyntaxTokens
     recreateContext(newEditorValue.text)
     updateSuggestions()
     return

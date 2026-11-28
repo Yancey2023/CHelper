@@ -6,13 +6,13 @@ import {
   setSelectionOffsets as setDomSelectionOffsets,
 } from './EditorSelection'
 import { createCompositionHighlightRuns, createHighlightRuns } from './EditorHighlight'
-import type { EditorComposition } from './EditorHighlight'
+import type { EditorComposition, SyntaxTokens } from './EditorHighlight'
 import type { SelectionOffsets } from './EditorSelection'
 import type { EditorValue } from '../types'
 
 const props = defineProps<{
   modelValue: EditorValue
-  syntaxTokens: number[]
+  syntaxTokens: SyntaxTokens
   dark?: boolean
 }>()
 
@@ -261,6 +261,7 @@ watch(
   outline: 1px solid var(--input);
   outline-offset: -1px;
   overflow: hidden;
+  font-family: ui-monospace, Consolas, monospace;
   font-size: 0.875rem;
   line-height: 1.25rem;
 }

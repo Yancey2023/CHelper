@@ -1,6 +1,8 @@
 import { darkSyntax } from 'virtual:chelper-compose-syntax'
 import type { SelectionOffsets } from './EditorSelection'
 
+export type SyntaxTokens = readonly number[] | Uint8Array
+
 export interface HighlightRun {
   text: string
   color: string
@@ -29,7 +31,11 @@ const lightSyntax: Record<number, string> = {
 }
 
 /** 将逐字符 token 合并成连续颜色片段，供只读高亮层渲染。 */
-export function createHighlightRuns(text: string, tokens: number[], dark = false): HighlightRun[] {
+export function createHighlightRuns(
+  text: string,
+  tokens: SyntaxTokens,
+  dark = false,
+): HighlightRun[] {
   if (text.length === 0) return []
 
   const colors = dark ? darkSyntax : lightSyntax
@@ -50,7 +56,7 @@ export function createHighlightRuns(text: string, tokens: number[], dark = false
 
 export function createCompositionHighlightRuns(
   text: string,
-  tokens: number[],
+  tokens: SyntaxTokens,
   composition: EditorComposition,
   dark = false,
 ): HighlightRun[] {
