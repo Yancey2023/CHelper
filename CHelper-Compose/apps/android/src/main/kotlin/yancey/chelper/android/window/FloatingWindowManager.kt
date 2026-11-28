@@ -20,7 +20,6 @@ package yancey.chelper.android.window
 
 import android.app.Application
 import android.content.Context
-import android.content.res.Configuration
 import android.os.Build
 import android.util.TypedValue
 import android.view.Gravity
@@ -29,8 +28,11 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -113,20 +115,22 @@ class FloatingWindowManager(private val application: Application) {
                     val startupSettings by
                         context.startupState.settings.collectAsStateWithLifecycle()
                     val ready = startupSettings ?: return@setContent
-                    val initialTheme =
-                        CHelperTheme.themeOf(
-                            ready.themeId ?: "MODE_NIGHT_FOLLOW_SYSTEM",
-                            isSystemDarkMode(),
-                        )
+                    val themeId = ready.themeId ?: "MODE_NIGHT_FOLLOW_SYSTEM"
+                    val theme = CHelperTheme.themeOf(themeId, isSystemInDarkTheme())
+                    var previousThemeId by remember { mutableStateOf(themeId) }
+                    // Keep the animation decision for this palette until the next palette change.
+                    val animateColorChanges = remember(theme) { themeId != previousThemeId }
+                    SideEffect { previousThemeId = themeId }
                     val backgroundBitmap =
                         BackgroundStore.INSTANCE.backgroundBitmapFlow.collectAsStateWithLifecycle(
                             initialValue = BackgroundStore.INSTANCE.backgroundBitmap
                         )
                     CHelperTheme(
-                        initialTheme,
+                        theme,
                         backgroundBitmap.value,
                         screenAlphaOverride =
                             if (isFloatingWindowFontAlphaSync) 1.0f else floatingWindowScreenAlpha,
+                        animateColorChanges = animateColorChanges,
                     ) {
                         val navController = rememberNavController()
                         FloatingWindowNavHost(
@@ -220,8 +224,4 @@ class FloatingWindowManager(private val application: Application) {
             }
         }
     }
-
-    private fun isSystemDarkMode(): Boolean =
-        (application.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
 }

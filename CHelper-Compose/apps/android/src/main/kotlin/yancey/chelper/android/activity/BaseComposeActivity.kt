@@ -19,6 +19,7 @@
 package yancey.chelper.android.activity
 
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
 import android.view.ViewTreeObserver
@@ -41,6 +42,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import yancey.chelper.BuildConfig
 import yancey.chelper.android.performance.WindowFrameRecorder
@@ -55,6 +59,7 @@ abstract class BaseComposeActivity : ComponentActivity() {
 
     protected val settingsDataStore by lazy { applicationContext.clientDataStores().settings }
     protected var theme by mutableStateOf(CHelperTheme.Theme.Light)
+    private var animateThemeChanges by mutableStateOf(true)
     private var startupReady by mutableStateOf(false)
     private var frameRecorder: WindowFrameRecorder? = null
     private val performanceState by lazy { WindowPerformanceState(window.decorView) }
@@ -86,51 +91,50 @@ abstract class BaseComposeActivity : ComponentActivity() {
             }
         window.decorView.viewTreeObserver.addOnPreDrawListener(firstFrame)
         lifecycleScope.launch {
-            startupState.settings.collect { settings ->
-                if (settings != null) {
-                    applyTheme(settings.themeId ?: "MODE_NIGHT_FOLLOW_SYSTEM")
+            startupState.settings
+                .filterNotNull()
+                .map { it.themeId ?: "MODE_NIGHT_FOLLOW_SYSTEM" }
+                .distinctUntilChanged()
+                .collect { themeId ->
+                    AppCompatDelegate.setDefaultNightMode(
+                        when (themeId) {
+                            "MODE_NIGHT_NO" -> AppCompatDelegate.MODE_NIGHT_NO
+                            "MODE_NIGHT_YES" -> AppCompatDelegate.MODE_NIGHT_YES
+                            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                        }
+                    )
+                    applyTheme(themeId, application.resources.configuration)
                     startupReady = true
                 }
-            }
         }
     }
 
-    private fun isSystemDarkMode(): Boolean =
-        (application.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val settings = startupState.settings.value ?: return
+        applyTheme(settings.themeId ?: "MODE_NIGHT_FOLLOW_SYSTEM", newConfig, animate = false)
+    }
 
-    private fun applyTheme(themeId: String) {
-        val isDarkBefore =
-            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+    private fun applyTheme(themeId: String, configuration: Configuration, animate: Boolean = true) {
+        val isSystemDark =
+            (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
-        when (themeId) {
-            "MODE_NIGHT_NO" ->
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            "MODE_NIGHT_YES" ->
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            else ->
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-        }
-        theme = CHelperTheme.themeOf(themeId, isSystemDarkMode())
-        val isDarkMode = theme == CHelperTheme.Theme.Dark
-        // The first theme arrives asynchronously; always apply both bar styles from that theme.
+        val newTheme = CHelperTheme.themeOf(themeId, isSystemDark)
+        if (startupReady && theme == newTheme) return
+        animateThemeChanges = animate
+        theme = newTheme
+        // AndroidX retains the first styles for future decor configuration changes.
+        val detectDarkMode: (Resources) -> Boolean = { theme == CHelperTheme.Theme.Dark }
         enableEdgeToEdge(
             statusBarStyle =
-                SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { isDarkMode },
+                SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT, detectDarkMode),
             navigationBarStyle =
                 SystemBarStyle.auto(
                     Color.argb(0xe6, 0xFF, 0xFF, 0xFF),
                     Color.argb(0x80, 0x1b, 0x1b, 0x1b),
-                ) {
-                    isDarkMode
-                },
+                    detectDarkMode,
+                ),
         )
-        if (isDarkBefore != isDarkMode) {
-            resources.configuration.uiMode =
-                (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-                    if (isDarkMode) Configuration.UI_MODE_NIGHT_YES
-                    else Configuration.UI_MODE_NIGHT_NO
-        }
     }
 
     protected fun setContent(parent: CompositionContext? = null, content: @Composable () -> Unit) {
@@ -154,9 +158,9 @@ abstract class BaseComposeActivity : ComponentActivity() {
         ReportDrawnWhen { startupReady }
         if (!startupReady) return
         val background by
-            BackgroundStore.INSTANCE.backgroundBitmapFlow.collectAsStateWithLifecycle(
-                initialValue = BackgroundStore.INSTANCE.backgroundBitmap
-            )
-        CHelperTheme(theme, background) { content() }
+        BackgroundStore.INSTANCE.backgroundBitmapFlow.collectAsStateWithLifecycle(
+            initialValue = BackgroundStore.INSTANCE.backgroundBitmap
+        )
+        CHelperTheme(theme, background, animateColorChanges = animateThemeChanges) { content() }
     }
 }

@@ -18,8 +18,11 @@
 
 package yancey.chelper.ui.designsystem
 
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.TweenSpec
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.InteractionSource
@@ -28,7 +31,10 @@ import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -133,72 +139,77 @@ data class CHelperColors(
     val scrollBar: Color,
 )
 
+private val ColorTransitionSpec = TweenSpec<Color>(600)
+
+@Composable
+private fun Transition<CHelperColors>.paletteColor(
+    label: String,
+    select: (CHelperColors) -> Color,
+): Color = animateColor(transitionSpec = { ColorTransitionSpec }, label = label) { select(it) }.value
+
+@Composable
+private fun animatedPalette(initialColors: CHelperColors, targetColors: CHelperColors): CHelperColors {
+    val state = remember { MutableTransitionState(initialColors) }
+    state.targetState = targetColors
+    val transition = rememberTransition(state, label = "Theme colors")
+    return CHelperColors(
+        mainColor = transition.paletteColor("mainColor", CHelperColors::mainColor),
+        mainColorSecondary = transition.paletteColor("mainColorSecondary", CHelperColors::mainColorSecondary),
+        background = transition.paletteColor("background", CHelperColors::background),
+        backgroundComponent = transition.paletteColor("backgroundComponent", CHelperColors::backgroundComponent),
+        backgroundComponentNoTranslate = transition.paletteColor(
+            "backgroundComponentNoTranslate", CHelperColors::backgroundComponentNoTranslate
+        ),
+        textMain = transition.paletteColor("textMain", CHelperColors::textMain),
+        textBond = transition.paletteColor("textBond", CHelperColors::textBond),
+        textSecondary = transition.paletteColor("textSecondary", CHelperColors::textSecondary),
+        textHint = transition.paletteColor("textHint", CHelperColors::textHint),
+        textErrorReason = transition.paletteColor("textErrorReason", CHelperColors::textErrorReason),
+        underlineErrorReason = transition.paletteColor("underlineErrorReason", CHelperColors::underlineErrorReason),
+        line = transition.paletteColor("line", CHelperColors::line),
+        iconMain = transition.paletteColor("iconMain", CHelperColors::iconMain),
+        scrollBar = transition.paletteColor("scrollBar", CHelperColors::scrollBar),
+    )
+}
+
 @Composable
 fun CHelperTheme(
     theme: CHelperTheme.Theme,
     backgroundBitmap: ImageBitmap?,
     screenAlphaOverride: Float = 1.0f,
+    animateColorChanges: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val targetColor =
+    val palette =
         when (theme) {
             CHelperTheme.Theme.Light -> LightColorPalette
             CHelperTheme.Theme.Dark -> DarkColorPalette
         }
-
-    val animationSpec = TweenSpec<Color>(600)
-    val mainColor = animateColorAsState(targetColor.mainColor, animationSpec)
-    val mainColorSecondary = animateColorAsState(targetColor.mainColorSecondary, animationSpec)
-    val background =
-        animateColorAsState(
-            targetColor.background.copy(alpha = targetColor.background.alpha * screenAlphaOverride),
-            animationSpec,
-        )
-    val backgroundComponent =
-        animateColorAsState(
-            targetColor.backgroundComponent.copy(
-                alpha = targetColor.backgroundComponent.alpha * screenAlphaOverride
+    val targetColors = remember(palette, screenAlphaOverride) {
+        palette.copy(
+            background = palette.background.copy(alpha = palette.background.alpha * screenAlphaOverride),
+            backgroundComponent = palette.backgroundComponent.copy(
+                alpha = palette.backgroundComponent.alpha * screenAlphaOverride
             ),
-            animationSpec,
-        )
-    val backgroundComponentNoTranslate =
-        animateColorAsState(
-            targetColor.backgroundComponentNoTranslate.copy(
-                alpha = targetColor.backgroundComponentNoTranslate.alpha * screenAlphaOverride
+            backgroundComponentNoTranslate = palette.backgroundComponentNoTranslate.copy(
+                alpha = palette.backgroundComponentNoTranslate.alpha * screenAlphaOverride
             ),
-            animationSpec,
         )
-    val textMain = animateColorAsState(targetColor.textMain, animationSpec)
-    val textBond = animateColorAsState(targetColor.textBond, animationSpec)
-    val textSecondary = animateColorAsState(targetColor.textSecondary, animationSpec)
-    val textHint = animateColorAsState(targetColor.textHint, animationSpec)
-    val textErrorReason = animateColorAsState(targetColor.textErrorReason, animationSpec)
-    val underlineErrorReason = animateColorAsState(targetColor.underlineErrorReason, animationSpec)
-    val line = animateColorAsState(targetColor.line, animationSpec)
-    val iconMain = animateColorAsState(targetColor.iconMain, animationSpec)
-    val scrollBar = animateColorAsState(targetColor.scrollBar, animationSpec)
+    }
 
+    val lastImmediateColors = remember { mutableStateOf(targetColors) }
     val colors =
-        CHelperColors(
-            mainColor = mainColor.value,
-            mainColorSecondary = mainColorSecondary.value,
-            background = background.value,
-            backgroundComponent = backgroundComponent.value,
-            backgroundComponentNoTranslate = backgroundComponentNoTranslate.value,
-            textMain = textMain.value,
-            textBond = textBond.value,
-            textSecondary = textSecondary.value,
-            textHint = textHint.value,
-            textErrorReason = textErrorReason.value,
-            underlineErrorReason = underlineErrorReason.value,
-            line = line.value,
-            iconMain = iconMain.value,
-            scrollBar = scrollBar.value,
-        )
+        if (animateColorChanges) {
+            animatedPalette(lastImmediateColors.value, targetColors)
+        } else {
+            // Seed the next manual transition even though this update has no animation.
+            SideEffect { lastImmediateColors.value = targetColors }
+            targetColors
+        }
     val textSelectionColors =
         TextSelectionColors(
-            handleColor = mainColor.value,
-            backgroundColor = mainColorSecondary.value,
+            handleColor = colors.mainColor,
+            backgroundColor = colors.mainColorSecondary,
         )
     CompositionLocalProvider(
         LocalTheme provides theme,

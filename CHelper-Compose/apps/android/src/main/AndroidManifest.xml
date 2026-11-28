@@ -23,6 +23,7 @@
 
         <activity
             android:name=".android.activity.HomeActivity"
+            android:configChanges="orientation|screenLayout|screenSize|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
