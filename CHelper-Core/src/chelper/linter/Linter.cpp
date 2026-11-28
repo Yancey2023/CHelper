@@ -99,7 +99,7 @@ namespace CHelper::Linter {
             const auto &node = *reinterpret_cast<const Node::NodeNamespaceId *>(astNode.node.data);
             std::u16string_view str = astNode.tokens.string();
             XXH64_hash_t strHash = XXH3_64bits(str.data(), str.size() * sizeof(decltype(str)::value_type));
-            if (!state.containsId(node.customContents, strHash)) [[unlikely]] {
+            if (!node.containsId(state, strHash)) [[unlikely]] {
                 state.add(errorReasons, ErrorReasons::unknownId(ErrorReasonLevel::ID_ERROR, astNode.tokens, str));
             }
             return true;

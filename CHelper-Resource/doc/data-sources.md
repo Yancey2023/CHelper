@@ -107,6 +107,13 @@ netease 相对指定的 release 版本**只多不少**。多出的 ID 放在
 参数沿用原来的语法路径，例如 `/recipe give <player: target> <recipe: string>`。
 如果共用节点的多个语法位置对星号的支持不同，应按参数用途拆分节点。
 
+`NAMESPACE_ID` 的 `key` 引用资源包里的 ID 词表。只填写 `contents` 时，
+它定义独立的 ID 词表，省略 `idNamespace` 的条目使用默认命名空间 `minecraft`。
+同时填写 `key` 和 `contents` 时，`contents` 补充该参数专用的选项。
+省略 `idNamespace` 的选项按原名解析和补全，例如 `/loot` 的 `mainhand` 和 `offhand`。
+带有非空 `idNamespace` 的选项补充命名空间 ID。命令参数内联选项的 `description`
+由命令 Wiki 原文和对应的 `data/wiki_patches` 提取。生成后通过 `resources:sync` 同步到内置快照。
+
 ## 已知限制
 
 - 只支持公开仓库：caidlist 与 bedrock-samples 均为公开仓库，无需任何令牌。

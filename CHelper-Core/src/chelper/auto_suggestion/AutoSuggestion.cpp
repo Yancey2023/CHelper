@@ -211,11 +211,21 @@ namespace CHelper::AutoSuggestion {
             std::vector<std::shared_ptr<NormalId>> nameStartOf, nameContain;
             std::vector<std::shared_ptr<NormalId>> namespaceStartOf, namespaceContain;
             std::vector<std::shared_ptr<NamespaceId>> descriptionContain;
+            if (node.literalContents) {
+                for (const auto &item: *node.literalContents) {
+                    const auto match = kmpMatcher.match(item->name);
+                    if (match == 0) {
+                        nameStartOf.push_back(item);
+                    } else if (match != std::u16string::npos ||
+                               (item->description && kmpMatcher.match(*item->description) != std::u16string::npos)) {
+                        nameContain.push_back(item);
+                    }
+                }
+            }
             for (const auto &item: *node.customContents) {
                 //通过名字进行搜索
                 size_t index1 = kmpMatcher.match(item->getIdWithNamespace()->name);
                 if (index1 != std::u16string::npos) [[unlikely]] {
-                    //带有命名空间
                     if (index1 == 0) [[unlikely]] {
                         namespaceStartOf.push_back(item->getIdWithNamespace());
                     } else {

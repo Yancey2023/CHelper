@@ -16,12 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
 #include <chelper/CHelperCore.h>
 #include <chelper/serialization/Serialization.h>
 #include <filesystem>
 #include <gtest/gtest.h>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utf8.h>
 #include <utility>
 #include <vector>
@@ -71,6 +73,74 @@ namespace CHelper::Test {
         for (const auto &command: selectors) {
             auto context = std::unique_ptr<CommandContext>(core->createContext(command));
             EXPECT_TRUE(context->getErrorReasons().empty()) << utf8::utf16to8(command);
+        }
+    }
+
+    TEST(CHelperCoreTest, CommandArgumentsSuggestResourceIds) {
+        const std::filesystem::path resourceDir(RESOURCE_DIR);
+        auto pack = serialization::createCPackByDirectory(resourceDir / "resources" / "beta" / "experiment");
+        ASSERT_NE(pack, nullptr);
+        CHelperCore core(std::shared_ptr<const CPack>(std::move(pack)));
+        struct Case {
+            std::u16string_view command;
+            std::u16string_view id;
+            std::u16string_view applied;
+            std::u16string_view description{};
+        };
+        const Case cases[] = {
+                {u"recipe give @a[family=", u"player", u"recipe give @a[family=player"},
+                {u"/kill @e[family=!mon", u"monster", u"/kill @e[family=!monster"},
+                {u"/kill @a[m=!cre", u"creative", u"/kill @a[m=!creative"},
+                {u"/kill @e[hasitem={item=stick,location=slot.hot", u"slot.hotbar", u"/kill @e[hasitem={item=stick,location=slot.hotbar"},
+                {u"/music play record.ca", u"record.cat", u"/music play record.cat"},
+                {u"/music queue record.ca", u"record.cat", u"/music queue record.cat"},
+                {u"/playanimation @s animation.wolf.angry default 0 true controller.animation.allay.danc", u"controller.animation.allay.dancing",
+                 u"/playanimation @s animation.wolf.angry default 0 true controller.animation.allay.dancing"},
+                {u"/loot give @s kill @e minecraft:diamond_swor", u"minecraft:diamond_sword",
+                 u"/loot give @s kill @e minecraft:diamond_sword"},
+                {u"/loot give @s kill @e ", u"mainhand", u"/loot give @s kill @e mainhand", u"使用执行者主手的物品"},
+                {u"/loot give @s kill @e off", u"offhand", u"/loot give @s kill @e offhand", u"使用执行者副手的物品"},
+        };
+        for (const auto &item: cases) {
+            SCOPED_TRACE(utf8::utf16to8(item.command));
+            const std::unique_ptr<CommandContext> context(core.createContext(item.command));
+            const auto suggestions = context->getSuggestions(item.command.size());
+            const auto suggestion = std::ranges::find_if(suggestions, [&](const auto &candidate) {
+                return candidate.content->name == item.id;
+            });
+            if (suggestion == suggestions.end()) {
+                ADD_FAILURE() << "Missing suggestion " << utf8::utf16to8(item.id);
+                continue;
+            }
+            EXPECT_EQ(context->applySuggestion(*suggestion).first, item.applied);
+            if (!item.description.empty()) {
+                ASSERT_TRUE(suggestion->content->description.has_value());
+                EXPECT_EQ(*suggestion->content->description, item.description);
+            }
+        }
+        for (const std::u16string_view command: {u"/kill @a[family=player]", u"/kill @a[m=0]",
+                                                 u"/loot give @s kill @e mainhand", u"/loot give @s kill @e offhand"}) {
+            SCOPED_TRACE(utf8::utf16to8(command));
+            const std::unique_ptr<CommandContext> context(core.createContext(command));
+            for (const auto &error: context->getErrorReasons()) {
+                ADD_FAILURE() << utf8::utf16to8(error->getMessage()) << " [" << error->start << ", " << error->end << ")";
+            }
+        }
+        for (const auto &[command, code]: {
+                     std::pair{std::u16string_view(u"/loot give @s kill @e minecraft:mainhand"), ErrorReasonCode::UnknownId},
+                     std::pair{std::u16string_view(u"/loot give @s kill @e :offhand"), ErrorReasonCode::TypeMismatch}}) {
+            SCOPED_TRACE(utf8::utf16to8(command));
+            const std::unique_ptr<CommandContext> context(core.createContext(command));
+            const auto errors = context->getErrorReasons();
+            ASSERT_EQ(errors.size(), 1);
+            EXPECT_EQ(errors.front()->getCode(), code);
+        }
+        for (const std::u16string_view command: {u"recipe give @a[family=custom_family] *", u"/music play custom.track"}) {
+            SCOPED_TRACE(utf8::utf16to8(command));
+            const std::unique_ptr<CommandContext> context(core.createContext(command));
+            for (const auto &error: context->getErrorReasons()) {
+                EXPECT_EQ(error->getCode(), ErrorReasonCode::UnknownId) << utf8::utf16to8(error->getMessage());
+            }
         }
     }
 

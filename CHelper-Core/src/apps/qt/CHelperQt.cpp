@@ -18,10 +18,19 @@
 
 #include "CHelperQt.h"
 #include "ui_chelper.h"
+#include <QCache>
 #include <QClipboard>
 #include <QFile>
-#include <QListWidget>
+#include <QListView>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QPixmap>
+#include <QRegularExpression>
+#include <QSet>
 #include <QStringListModel>
+#include <QStyle>
+#include <algorithm>
 #include <cstddef>
 #include <filesystem>
 #include <fmt/xchar.h>
@@ -37,6 +46,105 @@ namespace {
     QString toQString(std::u16string_view string) {
         return QString::fromUtf16(string.data(), static_cast<qsizetype>(string.size()));
     }
+
+    constexpr int wikiIconRole = Qt::UserRole;
+    constexpr int iconSize = 18;
+
+    class SuggestionModel final : public QStringListModel {
+    private:
+        QStringList iconUrls;
+
+    public:
+        using QStringListModel::QStringListModel;
+
+        QVariant data(const QModelIndex &index, int role) const override {
+            if (role == wikiIconRole && index.isValid() && index.row() < iconUrls.size()) {
+                return iconUrls.at(index.row());
+            }
+            return QStringListModel::data(index, role);
+        }
+
+        void setSuggestions(const std::vector<CHelper::AutoSuggestion::Suggestion> &suggestions) {
+            QStringList labels;
+            labels.reserve(static_cast<qsizetype>(suggestions.size()));
+            iconUrls.clear();
+            iconUrls.reserve(labels.capacity());
+            for (const auto &suggestion: suggestions) {
+                const auto &content = *suggestion.content;
+                labels.append(toQString(content.name));
+                if (content.description.has_value()) {
+                    labels.last().append(QStringLiteral(" - ")).append(toQString(*content.description));
+                }
+                const auto *preview = content.preview;
+                iconUrls.append(preview != nullptr && preview->kind == CHelper::SuggestionPreviewKind::ICON
+                                        ? toQString(preview->value)
+                                        : QString{});
+            }
+            setStringList(labels);
+        }
+    };
+
+    class SuggestionIconDelegate final : public QStyledItemDelegate {
+    private:
+        QListView *view;
+        QNetworkAccessManager *network;
+        mutable QSet<QString> pending;
+        mutable QCache<QString, QIcon> icons{256};
+
+        void requestIcon(const QString &url) const {
+            if (pending.size() >= 8 || pending.contains(url)) return;
+            static const QRegularExpression wikiIconUrl(
+                    QStringLiteral(R"(^https://zh\.minecraft\.wiki/images/[A-Za-z0-9_%.()'!+,~\-]+\.(png|gif|webp)$)"));
+            if (!wikiIconUrl.match(url).hasMatch()) return;
+
+            pending.insert(url);
+            QNetworkRequest request{QUrl(url)};
+            request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::SameOriginRedirectPolicy);
+            request.setTransferTimeout(10000);
+            auto *reply = network->get(request);
+            connect(reply, &QNetworkReply::finished, this, [this, reply, url] {
+                QPixmap pixmap;
+                if (reply->error() == QNetworkReply::NoError) {
+                    pixmap.loadFromData(reply->readAll());
+                }
+                if (!pixmap.isNull()) {
+                    pixmap = pixmap.scaled(iconSize, iconSize, Qt::KeepAspectRatio);
+                }
+                icons.insert(url, new QIcon(pixmap));
+                pending.remove(url);
+                reply->deleteLater();
+                view->viewport()->update();
+            });
+        }
+
+    public:
+        explicit SuggestionIconDelegate(QListView *view)
+            : QStyledItemDelegate(view), view(view), network(new QNetworkAccessManager(this)) {}
+
+        QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override {
+            auto size = QStyledItemDelegate::sizeHint(option, index);
+            size.setHeight(std::max(size.height(), iconSize + 2));
+            return size;
+        }
+
+        void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override {
+            const auto url = index.data(wikiIconRole).toString();
+            if (url.isEmpty()) {
+                QStyledItemDelegate::paint(painter, option, index);
+                return;
+            }
+            QStyleOptionViewItem row(option);
+            initStyleOption(&row, index);
+            row.features |= QStyleOptionViewItem::HasDecoration;
+            row.decorationSize = QSize(iconSize, iconSize);
+            if (const auto *icon = icons.object(url)) {
+                row.icon = *icon;
+            } else {
+                requestIcon(url);
+            }
+            view->style()->drawControl(QStyle::CE_ItemViewItem, &row, painter, view);
+        }
+    };
 }// namespace
 
 CHelperApp::CHelperApp(QWidget *parent)
@@ -57,7 +165,9 @@ CHelperApp::CHelperApp(QWidget *parent)
     if (core == nullptr) [[unlikely]] {
         throw std::runtime_error("fail to load cpack");
     }
-    ui->listView->setModel(new QStringListModel(this));
+    ui->listView->setModel(new SuggestionModel(this));
+    ui->listView->setItemDelegate(new SuggestionIconDelegate(ui->listView));
+    ui->listView->setUniformItemSizes(true);
     ui->listView->setMovement(QListView::Static);
     ui->listView->setEditTriggers(QListView::NoEditTriggers);
     ui->listView->setVerticalScrollMode(QListView::ScrollPerPixel);
@@ -115,15 +225,7 @@ void CHelperApp::onSelectionChanged() {
             ui->errorReasonLabel->setText(QString::fromStdU16String(result));
         }
     }
-    std::vector<CHelper::AutoSuggestion::Suggestion> suggestions = context->getSuggestions(cursorPosition);
-    QStringList list;
-    for (const CHelper::AutoSuggestion::Suggestion &suggestion: suggestions) {
-        list.append(toQString(
-                suggestion.content->description.has_value()
-                        ? suggestion.content->name + u" - " + suggestion.content->description.value()
-                        : suggestion.content->name));
-    }
-    reinterpret_cast<QStringListModel *>(ui->listView->model())->setStringList(list);
+    static_cast<SuggestionModel *>(ui->listView->model())->setSuggestions(context->getSuggestions(cursorPosition));
     ui->listView->scrollToTop();
 }
 

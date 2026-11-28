@@ -23,11 +23,11 @@
             "key": "animation"
         },
         "[next_state: string]": {
-            "type": "NORMAL_ID",
+            "type": "STRING",
             "brief": "动画播放完毕后的状态",
             "description": "指定动画播放完毕后的状态",
-            "ignoreError": true,
-            "key": "animationController"
+            "canContainSpace": true,
+            "ignoreLater": false
         },
         "[blend_out_time: float]": {
             "type": "FLOAT",
@@ -42,10 +42,10 @@
             "ignoreLater": false
         },
         "[controller: string]": {
-            "type": "STRING",
+            "type": "NORMAL_ID",
             "description": "指定动画控制器",
-            "canContainSpace": true,
-            "ignoreLater": false,
+            "key": "animationController",
+            "ignoreError": true,
             "brief": "动画控制器"
         }
     }

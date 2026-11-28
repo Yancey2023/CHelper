@@ -110,14 +110,16 @@ namespace CHelper {
                 if constexpr (requires { id->idNamespace; }) {
                     if (id->idNamespace && *id->idNamespace != u"minecraft") {
                         name = id->getIdWithNamespace()->name;
-                    } else if (category == "item" && name.ends_with(u"_dye")) {
-                        setPreview(SuggestionPreviewKind::DYE_COLOR, name);
+                    }
+                }
+                if (media != suggestionMedia.end()) {
+                    if (const auto url = media->second.find(utf8::utf16to8(name)); url != media->second.end()) {
+                        setPreview(kind, url->second);
                         continue;
                     }
                 }
-                if (media == suggestionMedia.end()) continue;
-                if (const auto url = media->second.find(utf8::utf16to8(name)); url != media->second.end()) {
-                    setPreview(kind, url->second);
+                if (category == "item" && name == id->name && name.ends_with(u"_dye")) {
+                    setPreview(SuggestionPreviewKind::DYE_COLOR, name);
                 }
             }
         };

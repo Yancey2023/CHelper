@@ -371,7 +371,7 @@ if(NOT ANDROID AND NOT EMSCRIPTEN)
   endif()
 
   if(CHELPER_BUILD_QT)
-    find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+    find_package(Qt6 REQUIRED COMPONENTS Core Gui Network Widgets)
     file(
       GLOB qtResourcePack
       LIST_DIRECTORIES false
@@ -404,6 +404,6 @@ if(NOT ANDROID AND NOT EMSCRIPTEN)
       CHelperQt PRIVATE QT_NO_KEYWORDS
                         "$<$<CONFIG:Debug>:RESOURCE_DIR=\"${RESOURCE_DIR}\">")
     target_link_libraries(CHelperQt PRIVATE CHelper::Core Qt6::Core Qt6::Gui
-                                            Qt6::Widgets)
+                                            Qt6::Network Qt6::Widgets)
   endif()
 endif()

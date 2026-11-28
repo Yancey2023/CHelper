@@ -125,11 +125,8 @@ namespace CHelper::Node {
     template<>
     struct NodeInitialization<NodeNamespaceId> {
         static void init(NodeNamespaceId &node, const CPack &cpack) {
-            if (node.contents.has_value()) [[likely]] {
-                node.customContents = node.contents.value();
-            } else if (node.key.has_value()) [[likely]] {
-                node.customContents = cpack.getNamespaceId(node.key.value());
-            }
+            const auto localContents = node.contents.value_or(nullptr);
+            node.customContents = node.key.has_value() ? cpack.getNamespaceId(node.key.value()) : localContents;
             if (node.customContents == nullptr) [[unlikely]] {
                 if (node.key.has_value()) [[unlikely]] {
                     throw std::runtime_error(fmt::format("failed to find namespace id in the cpack -> {}", node.key.value()));
@@ -137,12 +134,32 @@ namespace CHelper::Node {
                     throw std::runtime_error("missing content");
                 }
             }
-            // 顶层表由 CPack 统一预热，避免每个引用节点都重新遍历整张表。
-            if (node.contents.has_value())
-                for (const auto &id: *node.customContents) {
-                    id->buildHash();
-                    id->getIdWithNamespace()->buildHash();
+            node.literalContents.reset();
+            if (!localContents) return;
+
+            decltype(node.customContents) combined;
+            for (const auto &id: *localContents) {
+                id->buildHash();
+                if (node.key.has_value() && (!id->idNamespace.has_value() || id->idNamespace->empty())) {
+                    if (!node.literalContents) {
+                        node.literalContents = allocateSharedPmrVectorFromDefault<std::shared_ptr<NormalId>>();
+                    }
+                    node.literalContents->push_back(id);
+                    continue;
                 }
+                id->getIdWithNamespace()->buildHash();
+                if (node.key.has_value()) {
+                    if (!combined) {
+                        combined = allocateSharedPmrVectorFromDefault<std::shared_ptr<NamespaceId>>();
+                        combined->reserve(localContents->size() + node.customContents->size());
+                    }
+                    combined->push_back(id);
+                }
+            }
+            if (combined) {
+                combined->insert(combined->end(), node.customContents->begin(), node.customContents->end());
+                node.customContents = std::move(combined);
+            }
         }
     };
 

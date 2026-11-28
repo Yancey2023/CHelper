@@ -164,12 +164,11 @@
                 "ignoreError": true
             },
             {
-                "type": "STRING",
+                "type": "NORMAL_ID",
                 "id": "value_family",
                 "description": "实体族",
-                "allowMissingString": false,
-                "canContainSpace": false,
-                "ignoreLater": false
+                "key": "entityFamily",
+                "ignoreError": true
             },
             {
                 "type": "NAMESPACE_ID",
@@ -191,12 +190,11 @@
                 "description": "限制范围内的所有槽位中符合条件的物品的总和数量"
             },
             {
-                "type": "STRING",
+                "type": "NORMAL_ID",
                 "id": "value_inventory_location",
                 "description": "物品栏",
-                "allowMissingString": false,
-                "canContainSpace": false,
-                "ignoreLater": false
+                "key": "entitySlot",
+                "ignoreError": true
             },
             {
                 "type": "RANGE",
@@ -347,12 +345,11 @@
                 "right": "symbol_rbrace"
             },
             {
-                "type": "STRING",
+                "type": "NORMAL_ID",
                 "id": "value_game_mode",
                 "description": "游戏模式",
-                "allowMissingString": false,
-                "canContainSpace": false,
-                "ignoreLater": false
+                "key": "gameMode",
+                "ignoreError": true
             },
             {
                 "type": "INTEGER",

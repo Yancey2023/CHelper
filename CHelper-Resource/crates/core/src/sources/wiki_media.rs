@@ -34,9 +34,10 @@ pub(crate) struct MediaSources {
 }
 
 pub(crate) async fn fetch(http: Arc<HttpCache>, ttl: Duration) -> Result<MediaSources> {
-    let (block_page, item_page, effect_page, sounds, definitions) = tokio::try_join!(
+    let (block_page, item_page, entity_page, effect_page, sounds, definitions) = tokio::try_join!(
         parse(&http, &[("page", "基岩版数据值/方块ID")], ttl),
         parse(&http, &[("page", "基岩版数据值/物品ID/1.16.100后")], ttl),
+        parse(&http, &[("page", "基岩版数据值/实体ID")], ttl),
         parse(&http, &[("page", "基岩版数据值")], ttl),
         fetch_sound_links(Arc::clone(&http), ttl),
         sound_fallback::fetch_definitions(&http, "main", ttl),
@@ -44,8 +45,13 @@ pub(crate) async fn fetch(http: Arc<HttpCache>, ttl: Duration) -> Result<MediaSo
     let blocks = icon_links(&block_page, "图标");
     let mut items = blocks.clone();
     let item_icons = icon_links(&item_page, "图标");
+    let entities = icon_links(&entity_page, "图标");
     let effects = icon_links(&effect_page, "效果");
-    if blocks.is_empty() || item_icons.is_empty() || effects.is_empty() || sounds.events.is_empty()
+    if blocks.is_empty()
+        || item_icons.is_empty()
+        || entities.is_empty()
+        || effects.is_empty()
+        || sounds.events.is_empty()
     {
         bail!("中文 Wiki 的基岩版媒体表缺少预期的图标或音效条目");
     }
@@ -56,6 +62,7 @@ pub(crate) async fn fetch(http: Arc<HttpCache>, ttl: Duration) -> Result<MediaSo
     let base = BTreeMap::from([
         ("block".into(), blocks),
         ("item".into(), items),
+        ("entity".into(), entities),
         ("effect".into(), effects),
         ("sound".into(), events),
     ]);
@@ -163,13 +170,10 @@ impl MediaSources {
         for (category, prefixes) in [
             ("block", &["BlockSprite"][..]),
             ("item", &["ItemSprite", "BlockSprite"][..]),
+            ("entity", &["EntitySprite"][..]),
         ] {
             for id in &ids[category] {
-                if id == "air"
-                    || catalog[category].contains_key(id)
-                    || id.contains(':')
-                    || id.contains('/')
-                {
+                if catalog[category].contains_key(id) || id.contains(':') || id.contains('/') {
                     continue;
                 }
                 let names: Vec<_> = prefixes
@@ -191,6 +195,15 @@ impl MediaSources {
                     .get_mut(category)
                     .expect("icon category")
                     .insert(id.clone(), url);
+            }
+        }
+        for category in ["block", "item", "entity"] {
+            let missing: Vec<_> = ids[category]
+                .iter()
+                .filter(|id| !catalog[category].contains_key(*id))
+                .collect();
+            if !missing.is_empty() {
+                tracing::warn!(category, ids = ?missing, "Wiki 暂无对应的补全图标");
             }
         }
         Ok(())

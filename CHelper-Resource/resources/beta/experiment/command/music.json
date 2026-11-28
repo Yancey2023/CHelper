@@ -19,11 +19,11 @@
             }
         },
         "<trackName: string>": {
-            "type": "STRING",
+            "type": "NORMAL_ID",
             "brief": "播放音乐名",
             "description": "指定播放音乐名",
-            "canContainSpace": true,
-            "ignoreLater": false
+            "key": "music",
+            "ignoreError": true
         },
         "[volume: float]|<volume: float>": {
             "type": "FLOAT",

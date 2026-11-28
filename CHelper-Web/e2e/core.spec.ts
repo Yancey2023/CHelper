@@ -72,6 +72,9 @@ test('exposes typed previews through both Wasm suggestion readers', async ({ pag
         ['give @s command_block', 'command_block'],
         ['setblock ~ ~ ~ minecraft:chain_command_block', 'minecraft:chain_command_block'],
         ['playsound mob.imitate.blaze', 'mob.imitate.blaze'],
+        ['summon minecraft:zombie', 'minecraft:zombie'],
+        ['setblock ~ ~ ~ air', 'air'],
+        ['give @s minecraft:air', 'minecraft:air'],
       ].map(([command, id]) => {
         const context = core.createContext(command)
         try {
@@ -94,11 +97,14 @@ test('exposes typed previews through both Wasm suggestion readers', async ({ pag
     'audio',
     'audio',
     'easing',
-    'dyeColor',
+    'icon',
     'icon',
     'icon',
     'icon',
     'audio',
+    'icon',
+    'icon',
+    'icon',
   ])
   for (const [entry, single] of previews) {
     expect(single).toEqual(entry)
@@ -108,7 +114,7 @@ test('exposes typed previews through both Wasm suggestion readers', async ({ pag
       expect(entry.value).toMatch(/^https:\/\/zh\.minecraft\.wiki\/images\/[^/]+\.(ogg|wav)$/)
   }
   expect(previews[4][0].value).toBe('in_quad')
-  expect(previews[5][0].value).toBe('blue_dye')
+  expect(previews[5][0].value).toMatch(/blue-dye\.png$/)
   expect(previews[7][0].value).toMatch(/\/Impulse_Command_Block\.gif$/)
   expect(previews[8][0].value).toMatch(/\/Chain_Command_Block\.gif$/)
 })
@@ -125,7 +131,7 @@ test('uses verified Wiki files for missing previews in each edition', async ({ p
       ['beta-vanilla', 'playsound block.comparator.click', 'block.comparator.click'],
       ['beta-vanilla', 'playsound place.hanging_sign', 'place.hanging_sign'],
       ['beta-experiment', 'playsound mob.baby_nautilus.swim', 'mob.baby_nautilus.swim'],
-      ['netease-vanilla', 'give @s chain', 'chain'],
+      ['netease-vanilla', 'give @s iron_chain', 'iron_chain'],
       [
         'netease-experiment',
         'playsound trial_spawner.charge_activate',
@@ -158,7 +164,7 @@ test('uses verified Wiki files for missing previews in each edition', async ({ p
     { kind: 'audio', value: expect.stringMatching(/\/[^/]+\.(ogg|wav)$/) },
     { kind: 'audio', value: expect.stringMatching(/\/Hanging_Sign_break1\.ogg$/) },
     { kind: 'audio', value: expect.stringMatching(/\/Mob\.nautilus\.swim2\.wav$/) },
-    { kind: 'icon', value: expect.stringMatching(/\/ItemSprite_iron-chain\.png$/) },
+    { kind: 'icon', value: expect.stringMatching(/\/Iron_Chain_%28UD%29_BE1\.png$/) },
     { kind: 'audio', value: expect.stringMatching(/\/Trial_Spawner_ominous_activate\.ogg$/) },
   ])
 })

@@ -35,6 +35,7 @@
 #include <string>
 #include <string_view>
 #include <system_error>
+#include <utf8.h>
 #include <utility>
 #include <vector>
 
@@ -274,6 +275,30 @@ namespace CHelper::Test {
       ],"start":"CUSTOM_ROOT"}}
   ])");
         expectCpackRejected(cpackJson);
+    }
+
+    TEST(CPackValidationTest, BundledEntityBlockAndItemIdsHaveWikiIcons) {
+        const std::filesystem::path resourceDir(RESOURCE_DIR);
+        for (const auto *edition: {"release", "beta", "netease"}) {
+            for (const auto *branch: {"vanilla", "experiment"}) {
+                SCOPED_TRACE(std::string(edition) + "/" + branch);
+                const auto pack = serialization::createCPackByDirectory(resourceDir / "resources" / edition / branch);
+                ASSERT_NE(pack, nullptr);
+                for (const auto *category: {"entity", "block", "item"}) {
+                    SCOPED_TRACE(category);
+                    const auto ids = pack->getNamespaceId(category);
+                    ASSERT_NE(ids, nullptr);
+                    ASSERT_FALSE(ids->empty());
+                    for (const auto &id: *ids) {
+                        SCOPED_TRACE(utf8::utf16to8(id->name));
+                        ASSERT_NE(id->preview, nullptr);
+                        EXPECT_EQ(id->preview->kind, SuggestionPreviewKind::ICON);
+                        EXPECT_TRUE(id->preview->value.starts_with(u"https://zh.minecraft.wiki/images/"));
+                        EXPECT_EQ(id->getIdWithNamespace()->preview, id->preview);
+                    }
+                }
+            }
+        }
     }
 
     TEST(CPackValidationTest, GrammarGraphBinaryRoundTrip) {

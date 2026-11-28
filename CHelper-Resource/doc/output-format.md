@@ -127,7 +127,7 @@ ID 字符串数组。只要类别仍有未翻译 ID 就保留该文件；漏译�
 ## 补全媒体
 
 生成器从中文 Minecraft Wiki 自动抓取基岩版图标和音效表，并按各分支的 ID 生成包根目录的
-`suggestion_media.json`。文件按 `block`、`item`、`effect` 和 `sound` 分类，记录
+`suggestion_media.json`。文件按 `block`、`item`、`entity`、`effect` 和 `sound` 分类，记录
 `https://zh.minecraft.wiki/images/` 下的 PNG、GIF、WebP、Ogg Vorbis 或 WAV 直链。原版 ID 省略
 `minecraft:`，其他命名空间保留完整 ID。`music` 与 `sound` 复用同一份映射。
 常规 `generate` 随版本和 ID 自动生成媒体目录。`mise run resources:pack` 使用内置快照中的

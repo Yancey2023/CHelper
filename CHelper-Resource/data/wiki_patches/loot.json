@@ -121,9 +121,9 @@
         },
         {
             "old": "可以为<code>mainhand</code>（使用执行者主手的物品）、<code>offhand</code>（使用执行者副手的物品），或指定物品ID。",
-            "new": "",
+            "new": "\n:* <code>mainhand</code> — 使用执行者主手的物品。\n:* <code>offhand</code> — 使用执行者副手的物品。",
             "expected_matches": 1,
-            "reason": "删除tool用途后的选项列表旁注；mainhand、offhand仍保留在参数语法中。"
+            "reason": "将工具参数中的两个手部关键字拆为可提取的选项说明，保留物品ID作为同一参数的合法取值。"
         },
         {
             "old": "指定时会先清空相应数量的连续槽位，再按顺序放置物品；空物品堆叠也会正常放置。",

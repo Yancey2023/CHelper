@@ -60,10 +60,20 @@
             "isMustNPC": false
         },
         "[<tool>|mainhand|offhand: string]": {
-            "type": "STRING",
+            "type": "NAMESPACE_ID",
             "description": "指定用于该操作的工具",
-            "canContainSpace": false,
-            "ignoreLater": false,
+            "key": "item",
+            "ignoreError": true,
+            "contents": [
+                {
+                    "name": "mainhand",
+                    "description": "使用执行者主手的物品"
+                },
+                {
+                    "name": "offhand",
+                    "description": "使用执行者副手的物品"
+                }
+            ],
             "brief": "工具"
         },
         "loot": {

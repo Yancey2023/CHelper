@@ -78,6 +78,11 @@ namespace CHelper::Node {
           key(copyPmrStringOptional(key)),
           ignoreError(ignoreError) {}
 
+    bool NodeNamespaceId::containsId(IdMatchCache &matches, XXH64_hash_t hash) const {
+        return (literalContents && matches.containsId(literalContents, hash)) ||
+               matches.containsId(customContents, hash);
+    }
+
     NodeNormalId::NodeNormalId(
             const std::optional<std::string> &id,
             const std::optional<std::u16string> &description,

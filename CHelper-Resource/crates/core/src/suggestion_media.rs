@@ -14,7 +14,7 @@ use std::time::Duration;
 
 const FILENAME: &str = "suggestion_media.json";
 const BRANCHES: [&str; 2] = ["vanilla", "experiment"];
-const CATEGORIES: [&str; 4] = ["block", "item", "effect", "sound"];
+const CATEGORIES: [&str; 5] = ["block", "item", "entity", "effect", "sound"];
 
 pub(crate) async fn fetch(
     config: &Config,

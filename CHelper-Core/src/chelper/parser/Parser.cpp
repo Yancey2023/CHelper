@@ -488,7 +488,7 @@ namespace CHelper::Parser {
                 const TokensView &tokens = result.tokens;
                 std::u16string_view str = tokens.string();
                 XXH64_hash_t strHash = XXH3_64bits(str.data(), str.size() * sizeof(decltype(str)::value_type));
-                if (!tokenReader.idMatches.containsId(node.customContents, strHash)) [[unlikely]] {
+                if (!node.containsId(tokenReader.idMatches, strHash)) [[unlikely]] {
                     return wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::INCOMPLETE, tokens, str));
                 }
             }

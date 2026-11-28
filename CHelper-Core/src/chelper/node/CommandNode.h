@@ -373,6 +373,7 @@ namespace CHelper {
             std::optional<std::shared_ptr<std::pmr::vector<std::shared_ptr<NamespaceId>>>> contents;
             std::optional<bool> ignoreError;
             std::shared_ptr<std::pmr::vector<std::shared_ptr<NamespaceId>>> customContents;
+            std::shared_ptr<std::pmr::vector<std::shared_ptr<NormalId>>> literalContents;
 
             NodeNamespaceId() = default;
 
@@ -380,6 +381,8 @@ namespace CHelper {
                             const std::optional<std::u16string> &description,
                             const std::optional<std::string> &key,
                             bool ignoreError);
+
+            [[nodiscard]] bool containsId(IdMatchCache &matches, XXH64_hash_t hash) const;
         };
 
         namespace NodeBlockType {
