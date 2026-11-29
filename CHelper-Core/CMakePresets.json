@@ -85,7 +85,9 @@
       "binaryDir": "$env{CHELPER_WASM_BUILD_DIR}",
       "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "MinSizeRel"
+        "CMAKE_BUILD_TYPE": "MinSizeRel",
+        "CMAKE_C_FLAGS_MINSIZEREL": "-Oz -DNDEBUG",
+        "CMAKE_CXX_FLAGS_MINSIZEREL": "-Oz -DNDEBUG"
       }
     },
     {

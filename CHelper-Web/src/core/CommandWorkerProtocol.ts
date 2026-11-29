@@ -20,7 +20,7 @@ interface CursorAnalysis {
   firstPage: (Suggestion | null)[]
 }
 
-export interface CommandWorkerCalls {
+export interface CommandAnalysisCalls {
   load: { args: { branch: Branch }; result: number | null }
   analyze: {
     args: Query & { document: number; cursor: number; text?: string }
@@ -30,14 +30,23 @@ export interface CommandWorkerCalls {
   apply: { args: Query & { index: number }; result: EditorCompletion | null }
 }
 
+export interface CommandAnalysisClient {
+  request<Kind extends keyof CommandAnalysisCalls>(
+    kind: Kind,
+    args: CommandAnalysisCalls[Kind]['args'],
+  ): Promise<CommandAnalysisCalls[Kind]['result']>
+  close(): void
+}
+
 export type WorkerRequest = {
-  [Kind in keyof CommandWorkerCalls]: {
+  [Kind in keyof CommandAnalysisCalls]: {
     id: number
     kind: Kind
-    args: CommandWorkerCalls[Kind]['args']
+    args: CommandAnalysisCalls[Kind]['args']
   }
-}[keyof CommandWorkerCalls]
+}[keyof CommandAnalysisCalls]
 
 export type WorkerResponse =
-  | { id: number; value: CommandWorkerCalls[keyof CommandWorkerCalls]['result'] }
+  | { ready: true }
+  | { id: number; value: CommandAnalysisCalls[keyof CommandAnalysisCalls]['result'] }
   | { id: number; error: string }

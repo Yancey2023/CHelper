@@ -1,4 +1,4 @@
-import { CHelperCore, initializeWasm } from '@/core/libCHelperWeb'
+import type { CHelperCore } from '@/core/libCHelperWeb'
 
 export type Branch =
   | 'release-vanilla'
@@ -53,9 +53,15 @@ export const ALL_BRANCH_CHINESE = ALL_BRANCH.map(
 const cpackCache: Partial<Record<Branch, Uint8Array>> = {}
 
 export async function getCore(branch: Branch, signal?: AbortSignal): Promise<CHelperCore> {
-  const [cpack] = await Promise.all([loadCPack(branch, signal), initializeWasm()])
-  signal?.throwIfAborted()
-  return new CHelperCore(cpack)
+  const [cpack, Core] = await Promise.all([
+    loadCPack(branch, signal),
+    import('./libCHelperWeb').then(async ({ CHelperCore, initializeWasm }) => {
+      await initializeWasm()
+      return CHelperCore
+    }),
+  ])
+  if (signal?.aborted) throw signal.reason ?? new DOMException('已取消资源包加载', 'AbortError')
+  return new Core(cpack)
 }
 
 async function loadCPack(branch: Branch, signal?: AbortSignal): Promise<Uint8Array> {

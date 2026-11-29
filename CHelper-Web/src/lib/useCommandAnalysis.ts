@@ -3,11 +3,11 @@ import { DEFAULT_BRANCH } from '@/core/CPackManager'
 import type { Branch } from '@/core/CPackManager'
 import { CommandWorkerClient } from '@/core/CommandWorkerClient'
 import { suggestionPageSize } from '@/core/CommandWorkerProtocol'
-import type { CommandWorkerCalls } from '@/core/CommandWorkerProtocol'
+import type { CommandAnalysisCalls, CommandAnalysisClient } from '@/core/CommandWorkerProtocol'
 import type { Suggestion } from '@/core/libCHelperWeb'
 import type { EditorCompletion, EditorValue } from '@/types'
 
-type Analysis = NonNullable<CommandWorkerCalls['analyze']['result']>
+type Analysis = NonNullable<CommandAnalysisCalls['analyze']['result']>
 
 interface SuggestionList {
   revision: number
@@ -27,13 +27,14 @@ export function useCommandAnalysis() {
   const emptyTokens = new Uint8Array()
   const syntaxTokens = shallowRef<Uint8Array>(emptyTokens)
 
-  let client: CommandWorkerClient | undefined
+  let client: CommandAnalysisClient | undefined
+  let useWorker = true
   let session: number | undefined
   let loadRequest = 0
   let requestedBranch = DEFAULT_BRANCH
   let failedBranch: Branch | undefined
   let documentVersion = 0
-  let workerDocument: number | undefined
+  let analyzedDocument: number | undefined
   let revision = 0
   let analyzing = false
   let disposed = false
@@ -52,22 +53,48 @@ export function useCommandAnalysis() {
     suggestions.value = undefined
   }
 
+  async function getClient(): Promise<CommandAnalysisClient | undefined> {
+    if (client) return client
+    if (useWorker) {
+      try {
+        client = new CommandWorkerClient(() => {
+          if (disposed) return
+          useWorker = false
+          closeClient()
+          void loadBranch(requestedBranch)
+        })
+        return client
+      } catch {
+        useWorker = false
+      }
+    }
+    const { CommandAnalyzer } = await import('@/core/CommandAnalyzer')
+    if (disposed || client) return client
+    const analyzer = new CommandAnalyzer()
+    client = {
+      async request(kind, args) {
+        // 兼容模式下先结束输入事件，再在页面线程解析命令。
+        if (kind === 'analyze') await new Promise<void>((resolve) => setTimeout(resolve, 0))
+        return analyzer.request(kind, args)
+      },
+      close: () => analyzer.close(),
+    }
+    return client
+  }
+
   async function loadBranch(branch: Branch): Promise<void> {
     const request = ++loadRequest
     requestedBranch = branch
     loadError.value = ''
     if (session === undefined) structure.value = 'CHelper正在加载中，请稍候'
     try {
-      client ??= new CommandWorkerClient((error) => {
-        if (disposed) return
-        closeClient()
-        showFailure(requestedBranch, error)
-      })
-      const next = await client.request('load', { branch })
-      if (disposed || request !== loadRequest || next === null) return
+      const current = await getClient()
+      if (!current || disposed || request !== loadRequest) return
+      const next = await current.request('load', { branch })
+      if (disposed || request !== loadRequest || current !== client || next === null) return
       session = next
       activeBranch.value = branch
-      workerDocument = undefined
+      analyzedDocument = undefined
       failedBranch = undefined
       if (!editorValue.value.text) showWelcome()
       invalidateQuery()
@@ -84,7 +111,7 @@ export function useCommandAnalysis() {
   }
 
   function createSuggestions(
-    worker: CommandWorkerClient,
+    owner: CommandAnalysisClient,
     key: { session: number; revision: number },
     result: Analysis,
   ): SuggestionList {
@@ -95,7 +122,7 @@ export function useCommandAnalysis() {
     async function loadPage(start: number): Promise<void> {
       if (!isCurrent()) return
       try {
-        const page = await worker.request('suggestions', { ...key, start })
+        const page = await owner.request('suggestions', { ...key, start })
         if (!page || !isCurrent()) return
         page.forEach((item, index) => items.set(start + index, item))
       } catch (error) {
@@ -114,7 +141,7 @@ export function useCommandAnalysis() {
         const start = index - (index % suggestionPageSize)
         if (!requestedPages.has(start)) {
           requestedPages.add(start)
-          // 列表渲染仅安排读取，结果由 Worker 在当前渲染之外交付。
+          // 列表渲染仅安排读取，结果在当前渲染之外交付。
           queueMicrotask(() => void loadPage(start))
         }
         return undefined
@@ -130,23 +157,23 @@ export function useCommandAnalysis() {
   }
 
   async function analyzeLatest(): Promise<void> {
-    const worker = client
+    const owner = client
     const currentSession = session
-    if (analyzing || !worker || currentSession === undefined) return
+    if (analyzing || !owner || currentSession === undefined) return
 
     analyzing = true
     const key = { session: currentSession, revision }
     const document = documentVersion
     const { text, selectionStart: cursor } = editorValue.value
     try {
-      const result = await worker.request('analyze', {
+      const result = await owner.request('analyze', {
         ...key,
         document,
         cursor,
-        text: workerDocument === document ? undefined : text,
+        text: analyzedDocument === document ? undefined : text,
       })
-      if (!result || worker !== client || currentSession !== session) return
-      workerDocument = document
+      if (!result || owner !== client || currentSession !== session) return
+      analyzedDocument = document
       if (document === documentVersion && result.details) {
         structure.value = result.details.structure
         errorReason.value = result.details.errorReason
@@ -154,10 +181,10 @@ export function useCommandAnalysis() {
       }
       if (key.revision === revision) {
         if (text.length > 0) paramHint.value = result.paramHint
-        if (result.count > 0) suggestions.value = createSuggestions(worker, key, result)
+        if (result.count > 0) suggestions.value = createSuggestions(owner, key, result)
       }
     } catch (error) {
-      if (worker === client && currentSession === session && key.revision === revision) {
+      if (owner === client && currentSession === session && key.revision === revision) {
         showFailure(activeBranch.value ?? requestedBranch, error)
       }
     } finally {
@@ -181,12 +208,12 @@ export function useCommandAnalysis() {
   }
 
   async function applySuggestion(index: number): Promise<EditorCompletion | null> {
-    const worker = client
+    const owner = client
     const query = suggestions.value
     const currentSession = session
-    if (!worker || !query || currentSession === undefined) return null
+    if (!owner || !query || currentSession === undefined) return null
     try {
-      const result = await worker.request('apply', {
+      const result = await owner.request('apply', {
         session: currentSession,
         revision: query.revision,
         index,

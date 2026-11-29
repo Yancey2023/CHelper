@@ -46,6 +46,89 @@ test('retries failed Wasm initialization without reloading the page', async ({ p
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(navigationStart)
 })
 
+for (const failure of ['missing', 'blocked', 'script error', 'silent'] as const) {
+  test(`analyzes on the page when the Worker is ${failure}`, async ({ page }) => {
+    if (failure === 'script error') {
+      await page.route(
+        (url) =>
+          /\/CommandWorker-[\w-]+\.js$/.test(url.pathname) ||
+          (url.pathname.endsWith('/CommandWorker.ts') && url.searchParams.has('worker_file')),
+        (route) => route.abort(),
+      )
+    } else {
+      await page.addInitScript((mode) => {
+        if (mode === 'missing') {
+          Object.defineProperty(window, 'Worker', { value: undefined })
+          Object.defineProperty(AbortSignal.prototype, 'throwIfAborted', { value: undefined })
+        } else if (mode === 'blocked') {
+          window.Worker = new Proxy(Worker, {
+            construct() {
+              throw new DOMException('Worker is blocked', 'SecurityError')
+            },
+          })
+        } else {
+          const idleScript = 'data:text/javascript,'
+          window.Worker = new Proxy(Worker, {
+            construct(NativeWorker) {
+              return new NativeWorker(idleScript)
+            },
+          })
+        }
+      }, failure)
+    }
+
+    await page.goto('/')
+    await expect(page.getByText('欢迎使用CHelper')).toBeVisible({ timeout: 12_000 })
+    await expect(page.getByText('CHelper 内核加载失败')).toBeHidden()
+    const editor = page.getByRole('textbox', { name: '命令输入' })
+    const command = 'give @s minecraft:diam'
+    await editor.fill(command)
+    await page
+      .getByRole('option', { name: /minecraft:diamond/ })
+      .first()
+      .click()
+    await expect(editor).toHaveText(/give @s minecraft:diamond\s*$/)
+    await editor.press('ControlOrMeta+z')
+    await expect(editor).toHaveText(command)
+  })
+}
+
+test('retries a failed page-thread resource load and keeps the command', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }))
+  await page.route('**/*.cpack', (route) => route.fulfill({ status: 503 }), { times: 1 })
+  await page.goto('/')
+  await expect(page.getByText('CHelper 内核加载失败')).toBeVisible()
+  const editor = page.getByRole('textbox', { name: '命令输入' })
+  await editor.fill('give @s minecraft:diam')
+  await page.getByRole('button', { name: '重试' }).click()
+  await expect(page.getByRole('option', { name: /minecraft:diamond/ }).first()).toBeVisible()
+  await expect(page.getByText('CHelper 内核加载失败')).toBeHidden()
+  await expect(editor).toHaveText('give @s minecraft:diam')
+})
+
+test('recovers the open command if the Worker fails after startup', async ({ page }) => {
+  const spawned = page.waitForEvent('worker', (worker) => worker.url().includes('CommandWorker'))
+  await page.goto('/')
+  const worker = await spawned
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+  const editor = page.getByRole('textbox', { name: '命令输入' })
+  await editor.fill('give @s minecraft:diam')
+  await expect(page.getByRole('option', { name: /minecraft:diamond/ }).first()).toBeVisible()
+
+  const closed = new Promise<void>((resolve) => worker.once('close', () => resolve()))
+  await worker.evaluate(() => {
+    setTimeout(() => {
+      throw new Error('测试 Worker 运行失败')
+    }, 20)
+  })
+  await closed
+  await expect(editor).toHaveText('give @s minecraft:diam')
+  await editor.fill('give @s minecraft:ston')
+  await expect(page.getByRole('option', { name: /minecraft:stone/ }).first()).toBeVisible()
+  await expect(page.getByText('CHelper 内核加载失败')).toBeHidden()
+  expect(page.workers()).toHaveLength(0)
+})
+
 test('keeps editing while analysis is pending and drops an older document result', async ({
   page,
 }) => {

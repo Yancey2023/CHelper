@@ -148,11 +148,21 @@ Web 应用保留整条命令和 UTF-16 选区，高亮只生成可见区间的�
 | 仅四个词法与解析源文件 `-O3`，链接 `-Os` | 57.2、58.8 ms | 81.4、83.5 ms | 124.3、102.2 ms | 207,913 字节 |
 | 全部 `-O3` 编译，链接 `-Os` | 54.0、51.9 ms | 78.3、75.2 ms | 103.2、89.7 ms | 264,076 字节 |
 
-生产包采用第二种。两轮 `tellraw` 分析 P50 降低 7.7% 和 13.6%，gzip 增加 5,939 字节。仅改链接选项的先行对照未测得稳定收益。通过 `mise run web:build` 生成的 Wasm 与第二种候选的 SHA-256 相同。这里测量的是内核执行耗时。原始记录位于 `build/mise-validation/ui-jank-audit/web-wasm-*-paired.log`。 [Emscripten 编译与链接优化](https://emscripten.org/docs/optimizing/Optimizing-Code)
+当时采用了第二种方案。两轮 `tellraw` 分析 P50 降低 7.7% 和 13.6%，gzip 增加 5,939 字节。仅改链接选项的先行对照未测得稳定收益。通过 `mise run web:build` 生成的 Wasm 与第二种候选的 SHA-256 相同。这里测量的是内核执行耗时。原始记录位于 `build/mise-validation/ui-jank-audit/web-wasm-*-paired.log`。 [Emscripten 编译与链接优化](https://emscripten.org/docs/optimizing/Optimizing-Code)
 
 可见 Edge 窗口交错运行量产包，同一条长 `tellraw` 从粘贴到命令结构更新，原版两轮为 308.5、733.3 ms，优化版为 364.1、265.6 ms。四轮均验证完整复制、删除和撤销，并在长命令内连续输入 24 字符。96 次按键均匹配到后续呈现，原版两轮按键到首次新提交呈现 P95 为 20.0、25.1 ms，优化版为 24.8、20.7 ms，未观察到稳定的呈现改善。发送分析请求的同步 `postMessage` 耗时 P95 为 0.4–1.5 ms，每轮 24 次输入合并为 6–9 个完整文档请求。
 
 原版最慢一次连续输入等待呈现 125.3 ms。该次浏览器输入任务耗时 59.5 ms，包含 11.6 ms 同步布局，之后 CodeMirror 的 `MutationObserver` 回调用时 41.5 ms。优化版也观测到同一回调用时 12.4 ms，对应按键到呈现 31.4 ms。原始日志和轨迹位于 `build/mise-validation/ui-jank-audit/web-selective-wasm-*`。
+
+生产包随后将体积设为优先目标。使用 Emscripten 7.0.0 重建同一套 Web 内核，并用 gzip 级别 6 比较生成的 Wasm。
+
+| 编译和链接 | Wasm 字节数 | gzip 字节数 |
+| --- | ---: | ---: |
+| 四个源文件 `-O3`，其余 `-Os`，链接 `-Os` | 556,954 | 210,146 |
+| 全部 `-Os` | 540,364 | 204,081 |
+| 全部 `-Oz` | 421,045 | 172,103 |
+
+生产包现在统一使用 `-Oz` 编译和链接。Wasm 原始体积较局部 `-O3` 版缩小 24.4%，gzip 后缩小 18.1%。
 
 ### Web 长命令连续输入
 
