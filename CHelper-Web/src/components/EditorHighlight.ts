@@ -1,17 +1,10 @@
+import { ChangeSet, RangeSetBuilder, StateEffect, StateField } from '@codemirror/state'
+import type { ChangeDesc } from '@codemirror/state'
+import { Decoration, EditorView, ViewPlugin } from '@codemirror/view'
+import type { DecorationSet, ViewUpdate } from '@codemirror/view'
 import { darkSyntax } from 'virtual:chelper-compose-syntax'
-import type { SelectionOffsets } from './EditorSelection'
 
 export type SyntaxTokens = readonly number[] | Uint8Array
-
-export interface HighlightRun {
-  text: string
-  color: string
-  preedit?: boolean
-}
-
-export interface EditorComposition extends SelectionOffsets {
-  text: string
-}
 
 const lightSyntax: Record<number, string> = {
   1: '#4fad63', // boolean
@@ -30,42 +23,91 @@ const lightSyntax: Record<number, string> = {
   14: '#0fa0c8', // literal
 }
 
-/** 将逐字符 token 合并成连续颜色片段，供只读高亮层渲染。 */
-export function createHighlightRuns(
-  text: string,
-  tokens: SyntaxTokens,
-  dark = false,
-): HighlightRun[] {
-  if (text.length === 0) return []
-
-  const colors = dark ? darkSyntax : lightSyntax
-  const defaultColor = dark ? 'var(--foreground)' : '#000000'
-  const runs: HighlightRun[] = []
-  let start = 0
-  let runColor = colors[tokens[0]] ?? defaultColor
-  for (let index = 1; index < text.length; index++) {
-    const color = colors[tokens[index]] ?? defaultColor
-    if (color === runColor) continue
-    runs.push({ text: text.slice(start, index), color: runColor })
-    start = index
-    runColor = color
+export function syntaxColors(dark: boolean): Record<string, string> {
+  const colors: Record<string, string> = {
+    '--command-text': dark ? 'var(--foreground)' : '#000000',
   }
-  runs.push({ text: text.slice(start), color: runColor })
-  return runs
+  for (const [token, color] of Object.entries(dark ? darkSyntax : lightSyntax)) {
+    colors[`--command-token-${token}`] = color
+  }
+  return colors
 }
 
-export function createCompositionHighlightRuns(
-  text: string,
-  tokens: SyntaxTokens,
-  composition: EditorComposition,
-  dark = false,
-): HighlightRun[] {
-  const start = Math.min(composition.start, text.length)
-  // 组字替换原选区，后缀在新文本中的偏移会随预编辑串长度改变。
-  const end = Math.max(start, text.length - (composition.text.length - composition.end))
-  return [
-    ...createHighlightRuns(text.slice(0, start), tokens, dark),
-    { text: text.slice(start, end), color: 'transparent', preedit: true },
-    ...createHighlightRuns(text.slice(end), tokens.slice(composition.end), dark),
-  ]
+const tokenMarks = new Map(
+  Object.keys(lightSyntax).map((token) => [
+    Number(token),
+    Decoration.mark({
+      class: 'command-token',
+      attributes: { style: `color: var(--command-token-${token})` },
+    }),
+  ]),
+)
+
+export const setEditorSyntax = StateEffect.define<SyntaxTokens>()
+interface SyntaxSnapshot {
+  tokens: SyntaxTokens
+  changes: ChangeDesc
 }
+
+const syntax = StateField.define<SyntaxSnapshot | undefined>({
+  create: () => undefined,
+  update(snapshot, transaction) {
+    for (const effect of transaction.effects) {
+      if (effect.is(setEditorSyntax)) {
+        return { tokens: effect.value, changes: ChangeSet.empty(transaction.newDoc.length) }
+      }
+    }
+    if (snapshot && transaction.docChanged) {
+      return { tokens: snapshot.tokens, changes: snapshot.changes.composeDesc(transaction.changes) }
+    }
+    return snapshot
+  },
+})
+
+function visibleMarks(view: EditorView): DecorationSet {
+  const snapshot = view.state.field(syntax)
+  if (!snapshot?.tokens.length) return Decoration.none
+
+  const marks = new RangeSetBuilder<Decoration>()
+  // 保留未修改区间的高亮，预编辑文本交给系统输入法。仅处理编辑器实际渲染的区间。
+  snapshot.changes.iterGaps((oldStart, newStart, length) => {
+    for (const { from, to } of view.visibleRanges) {
+      const offset = oldStart - newStart
+      let position = Math.max(from, newStart)
+      const end = Math.min(to, newStart + length, snapshot.tokens.length - offset)
+      while (position < end) {
+        const token = snapshot.tokens[position + offset]
+        let next = position + 1
+        while (next < end && snapshot.tokens[next + offset] === token) next++
+        const mark = tokenMarks.get(token)
+        if (mark) marks.add(position, next, mark)
+        position = next
+      }
+    }
+  })
+  return marks.finish()
+}
+
+export const editorSyntax = [
+  syntax,
+  ViewPlugin.fromClass(
+    class {
+      decorations: DecorationSet
+
+      constructor(view: EditorView) {
+        this.decorations = visibleMarks(view)
+      }
+
+      update(update: ViewUpdate): void {
+        if (
+          update.viewportChanged ||
+          update.docChanged ||
+          update.startState.field(syntax) !== update.state.field(syntax)
+        ) {
+          this.decorations = visibleMarks(update.view)
+        }
+      }
+    },
+    { decorations: (plugin) => plugin.decorations },
+  ),
+]

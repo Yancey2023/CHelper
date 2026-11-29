@@ -18,7 +18,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = defineProps<{
   index: number
-  suggestion: Suggestion | null
+  suggestion: Suggestion | null | undefined
   measure: (element: HTMLElement | null) => void
   gapAfter: boolean
   audioState?: SuggestionAudioState
@@ -68,8 +68,11 @@ function measureRow(row: Element | ComponentPublicInstance | null): void {
       v-bind="{ ...$attrs, style: undefined }"
       :ref="measureRow"
       :value="index"
-      :disabled="!suggestion"
+      :disabled="suggestion === null"
+      :aria-busy="suggestion === undefined || undefined"
+      :aria-label="suggestion === undefined ? '正在加载建议' : undefined"
       class="group w-full pb-(--suggestion-gap) outline-none"
+      :class="{ 'min-h-[76px]': suggestion === undefined }"
       @select.prevent="$emit('apply', index)"
     >
       <Card

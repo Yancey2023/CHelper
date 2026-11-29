@@ -52,16 +52,17 @@ export const ALL_BRANCH_CHINESE = ALL_BRANCH.map(
 
 const cpackCache: Partial<Record<Branch, Uint8Array>> = {}
 
-export async function getCore(branch: Branch): Promise<CHelperCore> {
-  const [cpack] = await Promise.all([loadCPack(branch), initializeWasm()])
+export async function getCore(branch: Branch, signal?: AbortSignal): Promise<CHelperCore> {
+  const [cpack] = await Promise.all([loadCPack(branch, signal), initializeWasm()])
+  signal?.throwIfAborted()
   return new CHelperCore(cpack)
 }
 
-async function loadCPack(branch: Branch): Promise<Uint8Array> {
+async function loadCPack(branch: Branch, signal?: AbortSignal): Promise<Uint8Array> {
   const cached = cpackCache[branch]
   if (cached !== undefined) return cached
 
-  const response = await fetch(getRealFileName(branch))
+  const response = await fetch(getRealFileName(branch), { signal })
   if (!response.ok) {
     throw new Error(`fail to download cpack (${branch}): ${response.status} ${response.url}`)
   }

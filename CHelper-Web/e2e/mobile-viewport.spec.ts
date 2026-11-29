@@ -21,15 +21,21 @@ test('raises the input bar before a delayed keyboard resize reaches the page', a
   await page.goto('/')
   const editor = page.getByRole('textbox', { name: '命令输入' })
   const footer = page.getByRole('contentinfo')
+  const completions = page.getByRole('listbox', { name: '命令补全' })
   const footerBottom = () => footer.evaluate((element) => element.getBoundingClientRect().bottom)
+  const completionHeight = await completions.evaluate((element) => element.clientHeight)
 
   await editor.tap()
   await expect.poll(footerBottom, { timeout: 350 }).toBeLessThan(550)
   await expect.poll(footerBottom).toBeLessThan(360)
+  expect(await completions.evaluate((element) => element.clientHeight)).toBe(completionHeight)
   await expect(editor).toBeFocused()
 
   await resizeVisualViewport(page, 350, 0)
   await expect.poll(footerBottom).toBe(342)
+  await expect
+    .poll(() => completions.evaluate((element) => element.clientHeight))
+    .toBeLessThan(completionHeight)
   await expect(editor).toBeFocused()
 
   await resizeVisualViewport(page, 600, 0)

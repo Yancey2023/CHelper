@@ -1,14 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 
-// 内核加载失败是 App 自己处理的 UI 状态，mock 掉真实的 wasm 加载
+// 模拟 Worker 返回加载失败，检查页面的错误与重试状态。
 vi.mock('@/core/CPackManager', () => ({
   DEFAULT_BRANCH: 'release-experiment',
   ALL_BRANCH: ['release-experiment'],
   ALL_BRANCH_CHINESE: ['正式版-实验性玩法-1.21.132.1'],
-  getCore: vi.fn(async () => {
-    throw new Error('模拟内核加载失败')
-  }),
+}))
+vi.mock('@/core/CommandWorkerClient', () => ({
+  CommandWorkerClient: class {
+    request = vi.fn(async () => {
+      throw new Error('模拟内核加载失败')
+    })
+    close() {}
+  },
 }))
 
 import App from './App.vue'

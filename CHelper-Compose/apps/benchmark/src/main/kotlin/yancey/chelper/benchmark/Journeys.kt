@@ -98,34 +98,37 @@ fun MacrobenchmarkScope.library() {
 }
 
 fun MacrobenchmarkScope.prepareLongCommand() {
-    home()
     val command =
         "titleraw @a actionbar {\"rawtext\":[" +
             (1..200).joinToString(",") { "{\"text\":\"benchmark_$it\"}" } +
             "]}"
-    device.homeText("设置").click()
-    val settings = device.requireTag("settings-list")
-    settings.scrollUntil(Direction.DOWN, Until.hasObject(By.res("setting-syntax-highlight")))
-    val toggle = device.requireTag("setting-syntax-highlight").findObject(By.checkable(true))
-    check(toggle != null && toggle.isChecked) { "Long-command benchmark requires syntax colors" }
-    settings.scrollUntil(Direction.DOWN, Until.hasObject(By.res("setting-highlight-limit")))
-    val limitRow = device.requireTag("setting-highlight-limit")
-    val description =
-        limitRow.text.orEmpty() +
-            limitRow.findObjects(By.textContains("当前限制:")).joinToString { it.text.orEmpty() }
-    val limit = Regex("当前限制: (\\d+) 字符").find(description)?.groupValues?.get(1)?.toIntOrNull()
-    check(limit != null && command.length < limit) {
-        "Long command exceeds the configured highlighting threshold: $limit"
+    val hasEditor = device.hasObject(By.res("command-editor"))
+    val singleLineEditor = device.hasObject(By.descContains("长按进入多行编辑"))
+    if (!hasEditor || !singleLineEditor) {
+        home()
+        device.homeText("应用模式").click()
     }
-    device.pressBack()
-    device.requireTag("home-actions")
-    device.homeText("应用模式").click()
-    val editor = device.requireTag("command-editor")
-    editor.click()
+    var editor = device.requireTag("command-editor")
+    if (!editor.isFocused) editor.click()
+    val glyphCache = By.res("command-glyph-cache")
+    if (!editor.text.isNullOrEmpty()) {
+        // Start each measured scroll with a fresh layout, even if the editor stayed open.
+        editor.clear()
+        check(device.wait(Until.gone(glyphCache), 5_000)) { "Editor did not clear" }
+        editor = device.requireTag("command-editor")
+    }
     editor.text = command
-    // Warm the real command engine and wait for its syntax colors before measuring scrolling.
+    // The editor uses this cache only when the engine has supplied syntax colors for a long line.
     device.waitForIdle(1_000)
-    device.requireTag("command-glyph-cache")
+    check(device.wait(Until.hasObject(glyphCache), 15_000)) {
+        val length = device.findObject(By.res("command-editor"))?.text?.length
+        val isSingleLine = device.hasObject(By.descContains("长按进入多行编辑"))
+        "Long-command editor did not enter the glyph cache " +
+            "(text length: $length/${command.length}, single line: $isSingleLine)"
+    }
+    check(device.requireTag("command-editor").text == command) {
+        "The long-command editor did not retain the benchmark text"
+    }
 }
 
 fun MacrobenchmarkScope.scrollLongCommand() {

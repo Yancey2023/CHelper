@@ -1,205 +1,68 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount, type VueWrapper } from '@vue/test-utils'
+import { EditorView } from '@codemirror/view'
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
 import Editor from './Editor.vue'
-import { setSelectionOffsets } from './EditorSelection'
 import type { EditorValue } from '../types'
 
-const initialValue: EditorValue = {
-  text: '',
-  selectionStart: 0,
-  selectionEnd: 0,
+const initialValue: EditorValue = { text: 'give @s', selectionStart: 0, selectionEnd: 4 }
+const tokens = new Uint8Array([7, 7, 7, 7, 0, 6, 14])
+
+function mountEditor() {
+  const wrapper = mount(Editor, {
+    props: { modelValue: initialValue, syntaxTokens: tokens },
+    attachTo: document.body,
+  })
+  const view = EditorView.findFromDOM(wrapper.get('.editor').element as HTMLElement)!
+  return { wrapper, view }
 }
-
-const textValue: EditorValue = {
-  text: 'hello world',
-  selectionStart: 0,
-  selectionEnd: 0,
-}
-
-const fullTextValue: EditorValue = {
-  text: 'hello world',
-  selectionStart: 0,
-  selectionEnd: 11,
-}
-
-const wrappers: VueWrapper[] = []
-
-function getEditor(wrapper: VueWrapper): HTMLDivElement {
-  return wrapper.get('.editor').element as HTMLDivElement
-}
-
-function latestModelValue(wrapper: VueWrapper): EditorValue {
-  const events = wrapper.emitted('update:modelValue')
-  return events?.[events.length - 1]?.[0] as EditorValue
-}
-
-afterEach(() => {
-  for (const wrapper of wrappers.splice(0)) {
-    wrapper.unmount()
-  }
-  vi.restoreAllMocks()
-  window.getSelection()?.removeAllRanges()
-  document.body.innerHTML = ''
-})
 
 describe('Editor', () => {
-  it('emits both offsets for a Ctrl+A-like or mobile select-all range', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-    await wrapper.setProps({ modelValue: textValue })
-    const editor = getEditor(wrapper)
-    const range = document.createRange()
-    range.selectNodeContents(editor)
-    const selection = window.getSelection()
-    selection?.removeAllRanges()
-    selection?.addRange(range)
-
-    document.dispatchEvent(new Event('selectionchange'))
-
-    expect(latestModelValue(wrapper)).toEqual({
-      text: 'hello world',
-      selectionStart: 0,
-      selectionEnd: 11,
-    })
-  })
-
-  it('updates the separate highlight layer without touching editable DOM or Selection', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-    await wrapper.setProps({ modelValue: fullTextValue })
-    const editor = getEditor(wrapper)
-    const editableHtml = editor.innerHTML
-    setSelectionOffsets(editor, 0, 11)
-
-    await wrapper.setProps({ syntaxTokens: new Array(11).fill(7) })
-
-    expect(editor.innerHTML).toBe(editableHtml)
-    expect(editor.querySelectorAll('span')).toHaveLength(0)
-    expect(wrapper.get('.editor-highlight').text()).toBe('hello world')
-    expect(wrapper.get('.editor-highlight').findAll('span[style]')).not.toHaveLength(0)
-    expect(window.getSelection()?.toString()).toBe('hello world')
-  })
-
-  it('does not restore a stale model selection while the editor owns focus', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-    await wrapper.setProps({ modelValue: textValue })
-    const editor = getEditor(wrapper)
-    setSelectionOffsets(editor, 0, 11)
-    vi.spyOn(document, 'activeElement', 'get').mockReturnValue(editor)
-
-    await wrapper.setProps({
-      modelValue: { ...textValue, selectionStart: 11, selectionEnd: 11 },
-    })
-
-    expect(window.getSelection()?.toString()).toBe('hello world')
-  })
-
-  it('applies external text and its complete selection together', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-
-    await wrapper.setProps({
-      modelValue: { text: 'abc', selectionStart: 1, selectionEnd: 3 },
-    })
-
-    expect(getEditor(wrapper).textContent).toBe('abc')
-    expect(window.getSelection()?.toString()).toBe('bc')
-  })
-
-  it('does not rewrite editable DOM during composition and publishes on compositionend', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-    await wrapper.setProps({ modelValue: textValue })
-    const editor = getEditor(wrapper)
-    setSelectionOffsets(editor, 11, 11)
-    editor.dispatchEvent(new CompositionEvent('compositionstart'))
-    await wrapper.vm.$nextTick()
-    editor.textContent = 'hello world命'
-    setSelectionOffsets(editor, 12, 12)
-    const compositionHtml = editor.innerHTML
-    const emittedBeforeInput = wrapper.emitted('update:modelValue')?.length ?? 0
-
-    editor.dispatchEvent(
-      new InputEvent('input', { bubbles: true, inputType: 'insertCompositionText' }),
-    )
-    document.dispatchEvent(new Event('selectionchange'))
-    await wrapper.setProps({ modelValue: fullTextValue, syntaxTokens: new Array(11).fill(7) })
-
-    expect(editor.innerHTML).toBe(compositionHtml)
-    expect(wrapper.get('.editor-shell').classes()).toContain('composing')
-    expect(wrapper.get('.editor-highlight').text()).toBe('hello world命')
-    expect(wrapper.get('.editor-highlight-preedit').text()).toBe('命')
-    expect(wrapper.emitted('update:modelValue')?.length ?? 0).toBe(emittedBeforeInput)
-
-    editor.dispatchEvent(new CompositionEvent('compositionend'))
-    await wrapper.vm.$nextTick()
-    expect(latestModelValue(wrapper)).toEqual({
-      text: 'hello world命',
-      selectionStart: 12,
-      selectionEnd: 12,
-    })
-  })
-
-  it('emits a collapsed range after replacing selected text', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-    await wrapper.setProps({ modelValue: fullTextValue })
-    const editor = getEditor(wrapper)
-    editor.textContent = 'abc'
-    setSelectionOffsets(editor, 3, 3)
-    editor.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText' }))
-
-    expect(latestModelValue(wrapper)).toEqual({
-      text: 'abc',
-      selectionStart: 3,
-      selectionEnd: 3,
-    })
-  })
-
-  it('uses beforeinput for single-line behavior without intercepting keyboard shortcuts', async () => {
-    const wrapper = mount(Editor, {
-      props: { modelValue: initialValue, syntaxTokens: [] },
-      attachTo: document.body,
-    })
-    wrappers.push(wrapper)
-    await wrapper.setProps({ modelValue: textValue })
-    const editor = getEditor(wrapper)
-    const paragraph = new InputEvent('beforeinput', {
-      bubbles: true,
-      cancelable: true,
-      inputType: 'insertParagraph',
-    })
-    editor.dispatchEvent(paragraph)
-    expect(paragraph.defaultPrevented).toBe(true)
-
-    for (const key of ['a', 'z', 'y', 'Backspace', 'Delete']) {
-      const event = new KeyboardEvent('keydown', {
-        bubbles: true,
-        cancelable: true,
-        ctrlKey: key === 'a',
-        key,
+  it('applies external text and selection without emitting the change back', async () => {
+    const { wrapper, view } = mountEditor()
+    try {
+      await wrapper.setProps({
+        modelValue: { text: 'say abc', selectionStart: 4, selectionEnd: 7 },
+        syntaxTokens: new Uint8Array([7, 7, 7, 0, 11, 11, 11]),
       })
-      editor.dispatchEvent(event)
-      expect(event.defaultPrevented).toBe(false)
+      expect(view.state.doc.toString()).toBe('say abc')
+      expect(view.state.selection.main).toMatchObject({ from: 4, to: 7 })
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('emits UTF-16 selections and preserves the focused range when highlighting changes', async () => {
+    const { wrapper, view } = mountEditor()
+    try {
+      view.focus()
+      view.dispatch({ selection: { anchor: 2, head: 6 } })
+      expect(wrapper.emitted('update:modelValue')).toEqual([
+        [{ text: 'give @s', selectionStart: 2, selectionEnd: 6 }],
+      ])
+      await wrapper.setProps({ syntaxTokens: new Uint8Array([7, 7, 7, 7]) })
+      expect(view.state.selection.main).toMatchObject({ from: 2, to: 6 })
+      expect(wrapper.findAll('.command-token').map((token) => token.text())).toEqual(['give'])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('keeps syntax on both sides of an edit until the new token snapshot arrives', () => {
+    const { wrapper, view } = mountEditor()
+    try {
+      view.dispatch({ changes: { from: 5, insert: '你🙂' }, selection: { anchor: 8 } })
+      expect(view.state.doc.toString()).toBe('give 你🙂@s')
+      expect(wrapper.findAll('.command-token').map((token) => token.text())).toEqual([
+        'give',
+        '@',
+        's',
+      ])
+      expect(wrapper.emitted('update:modelValue')).toEqual([
+        [{ text: 'give 你🙂@s', selectionStart: 8, selectionEnd: 8 }],
+      ])
+    } finally {
+      wrapper.unmount()
     }
   })
 })

@@ -1,4 +1,4 @@
-import { onBeforeUnmount, shallowRef } from 'vue'
+import { onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
 
 export interface SuggestionAudioState {
   index: number
@@ -33,15 +33,13 @@ export function useSuggestionAudio(onError: () => void) {
     const state = audioPreview.value
     if (element !== player || !state) return
     const duration = Number.isFinite(element.duration) ? element.duration : 0
-    const currentTime = Math.min(element.currentTime, duration)
-    if (state.currentTime !== currentTime || state.duration !== duration) {
-      audioPreview.value = { ...state, currentTime, duration }
-    }
+    state.duration = duration
+    state.currentTime = Math.min(element.currentTime, duration)
   }
 
   function setStatus(status: SuggestionAudioState['status']): void {
     const state = audioPreview.value
-    if (state && state.status !== status) audioPreview.value = { ...state, status }
+    if (state) state.status = status
   }
 
   function toggleAudio(index: number, url: string): void {
@@ -49,7 +47,13 @@ export function useSuggestionAudio(onError: () => void) {
       releaseAudio()
       const element = new Audio(url)
       player = element
-      audioPreview.value = { index, status: 'paused', currentTime: 0, duration: 0 }
+      // Keep the preview identity stable so playback updates only its controls.
+      audioPreview.value = shallowReactive<SuggestionAudioState>({
+        index,
+        status: 'paused',
+        currentTime: 0,
+        duration: 0,
+      })
       const update = () => updateProgress(element)
       element.onloadedmetadata = update
       element.ondurationchange = update

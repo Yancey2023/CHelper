@@ -34,19 +34,24 @@ import yancey.chelper.ui.feature.command.ComposeCommandEditor
 
 @OptIn(ExperimentalFoundationApi::class)
 class ComposeCommandEditorTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule
+    val compose = createComposeRule()
 
     @Test
     fun longLeftToRightTextKeepsVisibleGlyphsWhileScrollingAndSelecting() {
         val text = "say 你好🙂 @e[type=pig] ".repeat(100)
         val command = TextFieldState(text, TextRange.Zero)
-        val tokens = IntArray(text.length) { if (text[it] in '\uD800'..'\uDFFF') 6 else it % 8 }
+        val tokens =
+            mutableStateOf(
+                IntArray(text.length) { if (text[it] in '\uD800'..'\uDFFF') 6 else it % 8 }
+            )
+        val theme = mutableStateOf(CHelperTheme.Theme.Light)
         compose.setContent {
-            CHelperTheme(CHelperTheme.Theme.Light, null) {
+            CHelperTheme(theme.value, null) {
                 ComposeCommandEditor(
                     command,
                     false,
-                    tokens,
+                    tokens.value,
                     emptyList(),
                     Modifier.size(240.dp, 72.dp).testTag("editor"),
                     null,
@@ -56,13 +61,13 @@ class ComposeCommandEditorTest {
         val editor = compose.onNodeWithTag("editor")
         editor.performClick()
         for (range in
-            listOf(
-                TextRange.Zero,
-                TextRange(text.length / 2),
-                TextRange(text.length),
-                TextRange(text.length - 10, text.length),
-                TextRange(text.length),
-            )) {
+        listOf(
+            TextRange.Zero,
+            TextRange(text.length / 2),
+            TextRange(text.length),
+            TextRange(text.length - 10, text.length),
+            TextRange(text.length),
+        )) {
             compose.runOnIdle { command.edit { selection = range } }
             val layout = textLayout(editor)
             val probe = range.end.coerceAtMost(text.lastIndex)
@@ -73,7 +78,7 @@ class ComposeCommandEditorTest {
                 val color = pixels[x, y]
                 if (
                     maxOf(color.red, color.green, color.blue) -
-                        minOf(color.red, color.green, color.blue) > 0.2f && color.alpha > 0.5f
+                    minOf(color.red, color.green, color.blue) > 0.2f && color.alpha > 0.5f
                 )
                     colored++
             }
@@ -94,6 +99,21 @@ class ComposeCommandEditorTest {
                 "Visible syntax glyphs must be drawn for $range: $colored colored pixels",
                 colored > 100,
             )
+        }
+        for ((token, dark) in listOf(7 to false, 7 to true, 6 to true)) {
+            compose.runOnIdle {
+                tokens.value = IntArray(text.length) { token }
+                theme.value = if (dark) CHelperTheme.Theme.Dark else CHelperTheme.Theme.Light
+            }
+            val expected = highlightCommand("x", intArrayOf(token), dark).spanStyles.single()
+            val style = textLayout(editor).layoutInput.text.spanStyles.single()
+            assertEquals(expected.item.color, style.item.color)
+            val pixels = compose.onRoot().captureToImage().toPixelMap()
+            var colored = 0
+            for (y in 0 until pixels.height) for (x in 0 until pixels.width) {
+                if (pixels[x, y].toArgb() == expected.item.color.toArgb()) colored++
+            }
+            assertTrue("Updated syntax color must be painted for token $token", colored > 10)
         }
     }
 

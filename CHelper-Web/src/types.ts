@@ -6,3 +6,10 @@ export interface EditorValue {
   selectionStart: number
   selectionEnd: number
 }
+
+export interface EditorCompletion {
+  from: number
+  to: number
+  insert: string
+  cursorPosition: number
+}

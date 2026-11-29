@@ -2,23 +2,88 @@ import { expect, test } from '@playwright/test'
 import type { Suggestion } from '../src/core/libCHelperWeb'
 
 test('retries failed Wasm initialization without reloading the page', async ({ page }) => {
-  const wasm = (url: URL) => url.pathname.endsWith('/libCHelperWeb.wasm')
-  await page.route(wasm, (route) =>
-    route.request().resourceType() === 'fetch' ? route.abort() : route.continue(),
-  )
+  await page.addInitScript(() => {
+    const send = Worker.prototype.postMessage
+    Worker.prototype.postMessage = function (...args: Parameters<Worker['postMessage']>) {
+      const message: { kind?: string } = args[0]
+      if (message.kind === 'load') {
+        Worker.prototype.postMessage = send
+        document.documentElement.dataset.loadHeld = 'true'
+        window.addEventListener('release-held-load', () => Reflect.apply(send, this, args), {
+          once: true,
+        })
+        return
+      }
+      Reflect.apply(send, this, args)
+    }
+  })
+  const spawned = page.waitForEvent('worker', (worker) => worker.url().includes('CommandWorker'))
   await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-load-held', 'true')
+  const worker = await spawned
+  await worker.evaluate(() => {
+    const { instantiate, instantiateStreaming } = WebAssembly
+    globalThis.addEventListener(
+      'restore-wasm-instantiation',
+      () => {
+        WebAssembly.instantiate = instantiate
+        WebAssembly.instantiateStreaming = instantiateStreaming
+      },
+      { once: true },
+    )
+    const fail = () => Promise.reject(new Error('测试 Wasm 初始化失败'))
+    WebAssembly.instantiate = fail
+    WebAssembly.instantiateStreaming = fail
+  })
+  await page.evaluate(() => window.dispatchEvent(new Event('release-held-load')))
   await expect(page.getByText('CHelper 内核加载失败')).toBeVisible()
   const navigationStart = await page.evaluate(() => performance.timeOrigin)
 
-  await page.unroute(wasm)
-  const retry = page.waitForResponse(
-    (response) => response.request().resourceType() === 'fetch' && wasm(new URL(response.url())),
-  )
+  await worker.evaluate(() => globalThis.dispatchEvent(new Event('restore-wasm-instantiation')))
   await page.getByRole('button', { name: '重试' }).click()
-  expect((await retry).ok()).toBe(true)
   await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
   await expect(page.getByRole('button', { name: '重试' })).toBeHidden()
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(navigationStart)
+})
+
+test('keeps editing while analysis is pending and drops an older document result', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const send = Worker.prototype.postMessage
+    Worker.prototype.postMessage = function (...args: Parameters<Worker['postMessage']>) {
+      const message: { kind?: string; args?: { text?: string } } = args[0]
+      if (message.kind === 'analyze' && message.args?.text?.startsWith('tellraw @s ')) {
+        document.documentElement.dataset.analysisHeld = 'true'
+        window.addEventListener('release-held-analysis', () => Reflect.apply(send, this, args), {
+          once: true,
+        })
+        return
+      }
+      Reflect.apply(send, this, args)
+    }
+  })
+  await page.goto('/')
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+  const editor = page.getByRole('textbox', { name: '命令输入' })
+  const oldCommand = 'tellraw @s {"rawtext":[{"text":"' + '旧命令'.repeat(2000) + '"}]}'
+  await editor.fill(oldCommand)
+  await expect(page.locator('html')).toHaveAttribute('data-analysis-held', 'true')
+
+  const newCommand = 'give @s minecraft:diam'
+  await editor.fill(newCommand)
+  await expect(editor).toHaveText(newCommand)
+  await page.evaluate(() => {
+    const header = document.querySelector('header')!
+    new MutationObserver(() => {
+      if (header.textContent?.includes('tellraw')) {
+        document.documentElement.dataset.staleAnalysisRendered = 'true'
+      }
+    }).observe(header, { childList: true, characterData: true, subtree: true })
+    window.dispatchEvent(new Event('release-held-analysis'))
+  })
+  await expect(page.getByRole('option', { name: /minecraft:diamond/ }).first()).toBeVisible()
+  await expect(page.locator('html')).not.toHaveAttribute('data-stale-analysis-rendered', 'true')
 })
 
 test('loads every bundled resource pack with the generated Wasm core', async ({ page }) => {

@@ -5,36 +5,9 @@ async function editorText(page: Page): Promise<string> {
 }
 
 async function setEditorSelection(page: Page, start: number, end: number): Promise<void> {
-  await page.locator('.editor').evaluate(
-    (editor, offsets) => {
-      const findPosition = (offset: number): { node: Node; offset: number } => {
-        let remaining = offset
-        const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT)
-        let lastText: Text | null = null
-        let node = walker.nextNode() as Text | null
-        while (node) {
-          lastText = node
-          if (remaining <= node.length) {
-            return { node, offset: remaining }
-          }
-          remaining -= node.length
-          node = walker.nextNode() as Text | null
-        }
-        return { node: lastText ?? editor, offset: lastText?.length ?? 0 }
-      }
-
-      const selection = window.getSelection()
-      const range = document.createRange()
-      const startPosition = findPosition(offsets.start)
-      const endPosition = findPosition(offsets.end)
-      range.setStart(startPosition.node, startPosition.offset)
-      range.setEnd(endPosition.node, endPosition.offset)
-      selection?.removeAllRanges()
-      selection?.addRange(range)
-      editor.dispatchEvent(new Event('selectionchange', { bubbles: true }))
-    },
-    { start, end },
-  )
+  await page.keyboard.press('Home')
+  for (let index = 0; index < start; index++) await page.keyboard.press('ArrowRight')
+  for (let index = start; index < end; index++) await page.keyboard.press('Shift+ArrowRight')
 }
 
 async function typeHelloWorld(page: Page): Promise<void> {
@@ -45,26 +18,20 @@ async function typeHelloWorld(page: Page): Promise<void> {
 }
 
 async function highlightEditor(page: Page): Promise<void> {
-  const editor = page.locator('.editor')
   await expect.poll(() => hasSyntaxHighlight(page)).toBe(true)
-  await expect(page.locator('.editor-highlight')).toHaveText(await editorText(page))
 }
 
 async function hasSyntaxHighlight(page: Page): Promise<boolean> {
-  return page
-    .locator('.editor-highlight-content > span[style*="color"]')
-    .count()
-    .then((count) => count > 0)
+  return (await page.locator('.editor .command-token').count()) > 0
 }
 
 test('keeps committed syntax visible around native IME composition', async ({ page, context }) => {
   await page.goto('/')
   await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
   const editor = page.getByRole('textbox', { name: '命令输入' })
-  const highlight = page.locator('.editor-highlight')
-  const command = highlight.getByText('give', { exact: true })
-  const target = highlight.getByText('s', { exact: true })
-  const preedit = highlight.locator('.editor-highlight-preedit')
+  const tokens = editor.locator('.command-token')
+  const command = tokens.filter({ hasText: /^give$/ })
+  const target = tokens.filter({ hasText: /^s$/ })
   await editor.fill('give @s')
   await expect(command).toHaveCSS('color', 'rgb(159, 32, 167)')
   await expect(target).toHaveCSS('color', 'rgb(15, 160, 200)')
@@ -73,10 +40,7 @@ test('keeps committed syntax visible around native IME composition', async ({ pa
   const ime = await context.newCDPSession(page)
   await ime.send('Input.imeSetComposition', { text: 'ni', selectionStart: 2, selectionEnd: 2 })
   await expect(editor).toHaveText('give ni@s')
-  await expect(highlight).toBeVisible()
-  await expect(preedit).toHaveText('ni')
-  await expect(preedit).toHaveCSS('color', 'rgba(0, 0, 0, 0)')
-  await expect(preedit).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(tokens.filter({ hasText: /^ni$/ })).toHaveCount(0)
   await expect(command).toHaveCSS('color', 'rgb(159, 32, 167)')
   await expect(target).toHaveCSS('color', 'rgb(15, 160, 200)')
 
@@ -84,10 +48,9 @@ test('keeps committed syntax visible around native IME composition', async ({ pa
   await expect(command).toHaveCSS('color', 'rgb(197, 134, 192)')
   await ime.send('Input.imeSetComposition', { text: 'nin', selectionStart: 3, selectionEnd: 3 })
   await expect(editor).toHaveText('give nin@s')
-  await expect(preedit).toHaveText('nin')
+  await expect(tokens.filter({ hasText: /^nin$/ })).toHaveCount(0)
   await ime.send('Input.insertText', { text: '您' })
   await expect(editor).toHaveText('give 您@s')
-  await expect(preedit).toHaveCount(0)
 })
 
 test.describe('contenteditable selection behavior', () => {
@@ -180,25 +143,15 @@ test.describe('contenteditable selection behavior', () => {
     await expect.poll(() => editorText(page)).toBe('hello ')
   })
 
-  test('uses an opaque platform selection background above the highlight layer', async ({
-    page,
-  }) => {
+  test('uses an opaque selection background while syntax is visible', async ({ page }) => {
     await page.goto('/')
     await typeHelloWorld(page)
     await highlightEditor(page)
     await setEditorSelection(page, 0, 5)
 
-    const selectionStyle = await page.locator('.editor').evaluate((editor) => {
-      const style = getComputedStyle(editor, '::selection')
-      return {
-        backgroundColor: style.backgroundColor,
-        color: style.color,
-      }
-    })
-
-    expect(selectionStyle.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
-    expect(selectionStyle.backgroundColor).not.toBe('transparent')
-    expect(selectionStyle.color).not.toBe('rgba(0, 0, 0, 0)')
+    const selection = page.locator('.editor-shell .cm-selectionBackground').first()
+    await expect(selection).toBeVisible()
+    await expect(selection).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   })
 
   test('Shift+Arrow selection works with both Backspace and Delete', async ({ page }) => {
@@ -252,6 +205,73 @@ test.describe('contenteditable selection behavior', () => {
     await expect.poll(() => editorText(page)).toBe('hello')
     await page.keyboard.press('Delete')
     await expect.poll(() => editorText(page)).toBe('hello')
+  })
+
+  test('copies, deletes and restores a command larger than the rendered viewport', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto('/')
+    await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+    const editor = page.getByRole('textbox', { name: '命令输入' })
+    const command = 'say ' + 'abc 你好🙂 '.repeat(55_556)
+    await editor.click()
+    await page.evaluate((text) => navigator.clipboard.writeText(text), command)
+    await page.keyboard.press('Control+V')
+    await expect.poll(() => editorText(page)).not.toBe('')
+    expect((await editorText(page)).length).toBeLessThan(10_000)
+
+    await page.evaluate(() => navigator.clipboard.writeText('empty clipboard'))
+    await page.keyboard.press('Control+A')
+    await page.keyboard.press('Control+C')
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(command)
+    await page.keyboard.press('Backspace')
+    await expect.poll(() => editorText(page)).toBe('')
+    await page.keyboard.press('Control+Z')
+    await expect.poll(() => editorText(page)).not.toBe('')
+    await page.evaluate(() => navigator.clipboard.writeText('empty clipboard'))
+    await page.keyboard.press('Control+C')
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(command)
+  })
+
+  test('completes and undoes a change before a long unchanged suffix', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto('/')
+    await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+    const editor = page.getByRole('textbox', { name: '命令输入' })
+    const prefix = 'tellraw @e[family=playe'
+    const suffix = '] {"rawtext":[{"text":"' + 'abc 你好🙂 '.repeat(6000) + '"}]}'
+    await editor.click()
+    await page.evaluate((value) => navigator.clipboard.writeText(value), prefix + suffix)
+    await page.keyboard.press('Control+V')
+    await page.keyboard.press('Home')
+    for (let index = 0; index < prefix.length; index++) await page.keyboard.press('ArrowRight')
+
+    await page
+      .getByRole('option', { name: /^player\b/ })
+      .first()
+      .click()
+    await expect.poll(() => editorText(page)).toMatch(/^tellraw @e\[family=player\]/)
+    await expect(editor).toBeFocused()
+    const copyMatches = async (expected: string) => {
+      await page.keyboard.press('Control+A')
+      await page.keyboard.press('Control+C')
+      await expect
+        .poll(() =>
+          page.evaluate(
+            async (value) => (await navigator.clipboard.readText()) === value,
+            expected,
+          ),
+        )
+        .toBe(true)
+    }
+    await copyMatches(prefix + 'r' + suffix)
+    await page.keyboard.press('Control+Z')
+    await copyMatches(prefix + suffix)
   })
 
   test('does not steal focus or delete editor text when another control owns focus', async ({

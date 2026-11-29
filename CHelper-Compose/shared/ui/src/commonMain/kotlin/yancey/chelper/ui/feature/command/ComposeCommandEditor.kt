@@ -30,12 +30,14 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -106,6 +108,10 @@ fun ComposeCommandEditor(
     val highlightViewport = remember { CommandHighlightViewport() }
     val viewportMeasurer = rememberTextMeasurer(cacheSize = 1)
     val glyphMeasurer = rememberTextMeasurer(cacheSize = 1)
+    // Foundation may supply equivalent result wrappers during caret movement.
+    val drawLayout = remember {
+        derivedStateOf(structuralEqualityPolicy()) { textLayout?.invoke() }
+    }
     val currentEditorMode = rememberUpdatedState(editorMode)
     // Keep Foundation responsible for caret, selection and composing text. Its composing
     // annotations are copied into the colored glyph layout, rather than redrawn by hand.
@@ -159,15 +165,23 @@ fun ComposeCommandEditor(
                             if (input.layoutDirection == LayoutDirection.Rtl)
                                 layout.size.width - query.viewport.width - query.scroll.toFloat()
                             else query.scroll.toFloat()
-                        // Query in quarter-viewport steps, with half a viewport of overscan. The
-                        // visible glyphs remain colored between queries, even during fast
-                        // scrolling.
-                        val visible =
+                        val width = query.viewport.width.toFloat()
+                        val prefetched =
                             highlightViewport.range(
                                 hitLayout,
-                                left - query.viewport.width / 2f,
-                                left + query.viewport.width * 1.5f,
+                                left - width / 2f,
+                                left + width * 1.5f,
                             )
+                        // Refill to half a viewport, then let scrolling consume that reserve.
+                        // Retain coverage for a whole scroll bucket in both directions.
+                        val required =
+                            if (highlightViewport.isLeftToRight && !highlightRange.collapsed)
+                                highlightViewport.range(
+                                    hitLayout,
+                                    left - width / 4f,
+                                    left + width * 1.25f,
+                                )
+                            else prefetched
                         // Selection and composing spans may change the snapshot wrapper
                         // while the underlying command and its direction remain the same.
                         cacheableText =
@@ -177,7 +191,7 @@ fun ComposeCommandEditor(
                             )
                                 input.text.text
                             else null
-                        commandHighlightRange(query.length, visible, highlightRange)
+                        commandHighlightRange(query.length, prefetched, highlightRange, required)
                     }
             }
     }
@@ -270,7 +284,7 @@ fun ComposeCommandEditor(
                         }
                     )
                         .drawWithCache {
-                            val layout = textLayout?.invoke()
+                            val layout = drawLayout.value
                             val stroke = 1.dp.toPx()
                             val underlines =
                                 if (layout == null) emptyList()
@@ -420,11 +434,12 @@ private data class CommandHighlightQuery(
 /** Small color windows with hysteresis keep Android's span drawing within the frame budget. */
 internal fun commandHighlightRange(
     length: Int,
-    visible: TextRange,
+    prefetched: TextRange,
     retained: TextRange = TextRange.Zero,
+    required: TextRange = prefetched,
 ): TextRange {
-    val start = (visible.min / COMMAND_HIGHLIGHT_CHUNK_SIZE - 1).coerceAtLeast(0)
-    val end = visible.max / COMMAND_HIGHLIGHT_CHUNK_SIZE + 2
+    val start = (prefetched.min / COMMAND_HIGHLIGHT_CHUNK_SIZE - 1).coerceAtLeast(0)
+    val end = prefetched.max / COMMAND_HIGHLIGHT_CHUNK_SIZE + 2
     val candidate =
         TextRange(
             (start * COMMAND_HIGHLIGHT_CHUNK_SIZE).coerceIn(0, length),
@@ -437,8 +452,8 @@ internal fun commandHighlightRange(
         !retained.collapsed &&
         retained.end <= length &&
         retained.length <= candidate.length + COMMAND_HIGHLIGHT_CHUNK_SIZE * 2 &&
-        visible.min >= retainedStart &&
-        visible.max <= retainedEnd
+        required.min >= retainedStart &&
+        required.max <= retainedEnd
     )
         retained
     else candidate

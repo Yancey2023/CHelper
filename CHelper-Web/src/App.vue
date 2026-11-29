@@ -2,19 +2,9 @@
 import { CircleAlert, Copy } from '@lucide/vue'
 import { useColorMode } from '@vueuse/core'
 import { ListboxContent, ListboxRoot, ListboxVirtualizer } from 'reka-ui'
-import {
-  onBeforeUnmount,
-  ref,
-  shallowReactive,
-  shallowRef,
-  toRaw,
-  useTemplateRef,
-  watch,
-} from 'vue'
+import { useTemplateRef, watch } from 'vue'
 import { toast } from 'vue-sonner'
-import { ALL_BRANCH, ALL_BRANCH_CHINESE, DEFAULT_BRANCH, getCore } from '@/core/CPackManager'
-import type { Branch } from '@/core/CPackManager'
-import type { CHelperCore, CommandContext, Suggestion } from '@/core/libCHelperWeb'
+import { ALL_BRANCH, ALL_BRANCH_CHINESE } from '@/core/CPackManager'
 import Editor from '@/components/Editor.vue'
 import EditorMenu from '@/components/EditorMenu.vue'
 import IcpFooter from '@/components/IcpFooter.vue'
@@ -25,196 +15,55 @@ import { Card } from '@/components/ui/card'
 import { ScrollArea, VirtualScrollViewport } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Toaster } from '@/components/ui/sonner'
+import { useCommandAnalysis } from '@/lib/useCommandAnalysis'
 import { useEditorViewport } from '@/lib/useEditorViewport'
 import { useSuggestionAudio } from '@/lib/useSuggestionAudio'
-import type { EditorValue } from '@/types'
 
 const appFrame = useTemplateRef<HTMLDivElement>('appFrame')
-const { onEditorTap, finishKeyboardOpening } = useEditorViewport(appFrame)
+const commandEditor = useTemplateRef<InstanceType<typeof Editor>>('commandEditor')
+const commandFooter = useTemplateRef<HTMLElement>('commandFooter')
+const { onEditorTap, finishKeyboardOpening } = useEditorViewport(appFrame, commandFooter)
 
 const branchOptions = ALL_BRANCH.map((value, index) => ({
   value,
   label: ALL_BRANCH_CHINESE[index],
 }))
-const activeBranch = ref<Branch>()
 const { store: theme, state: effectiveTheme } = useColorMode({
   storageKey: 'chelper-web-theme',
 })
-const structure = ref('CHelper正在加载中，请稍候')
-const paramHint = ref('作者：Yancey')
-const errorReason = ref('')
-// 内核加载失败的提示信息，为空表示没有加载失败；重试按钮加载最近失败的分支
-const loadError = ref('')
-let failedBranch: Branch | undefined
-const suggestions = shallowRef<{
-  revision: number
-  cursor: number
-  indices: number[]
-  read: (index: number) => Suggestion | null
-  cachedTitle: (index: number) => string
-}>()
-let suggestionRevision = 0
+const {
+  activeBranch,
+  loadError,
+  structure,
+  paramHint,
+  errorReason,
+  suggestions,
+  editorValue,
+  syntaxTokens,
+  loadBranch,
+  retryLoad,
+  onEditorValueChanged,
+  applySuggestion,
+} = useCommandAnalysis()
 const { audioPreview, toggleAudio, seekAudio, releaseAudio } = useSuggestionAudio(() =>
   toast.error('无法试听该音频'),
 )
 watch(suggestions, releaseAudio)
-const editorValue = shallowRef<EditorValue>({
-  text: '',
-  selectionStart: 0,
-  selectionEnd: 0,
-})
-const emptySyntaxTokens = new Uint8Array()
-const syntaxTokens = shallowRef<Uint8Array>(emptySyntaxTokens)
 
-// 软件内核与命令上下文不参与模板渲染，不需要是响应式数据
-let core: CHelperCore | undefined
-let context: CommandContext | undefined
-let loadRequest = 0
-
-async function loadBranch(branch: Branch): Promise<void> {
-  const request = ++loadRequest
-  loadError.value = ''
-  if (core === undefined) {
-    structure.value = 'CHelper正在加载中，请稍候'
-  }
-  try {
-    const newCore = await getCore(branch)
-    if (request !== loadRequest) {
-      newCore.release()
-      return
-    }
-    setCore(newCore)
-    activeBranch.value = branch
-  } catch (error) {
-    if (request !== loadRequest) {
-      return
-    }
-    if (core === undefined) {
-      structure.value = 'CHelper加载失败'
-    }
-    console.error(`fail to load cpack (${branch})`, error)
-    failedBranch = branch
-    loadError.value = error instanceof Error ? error.message : String(error)
-  }
-}
-
-function retryLoad(): Promise<void> {
-  return loadBranch(failedBranch ?? DEFAULT_BRANCH)
-}
-
-function setCore(newCore: CHelperCore): void {
-  release()
-  core = newCore
-  onEditorValueChanged(editorValue.value, true)
-  failedBranch = undefined
-}
-
-function release(): void {
-  releaseContext()
-  core?.release()
-  core = undefined
-}
-
-function releaseContext(): void {
-  context?.release()
-  context = undefined
-}
-
-function recreateContext(text: string): CommandContext | undefined {
-  releaseContext()
-  context = core?.createContext(text)
-  return context
-}
-
-function updateSuggestions(): void {
-  const commandContext = context
-  const cursor = editorValue.value.selectionStart
-  const count = commandContext?.getSuggestionSize(cursor) ?? 0
-  if (!commandContext || count === 0) {
-    suggestions.value = undefined
-    return
-  }
-
-  const items = shallowReactive(new Map<number, Suggestion | null>())
-  suggestions.value = {
-    revision: ++suggestionRevision,
-    cursor,
-    indices: Array.from({ length: count }, (_, index) => index),
-    read(index) {
-      if (context !== commandContext) {
-        return null
-      }
-      // 行渲染只读取当前需要的记录。缓存变化只通知键盘首字查找。
-      const cached = toRaw(items).get(index)
-      if (cached !== undefined) {
-        return cached
-      }
-      const item = commandContext.getSuggestion(cursor, index)
-      items.set(index, item)
-      return item
-    },
-    cachedTitle: (index) => items.get(index)?.title.toLowerCase() ?? '',
-  }
-}
-
-function onEditorValueChanged(newEditorValue: EditorValue, refresh = false): void {
-  if (newEditorValue.text.length === 0) {
-    editorValue.value = newEditorValue
-    structure.value = '欢迎使用CHelper'
-    paramHint.value = '作者：Yancey'
-    errorReason.value = ''
-    syntaxTokens.value = emptySyntaxTokens
-    recreateContext(newEditorValue.text)
-    updateSuggestions()
-    return
-  }
-  const textChanged = refresh || editorValue.value.text !== newEditorValue.text
+async function onSuggestionClick(which: number): Promise<void> {
+  const completionList = document.activeElement?.closest('[role=listbox]')
+  const original = editorValue.value
+  const applied = applySuggestion(which)
+  commandEditor.value?.focus()
+  const edit = await applied
+  if (!edit || original.text !== editorValue.value.text) return
+  commandEditor.value?.applyCompletion(edit)
   if (
-    !textChanged &&
-    editorValue.value.selectionStart === newEditorValue.selectionStart &&
-    editorValue.value.selectionEnd === newEditorValue.selectionEnd
+    document.activeElement === document.body ||
+    completionList?.contains(document.activeElement)
   ) {
-    return
+    commandEditor.value?.focus()
   }
-  editorValue.value = newEditorValue
-  // 只有命令文本或资源包改变时才重新解析。
-  const commandContext = textChanged ? recreateContext(newEditorValue.text) : context
-  if (commandContext === undefined) {
-    return
-  }
-  if (textChanged) {
-    structure.value = commandContext.getStructure()
-    const errorReasons = commandContext.getErrorReasons()
-    if (errorReasons.length === 0) {
-      errorReason.value = ''
-    } else if (errorReasons.length === 1) {
-      errorReason.value = errorReasons[0].errorReason
-    } else {
-      errorReason.value = '可能的错误原因：'
-      for (let i = 0; i < errorReasons.length; i++) {
-        errorReason.value += `\n${i + 1}. ${errorReasons[i].errorReason}`
-      }
-    }
-    syntaxTokens.value = commandContext.getSyntaxTokens()
-  }
-  paramHint.value = commandContext.getParamHint(editorValue.value.selectionStart)
-  updateSuggestions()
-}
-
-function onSuggestionClick(which: number): void {
-  const query = suggestions.value
-  if (!context || !query) {
-    return
-  }
-  const clickSuggestionResult = context.applySuggestion(query.cursor, which)
-  if (clickSuggestionResult == null) {
-    return
-  }
-  onEditorValueChanged({
-    text: clickSuggestionResult.newText,
-    selectionStart: clickSuggestionResult.cursorPosition,
-    selectionEnd: clickSuggestionResult.cursorPosition,
-  })
 }
 
 async function copy(): Promise<void> {
@@ -225,13 +74,6 @@ async function copy(): Promise<void> {
     toast.error('复制失败', { id: 'copy-command', description: String(reason) })
   }
 }
-
-onBeforeUnmount(() => {
-  loadRequest++
-  release()
-})
-
-void loadBranch(DEFAULT_BRANCH)
 </script>
 
 <template>
@@ -297,7 +139,7 @@ void loadBranch(DEFAULT_BRANCH)
       </ScrollArea>
     </main>
 
-    <footer class="command-footer">
+    <footer ref="commandFooter" class="command-footer">
       <div class="below">
         <EditorMenu
           v-model:theme="theme"
@@ -306,6 +148,7 @@ void loadBranch(DEFAULT_BRANCH)
           @select-branch="loadBranch"
         />
         <Editor
+          ref="commandEditor"
           :model-value="editorValue"
           :syntax-tokens="syntaxTokens"
           :dark="effectiveTheme === 'dark'"
@@ -366,6 +209,23 @@ void loadBranch(DEFAULT_BRANCH)
   grid-auto-rows: max-content;
   overflow: auto;
   overscroll-behavior-y: contain;
+}
+
+.command-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--background);
+  box-shadow: 0 calc(-1 * var(--component-gap)) var(--background);
+}
+
+/* 键盘预览期间随页脚一起盖住下方内容，页面会裁掉视口之外的部分。 */
+.command-footer::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 50vh;
+  height: 50dvh;
+  background: var(--background);
 }
 
 .suggestion-viewport {

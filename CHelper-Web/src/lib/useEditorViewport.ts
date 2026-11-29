@@ -6,18 +6,30 @@ const MIN_KEYBOARD_INSET = 96
 const KEYBOARD_OPEN_TIMEOUT = 650
 const VIEWPORT_SETTLE_DELAY = 64
 
-export function useEditorViewport(appFrame: Readonly<ShallowRef<HTMLDivElement | null>>) {
+export function useEditorViewport(
+  appFrame: Readonly<ShallowRef<HTMLDivElement | null>>,
+  commandFooter: Readonly<ShallowRef<HTMLElement | null>>,
+) {
   const viewport = window.visualViewport
   const keyboardInsets = new Map<number, number>()
   let viewportBeforeTap: { width: number; height: number } | undefined
   let openingTimer: number | undefined
-  let heightAnimation: Animation | undefined
+  let actualInset = 0
+  let previewInset = 0
+  let footerAnimation: Animation | undefined
 
   function cancelOpening(): void {
     window.clearTimeout(openingTimer)
     openingTimer = undefined
-    heightAnimation?.cancel()
-    heightAnimation = undefined
+    footerAnimation?.cancel()
+    footerAnimation = undefined
+  }
+
+  function animatePreview(from: string, to: string, timing: KeyframeAnimationOptions): void {
+    footerAnimation = commandFooter.value?.animate(
+      [from, to].map((inset) => ({ transform: `translateY(calc(-1 * ${inset}))` })),
+      timing,
+    )
   }
 
   function finishKeyboardOpening(): void {
@@ -25,22 +37,11 @@ export function useEditorViewport(appFrame: Readonly<ShallowRef<HTMLDivElement |
       return
     }
 
-    const frame = appFrame.value
-    const animatedHeight = frame?.getBoundingClientRect().height
+    const progress = footerAnimation?.effect?.getComputedTiming().progress ?? 0
+    const remaining = Math.max(0, previewInset - actualInset) * progress
     cancelOpening()
-    if (!frame || animatedHeight === undefined) {
-      return
-    }
-
-    const viewportHeight = frame.getBoundingClientRect().height
-    if (Math.abs(viewportHeight - animatedHeight) > 1) {
-      heightAnimation = frame.animate(
-        [{ height: `${animatedHeight}px` }, { height: `${viewportHeight}px` }],
-        {
-          duration: 120,
-          easing: 'ease-out',
-        },
-      )
+    if (remaining > 1) {
+      animatePreview(`${remaining}px`, '0px', { duration: 120, easing: 'ease-out' })
     }
   }
 
@@ -61,13 +62,16 @@ export function useEditorViewport(appFrame: Readonly<ShallowRef<HTMLDivElement |
       viewportBeforeTap = undefined
       cancelOpening()
     }
+    actualInset = viewportBeforeTap ? Math.max(0, viewportBeforeTap.height - height) : 0
+    if (openingTimer !== undefined) {
+      frame.style.setProperty('--keyboard-actual-inset', `${actualInset}px`)
+    }
     if (openingTimer === undefined || !viewportBeforeTap) {
       return
     }
 
     const heightBeforeTap = viewportBeforeTap.height
-    const inset = heightBeforeTap - height
-    if (inset >= MIN_KEYBOARD_INSET) {
+    if (actualInset >= MIN_KEYBOARD_INSET) {
       // 视口如有逐帧更新，等几何数据稳定后再记住键盘高度。
       window.clearTimeout(openingTimer)
       openingTimer = window.setTimeout(() => {
@@ -104,19 +108,18 @@ export function useEditorViewport(appFrame: Readonly<ShallowRef<HTMLDivElement |
     }
 
     // 一些浏览器只在软键盘动画结束后报告视口高度。先按估计值上移，真实高度始终限制布局。
-    const frameHeight = frame.getBoundingClientRect().height
     const inset = keyboardInsets.get(width) ?? Math.min(320, height * 0.42)
-    const previewHeight = Math.max(height / 2, height - inset)
+    previewInset = Math.min(inset, height / 2)
+    actualInset = 0
     cancelOpening()
-    heightAnimation = frame.animate(
-      [{ height: `${frameHeight}px` }, { height: `${previewHeight}px` }],
-      {
-        delay: 55,
-        duration: 250,
-        easing: 'cubic-bezier(0.25, 0.35, 0.25, 1)',
-        fill: 'forwards',
-      },
-    )
+    frame.style.setProperty('--keyboard-actual-inset', '0px')
+    // 预览只移动带有遮罩的页脚，真实视口改变时才重新布局补全列表。
+    animatePreview('0px', `max(0px, ${previewInset}px - var(--keyboard-actual-inset))`, {
+      delay: 55,
+      duration: 250,
+      easing: 'cubic-bezier(0.25, 0.35, 0.25, 1)',
+      fill: 'forwards',
+    })
     openingTimer = window.setTimeout(finishKeyboardOpening, KEYBOARD_OPEN_TIMEOUT)
   }
 

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { injectScrollAreaRootContext } from 'reka-ui'
-import { onMounted, shallowRef, useTemplateRef } from 'vue'
+import { onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import type { CSSProperties } from 'vue'
 
 const viewport = useTemplateRef<HTMLDivElement>('viewport')
+const contentExtent = useTemplateRef<HTMLDivElement>('contentExtent')
 const content = shallowRef<HTMLElement>()
 const { onViewportChange, onContentChange } = injectScrollAreaRootContext()
 const needsFadeFallback = !globalThis.CSS?.supports('animation-timeline: scroll()')
@@ -29,8 +30,12 @@ if (needsFadeFallback) {
 
   // 虚拟列表重新测量行高后，总滚动长度也可能改变。
   useEventListener(viewport, 'scroll', updateFade, { passive: true })
-  useResizeObserver([viewport, content], updateFade)
+  useResizeObserver([viewport, contentExtent], updateFade)
 }
+
+watch(contentExtent, (element) => {
+  if (element) onContentChange(element)
+})
 
 onMounted(() => {
   const element = viewport.value
@@ -41,8 +46,8 @@ onMounted(() => {
   // Reka 的虚拟列表使用直接父元素滚动，滚动条也需要监听同一个视口。
   onViewportChange(element)
   const child = element.firstElementChild
-  content.value = child instanceof HTMLElement ? child : element
-  onContentChange(content.value)
+  if (child instanceof HTMLElement) content.value = child
+  else onContentChange(element)
 })
 </script>
 
@@ -54,6 +59,14 @@ onMounted(() => {
     :style="fadeStyle"
   >
     <slot />
+    <Teleport v-if="content" :to="content">
+      <!-- 观察尺寸与虚拟列表占位层一致、深度超过补全行的元素，使两次通知能在同一帧送达。 -->
+      <div class="contents" inert aria-hidden="true">
+        <div class="contents">
+          <div ref="contentExtent" class="pointer-events-none invisible absolute inset-0" />
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 

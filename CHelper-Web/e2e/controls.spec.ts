@@ -302,6 +302,7 @@ test('choosing a branch in the submenu loads and marks the selected pack on a na
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 600 })
+  const spawned = page.waitForEvent('worker', (worker) => worker.url().includes('CommandWorker'))
   await page.goto('/')
   await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
   const trigger = page.getByRole('button', { name: '更多' })
@@ -326,6 +327,39 @@ test('choosing a branch in the submenu loads and marks the selected pack on a na
   await trigger.click()
   await branch.click()
   await expect(option).toHaveAttribute('aria-checked', 'true')
+
+  const worker = await spawned
+  await worker.evaluate(() => {
+    const original = globalThis.fetch
+    const scope = globalThis as typeof globalThis & { stalePack?: string }
+    globalThis.fetch = (input, init) => {
+      if (!String(input).includes('beta-experiment-')) return original(input, init)
+      scope.stalePack = 'downloading'
+      return new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener(
+          'abort',
+          () => {
+            scope.stalePack = 'cancelled'
+            reject(new DOMException('取消下载', 'AbortError'))
+          },
+          { once: true },
+        )
+      })
+    }
+  })
+  const stalePack = () =>
+    worker.evaluate(() => (globalThis as typeof globalThis & { stalePack?: string }).stalePack)
+  await submenu.getByRole('menuitemradio', { name: /^测试版-实验性玩法-/ }).click()
+  await expect.poll(stalePack).toBe('downloading')
+  await trigger.click()
+  await branch.click()
+  const latest = submenu.getByRole('menuitemradio', { name: /^正式版-原版-/ })
+  await latest.click()
+  await expect.poll(stalePack).toBe('cancelled')
+  await trigger.click()
+  await branch.click()
+  await expect(latest).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByText('CHelper 内核加载失败')).toBeHidden()
 })
 
 async function openThemeMenu(page: Page) {
@@ -367,7 +401,7 @@ test('the theme follows the system by default and remembers a manual selection',
 
   await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
   const editor = page.getByRole('textbox', { name: '命令输入' })
-  const highlightedCommand = page.locator('.editor-highlight-content span').first()
+  const highlightedCommand = page.locator('.editor .command-token').first()
   await editor.fill('say hello')
   await editor.press('Control+A')
   await expect(highlightedCommand).toHaveCSS('color', 'rgb(159, 32, 167)')
@@ -375,9 +409,13 @@ test('the theme follows the system by default and remembers a manual selection',
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(html).toHaveClass(/\bdark\b/)
   await expect(highlightedCommand).toHaveCSS('color', 'rgb(197, 134, 192)')
-  await expect(editor).toHaveCSS('caret-color', 'oklch(0.985 0 0)')
   await expect(editor).toBeFocused()
   expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('say hello')
+  await editor.press('End')
+  await expect(page.locator('.editor-shell .cm-cursor')).toHaveCSS(
+    'border-left-color',
+    'oklch(0.985 0 0)',
+  )
 })
 
 test('keyboard navigation can apply a completion from the list', async ({ page }) => {
@@ -405,25 +443,29 @@ test('the styled scrollbar spans every completion and supports on-demand draggin
   page,
 }) => {
   await page.setViewportSize({ width: 800, height: 500 })
-  await page.goto('/')
-  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
   type InstrumentedWindow = Window & { completionReads: number[] }
-  await page.evaluate(async () => {
-    const path = '/src/core/libCHelperWeb.ts'
-    const { CommandContext } = await import(/* @vite-ignore */ path)
+  await page.addInitScript(() => {
+    const send = Worker.prototype.postMessage
+    const observed = new WeakSet<Worker>()
     const reads: number[] = []
     ;(window as InstrumentedWindow).completionReads = reads
-    const original = CommandContext.prototype.getSuggestion
-    CommandContext.prototype.getSuggestion = function (cursor: number, index: number) {
-      if (this.getCommand() === '') {
-        reads.push(index)
+    Worker.prototype.postMessage = function (...args: Parameters<Worker['postMessage']>) {
+      if (!observed.has(this)) {
+        observed.add(this)
+        this.addEventListener('message', ({ data }) => {
+          const items = Array.isArray(data?.value) ? data.value : data?.value?.firstPage
+          if (items) {
+            for (const item of items) {
+              if (typeof item?.id === 'number' && !reads.includes(item.id)) reads.push(item.id)
+            }
+          }
+        })
       }
-      return original.call(this, cursor, index)
-    }
-    CommandContext.prototype.getAllSuggestions = () => {
-      throw new Error('The completion list must read suggestions by index')
+      Reflect.apply(send, this, args)
     }
   })
+  await page.goto('/')
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
 
   const editor = page.getByRole('textbox', { name: '命令输入' })
   await editor.fill('sa')
@@ -466,6 +508,7 @@ test('the styled scrollbar spans every completion and supports on-demand draggin
   await page.mouse.move(thumbX, trackBounds.y + trackBounds.height)
   await page.mouse.up()
   await expect(last).toBeInViewport()
+  await expect(last).not.toHaveAttribute('aria-busy', 'true')
   await expect.poll(fadeSizes).toEqual([16, 0])
   const readsAfterJump = await page.evaluate(() => (window as InstrumentedWindow).completionReads)
   expect(readsAfterJump).toContain(total - 1)
@@ -480,6 +523,17 @@ test('the styled scrollbar spans every completion and supports on-demand draggin
   await expect(first).toBeFocused()
   await page.keyboard.press('End')
   await expect(last).toBeFocused()
+
+  await page.setViewportSize({ width: 390, height: 600 })
+  await list.press('End')
+  await expect(last).toBeFocused()
+  await expect
+    .poll(async () => {
+      const [track, handle] = await Promise.all([scrollbar.boundingBox(), thumb.boundingBox()])
+      if (!track || !handle) return Number.POSITIVE_INFINITY
+      return Math.abs(track.y + track.height - (handle.y + handle.height))
+    })
+    .toBeLessThan(3)
 
   await editor.fill('sa')
   await expect(list.getByRole('option').first()).toHaveAttribute('aria-posinset', '1')

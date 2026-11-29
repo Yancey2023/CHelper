@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import {
-  getRangeOffsets,
-  getSelectionOffsets as getDomSelectionOffsets,
-  setSelectionOffsets as setDomSelectionOffsets,
-} from './EditorSelection'
-import { createCompositionHighlightRuns, createHighlightRuns } from './EditorHighlight'
-import type { EditorComposition, SyntaxTokens } from './EditorHighlight'
-import type { SelectionOffsets } from './EditorSelection'
-import type { EditorValue } from '../types'
+import { defaultKeymap, history, historyKeymap } from '@codemirror/commands'
+import { Annotation, EditorSelection, EditorState } from '@codemirror/state'
+import type { Text } from '@codemirror/state'
+import { drawSelection, EditorView, keymap } from '@codemirror/view'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { editorSyntax, setEditorSyntax, syntaxColors } from './EditorHighlight'
+import type { SyntaxTokens } from './EditorHighlight'
+import type { EditorCompletion, EditorValue } from '../types'
 
 const props = defineProps<{
   modelValue: EditorValue
@@ -20,242 +18,146 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: EditorValue): void
 }>()
 
-const editorRef = ref<HTMLDivElement | null>(null)
-const displayText = ref(props.modelValue.text)
-const composition = shallowRef<EditorComposition>()
-const scrollLeft = ref(0)
-const highlightRuns = computed(() =>
-  composition.value
-    ? createCompositionHighlightRuns(
-        displayText.value,
-        props.syntaxTokens,
-        composition.value,
-        props.dark,
-      )
-    : createHighlightRuns(displayText.value, props.syntaxTokens, props.dark),
-)
+const host = ref<HTMLDivElement>()
+const colors = computed(() => syntaxColors(props.dark ?? false))
+const fromModel = Annotation.define<boolean>()
+let editor: EditorView | undefined
+let editContext: EventTarget | undefined
+let lastPublished = props.modelValue
+let appliedTokens: SyntaxTokens | undefined
+let lastReadDoc: Text | undefined
+let lastReadText = props.modelValue.text
 
-let lastSelection: SelectionOffsets = normalizeSelection(
-  props.modelValue.selectionStart,
-  props.modelValue.selectionEnd,
-  props.modelValue.text.length,
-)
-let lastPublishedValue: EditorValue = { ...props.modelValue }
-
-function clampOffset(offset: number, textLength: number): number {
-  return Math.max(0, Math.min(offset, textLength))
+function selectionOf(value: EditorValue) {
+  const clamp = (offset: number) => Math.min(value.text.length, Math.max(0, offset))
+  return EditorSelection.single(clamp(value.selectionStart), clamp(value.selectionEnd))
 }
 
-function normalizeSelection(start: number, end: number, textLength: number): SelectionOffsets {
-  const clampedStart = clampOffset(start, textLength)
-  const clampedEnd = clampOffset(end, textLength)
-  return clampedStart <= clampedEnd
-    ? { start: clampedStart, end: clampedEnd }
-    : { start: clampedEnd, end: clampedStart }
+function readText(view: EditorView): string {
+  if (lastReadDoc !== view.state.doc) {
+    lastReadDoc = view.state.doc
+    lastReadText = lastReadDoc.toString()
+  }
+  return lastReadText
 }
 
-function getText(): string {
-  return editorRef.value?.textContent ?? ''
-}
-
-function setText(text: string): void {
-  if (editorRef.value) {
-    editorRef.value.textContent = text
+function publish(view: EditorView): void {
+  const text = readText(view)
+  const { from: selectionStart, to: selectionEnd } = view.state.selection.main
+  if (
+    text !== lastPublished.text ||
+    selectionStart !== lastPublished.selectionStart ||
+    selectionEnd !== lastPublished.selectionEnd
+  ) {
+    lastPublished = { text, selectionStart, selectionEnd }
+    emit('update:modelValue', lastPublished)
   }
 }
 
-function getSelectionOffsets(): SelectionOffsets {
-  const editor = editorRef.value
-  const textLength = getText().length
-  const fallback = normalizeSelection(lastSelection.start, lastSelection.end, textLength)
-  return editor ? getDomSelectionOffsets(editor, fallback) : fallback
+function syncModel(): void {
+  const view = editor
+  if (!view || view.compositionStarted) return
+
+  const value = props.modelValue
+  const textChanged = value.text !== readText(view)
+  const selection = selectionOf(value)
+  const selectionChanged = !view.hasFocus && !view.state.selection.eq(selection)
+  const tokensChanged = appliedTokens !== props.syntaxTokens
+  if (!textChanged && !selectionChanged && !tokensChanged) return
+
+  appliedTokens = props.syntaxTokens
+  lastPublished = value
+  view.dispatch({
+    changes: textChanged ? { from: 0, to: view.state.doc.length, insert: value.text } : undefined,
+    selection: textChanged || selectionChanged ? selection : undefined,
+    effects: tokensChanged ? setEditorSyntax.of(props.syntaxTokens) : undefined,
+    annotations: fromModel.of(true),
+    scrollIntoView: textChanged && view.hasFocus,
+  })
 }
 
-function setSelectionOffsets(start: number, end: number): void {
-  const editor = editorRef.value
-  if (editor) {
-    setDomSelectionOffsets(editor, start, end)
-  }
-}
-
-function sameEditorValue(left: EditorValue, right: EditorValue): boolean {
-  return (
-    left.text === right.text &&
-    left.selectionStart === right.selectionStart &&
-    left.selectionEnd === right.selectionEnd
-  )
-}
-
-/** 发布浏览器当前状态；该函数只读取 DOM，不会反向修改 Selection。 */
-function publishEditorValue(text = getText(), selection = getSelectionOffsets()): void {
-  displayText.value = text
-  lastSelection = normalizeSelection(selection.start, selection.end, text.length)
-  const value: EditorValue = {
-    text,
-    selectionStart: lastSelection.start,
-    selectionEnd: lastSelection.end,
-  }
-  if (!sameEditorValue(value, lastPublishedValue)) {
-    lastPublishedValue = value
-    emit('update:modelValue', value)
-  }
-}
-
-function selectionIsInEditor(): boolean {
-  const editor = editorRef.value
-  const selection = window.getSelection()
-  if (!editor || !selection || selection.rangeCount === 0) {
-    return false
-  }
-  const range = selection.getRangeAt(0)
-  return editor.contains(range.startContainer) && editor.contains(range.endContainer)
-}
-
-function onDocumentSelectionChange(): void {
-  if (composition.value || !selectionIsInEditor()) {
-    return
-  }
-  publishEditorValue(getText(), getSelectionOffsets())
-}
-
-function onBeforeInput(event: InputEvent): void {
-  // 编辑器保持单行；beforeinput 同时覆盖桌面键盘和移动端虚拟键盘。
-  if (event.inputType === 'insertParagraph' || event.inputType === 'insertLineBreak') {
-    event.preventDefault()
-  }
-
-  const editor = editorRef.value
-  const before = composition.value
-  if (editor && before?.text === getText() && event.inputType === 'insertCompositionText') {
-    // 部分输入法会替换浏览器给出的目标范围，例如重新转换已有文字。
-    const range = event.getTargetRanges?.()[0]
-    const offsets = range && getRangeOffsets(editor, range)
-    if (offsets) {
-      composition.value = { ...before, ...offsets }
+function finishComposition(): void {
+  const view = editor
+  queueMicrotask(() => {
+    if (view && view === editor && !view.compositionStarted) {
+      publish(view)
+      if (appliedTokens !== props.syntaxTokens) void nextTick(syncModel)
     }
-  }
-}
-
-function onEditorInput(): void {
-  if (composition.value) {
-    displayText.value = getText()
-  } else {
-    publishEditorValue()
-  }
-}
-
-function onCompositionStart(): void {
-  const text = getText()
-  composition.value = { text, ...getSelectionOffsets() }
-  displayText.value = text
-}
-
-function onCompositionEnd(): void {
-  composition.value = undefined
-  publishEditorValue()
-}
-
-function onEditorScroll(): void {
-  scrollLeft.value = editorRef.value?.scrollLeft ?? 0
+  })
 }
 
 onMounted(() => {
-  const editor = editorRef.value
-  if (editor) {
-    if (getText() !== props.modelValue.text) {
-      setText(props.modelValue.text)
-    }
-    displayText.value = props.modelValue.text
-    lastSelection = normalizeSelection(
-      props.modelValue.selectionStart,
-      props.modelValue.selectionEnd,
-      props.modelValue.text.length,
-    )
-    editor.addEventListener('beforeinput', onBeforeInput)
-    editor.addEventListener('input', onEditorInput)
-    editor.addEventListener('compositionstart', onCompositionStart)
-    editor.addEventListener('compositionend', onCompositionEnd)
-    editor.addEventListener('scroll', onEditorScroll)
+  if (!host.value) return
+  editor = new EditorView({
+    parent: host.value,
+    state: EditorState.create({
+      doc: props.modelValue.text,
+      selection: selectionOf(props.modelValue),
+      extensions: [
+        drawSelection(),
+        history(),
+        keymap.of([{ key: 'Enter', run: () => true }, ...defaultKeymap, ...historyKeymap]),
+        EditorView.clipboardInputFilter.of((text) => text.replace(/\r\n?|\n/g, ' ')),
+        EditorState.transactionFilter.of((transaction) =>
+          transaction.docChanged && transaction.newDoc.lines > 1 ? [] : transaction,
+        ),
+        EditorView.contentAttributes.of({
+          class: 'editor',
+          'aria-label': '命令输入',
+          'aria-multiline': 'false',
+          spellcheck: 'false',
+          autocapitalize: 'off',
+        }),
+        EditorView.domEventObservers({ compositionend: finishComposition }),
+        EditorView.updateListener.of((update) => {
+          if (
+            (update.docChanged || update.selectionSet) &&
+            !update.view.compositionStarted &&
+            !update.transactions.some((transaction) => transaction.annotation(fromModel))
+          ) {
+            publish(update.view)
+          }
+        }),
+        editorSyntax,
+      ],
+    }),
+  })
+  if ('editContext' in editor.contentDOM && editor.contentDOM.editContext instanceof EventTarget) {
+    editContext = editor.contentDOM.editContext
+    editContext.addEventListener('compositionend', finishComposition)
   }
-  document.addEventListener('selectionchange', onDocumentSelectionChange)
+  syncModel()
 })
 
 onBeforeUnmount(() => {
-  const editor = editorRef.value
-  if (editor) {
-    editor.removeEventListener('beforeinput', onBeforeInput)
-    editor.removeEventListener('input', onEditorInput)
-    editor.removeEventListener('compositionstart', onCompositionStart)
-    editor.removeEventListener('compositionend', onCompositionEnd)
-    editor.removeEventListener('scroll', onEditorScroll)
-  }
-  document.removeEventListener('selectionchange', onDocumentSelectionChange)
+  editContext?.removeEventListener('compositionend', finishComposition)
+  editor?.destroy()
+  editor = undefined
 })
 
-watch(
-  () => props.modelValue,
-  (newValue) => {
-    const editor = editorRef.value
-    const selection = normalizeSelection(
-      newValue.selectionStart,
-      newValue.selectionEnd,
-      newValue.text.length,
-    )
-    lastPublishedValue = { ...newValue }
-    if (newValue.text === composition.value?.text) {
-      return
-    }
-    displayText.value = newValue.text
-    if (!editor) {
-      lastSelection = selection
-      return
-    }
-
-    if (newValue.text !== getText()) {
-      // 仅外部真正改变文本时才写入 contenteditable，并恢复随该文本传入的选区。
-      setText(newValue.text)
-      lastSelection = selection
-      setSelectionOffsets(selection.start, selection.end)
-      return
-    }
-
-    // 文本相同时，聚焦中的浏览器 Selection 是唯一事实来源。
-    // 父组件回传的旧 selection 绝不能覆盖鼠标、触摸或系统全选产生的新 Range。
-    if (!editor.contains(document.activeElement)) {
-      lastSelection = selection
-    }
+watch([() => props.modelValue, () => props.syntaxTokens], syncModel)
+defineExpose({
+  focus: () => editor?.focus(),
+  applyCompletion({ from, to, insert, cursorPosition }: EditorCompletion): void {
+    if (!editor || editor.compositionStarted) return
+    editor.dispatch({
+      changes: { from, to, insert },
+      selection: { anchor: cursorPosition },
+      scrollIntoView: true,
+      userEvent: 'input.complete',
+    })
   },
-)
+})
 </script>
 
 <template>
-  <div class="editor-shell" :class="{ composing: composition }">
-    <div class="editor-highlight" aria-hidden="true">
-      <span class="editor-highlight-content" :style="{ transform: `translateX(${-scrollLeft}px)` }">
-        <span
-          v-for="(run, index) in highlightRuns"
-          :key="index"
-          :class="{ 'editor-highlight-preedit': run.preedit }"
-          :style="{ color: run.color }"
-          >{{ run.text }}</span
-        >
-      </span>
-    </div>
-    <div
-      ref="editorRef"
-      class="editor"
-      contenteditable="plaintext-only"
-      spellcheck="false"
-      role="textbox"
-      aria-label="命令输入"
-    ></div>
-  </div>
+  <div ref="host" class="editor-shell" :style="colors"></div>
 </template>
 
 <style scoped>
 .editor-shell {
   position: relative;
-  color: var(--foreground);
+  color: var(--command-text);
   background-color: var(--background);
   border-radius: var(--radius);
   outline: 1px solid var(--input);
@@ -271,55 +173,38 @@ watch(
   outline-offset: -2px;
 }
 
-.editor,
-.editor-highlight {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 38px;
-  padding: 0.5rem var(--card-padding, 0.75rem);
-  white-space: pre;
-  word-wrap: normal;
+.editor-shell :deep(.cm-editor.cm-focused) {
+  outline: none;
 }
 
-.editor {
-  position: relative;
-  z-index: 1;
-  height: auto;
-  color: transparent;
-  caret-color: var(--foreground);
-  background: transparent;
-  border: 0;
-  outline: 0;
+.editor-shell :deep(.cm-scroller) {
+  font-family: inherit;
+  line-height: inherit;
   overflow-x: auto;
 }
 
-.editor::selection {
-  color: HighlightText;
-  background-color: Highlight;
-  -webkit-text-fill-color: HighlightText;
+.editor-shell :deep(.cm-content) {
+  font-family: inherit;
+  min-height: 38px;
+  padding: 0.5rem 0;
+  caret-color: var(--foreground);
 }
 
-.editor-highlight {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
+.editor-shell :deep(.cm-line) {
+  padding: 0 var(--card-padding, 0.75rem);
 }
 
-.editor-highlight-content {
-  display: inline-block;
+.editor-shell :deep(.cm-editor .cm-selectionBackground) {
+  background-color: color-mix(in srgb, var(--ring) 33%, var(--background));
 }
 
-.editor-shell.composing .editor-highlight {
-  z-index: 2;
+.editor-shell :deep(.cm-cursor) {
+  border-left-color: var(--foreground);
 }
 
-.editor-shell.composing .editor-highlight-content > span:not(.editor-highlight-preedit) {
-  background-color: var(--background);
-}
-
-.editor-shell.composing .editor {
-  color: var(--foreground);
+@media (forced-colors: active) {
+  .editor-shell :deep(.cm-editor .cm-selectionBackground) {
+    background-color: Highlight;
+  }
 }
 </style>

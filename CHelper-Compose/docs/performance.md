@@ -24,7 +24,7 @@ adb -s DEVICE_SERIAL shell am instrument -w -r -e class yancey.chelper.benchmark
 
 用同一运行器单独执行 `StartupBenchmarks` 测量冷启动，采集 Baseline Profile 时构建对应的 `nonMinifiedRelease` 变体并运行 `BaselineProfileGenerator`。安装失败后先检查设备和应用签名。采集与正式发布时，检查仪器测试结果和 APK 中实际打包的 profile。
 
-`longCommandScroll` 使用包含 200 个 rawtext 项的真实命令，准备阶段通过设置界面断言语法高亮已启用且命令长度低于自动关闭阈值，再等待语法颜色稳定，再测量三个向右和三个向左的滑动。Android 仪器测试 `CommandEditorRenderingInstrumentedTest` 另提供 19,000 字符的成对软件绘制探针：从真实编辑器取出当前样式，与上一版 768 字符缓冲交替绘制，预热后记录 31 个样本的中位数和 P95。长命令场景使用 `offline-2000-long-highlight-v1` 夹具标识，不能与未验证高亮状态的历史长命令采样比较。该探针用于定位颜色样式成本，不代表整帧耗时或零掉帧；整帧判断使用 Release Macrobenchmark 的原始帧指标。
+`longCommandScroll` 使用包含 200 个 rawtext 项、共 4,927 字符的真实命令。准备阶段核对单行编辑器保留了完整命令，并等待字形缓存就绪。字形缓存要求引擎实际返回语法颜色，因此该步骤同时检验高亮开关和长度阈值。准备下一轮时可复用同一个编辑器，清空后重新输入命令。每轮测量三个向右和三个向左的滑动。Android 仪器测试 `CommandEditorRenderingInstrumentedTest` 另对同样长度的命令做成对软件绘制，从真实编辑器取出当前样式，与上一版 768 字符缓冲交替绘制，预热后记录 31 个样本的中位数和 P95。长命令场景使用 `offline-2000-long-highlight-v1` 夹具标识。探针用于定位颜色样式成本，整帧判断使用 Release Macrobenchmark 的原始帧指标。
 
 使用 Macrobenchmark 生成的 JSON 和 Perfetto trace 比较结果。单独诊断帧数据时启用 `-PcollectFrameMetrics=true`。
 
@@ -49,7 +49,7 @@ trace_processor query --format csv -f CHelper-Compose/performance/android-frame-
 | Android 和 Windows 命令库 | 本地库列表、导入、编辑、详情，高亮和复制，公开库、搜索、筛选、分页、收藏、排行榜、用户、账号、消息、活动、上传与浏览器验证 |
 | Android 和 Windows 独立宿主 | 普通悬浮窗、游龙面板和气泡的展开、收起、拖动、导入和导出。Android 额外测输入法组合和提交以及悬浮窗配置切换 |
 | Web 应用 | 首次加载、Wasm 和资源包失败重试及切换、短输入、粘贴、长输入及其全选和删除、编辑滚动、补全滚动、键盘导航、图标与音频预览、IME、移动视口、明暗主题 |
-| Qt 调试界面和文档站 | Qt 的输入、分析结果和资源加载。文档站的首次加载、导航、搜索和长页滚动 |
+| Qt 调试界面和文档站 | Qt 的输入、分析结果和资源加载。文档站的首次加载、导航、更新日志重试和长页滚动 |
 
 Android 使用 FrameTimeline 或对应系统版本可用的帧计时。Windows 使用进程对应的实际呈现事件，浏览器优先采集 Chrome 性能轨迹的帧呈现事件。无头浏览器的 `requestAnimationFrame` 间隔、Compose 帧回调和 AWT 绘制耗时只能用来定位问题，各自保留采集方式和统计口径。
 

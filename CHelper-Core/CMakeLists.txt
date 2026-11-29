@@ -281,6 +281,13 @@ if(CHELPER_BUILD_JNI AND NOT ANDROID AND NOT EMSCRIPTEN)
 endif()
 
 if(EMSCRIPTEN)
+  # Keep the download small while optimizing the hot path for long commands.
+  set_property(
+    SOURCE src/chelper/lexer/Lexer.cpp src/chelper/lexer/TokenReader.cpp
+           src/chelper/parser/ASTNode.cpp src/chelper/parser/Parser.cpp
+    APPEND
+    PROPERTY COMPILE_OPTIONS "$<$<CONFIG:MinSizeRel>:-O3>")
+
   add_library(CHelperWeb src/apps/CHelperWeb.cpp)
   chelper_configure_target(CHelperWeb)
   target_link_libraries(CHelperWeb PRIVATE CHelper::NoFilesystemCore)
@@ -309,9 +316,10 @@ if(EMSCRIPTEN)
       "PATH=path_list_prepend:${CMAKE_CURRENT_SOURCE_DIR}/../CHelper-Web/node_modules/.bin"
       -- "${CMAKE_CXX_COMPILER}" ${webLibraryFiles} -Os -o "${webOutput}.js" -s
       FILESYSTEM=0 -s DISABLE_EXCEPTION_CATCHING=1 -s ALLOW_MEMORY_GROWTH -s
-      "ENVIRONMENT=[\"web\"]" -s "EXPORTED_FUNCTIONS=['${webExports}']" -s
-      WASM=1 -s "EXPORTED_RUNTIME_METHODS=['HEAPU8','HEAPU32']" -s MODULARIZE=1
-      -s EXPORT_ES6=1 -s EXPORT_NAME=createCHelperModule --emit-tsd
+      "ENVIRONMENT=[\"web\",\"worker\"]" -s
+      "EXPORTED_FUNCTIONS=['${webExports}']" -s WASM=1 -s
+      "EXPORTED_RUNTIME_METHODS=['HEAPU8','HEAPU32']" -s MODULARIZE=1 -s
+      EXPORT_ES6=1 -s EXPORT_NAME=createCHelperModule --emit-tsd
       "${webOutput}.d.ts"
     DEPENDS ${webLibraryFiles} ../pnpm-lock.yaml
     VERBATIM)

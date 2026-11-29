@@ -12,6 +12,9 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@codemirror/commands": "catalog:",
+    "@codemirror/state": "catalog:",
+    "@codemirror/view": "catalog:",
     "@fontsource-variable/geist": "catalog:",
     "@lucide/vue": "catalog:",
     "@vueuse/core": "catalog:",

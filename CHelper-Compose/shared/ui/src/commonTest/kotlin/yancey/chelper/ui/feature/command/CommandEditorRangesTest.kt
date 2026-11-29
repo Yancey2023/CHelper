@@ -32,6 +32,21 @@ class CommandEditorRangesTest {
     }
 
     @Test
+    fun highlightWindowUsesItsPrefetchedReserveBeforeRebuilding() {
+        val previous = commandHighlightRange(10000, TextRange(100, 320))
+        val prefetched = TextRange(145, 415)
+
+        assertEquals(
+            previous,
+            commandHighlightRange(10000, prefetched, previous, required = TextRange(205, 350)),
+        )
+        assertEquals(
+            commandHighlightRange(10000, prefetched),
+            commandHighlightRange(10000, prefetched, previous, required = TextRange(300, 400)),
+        )
+    }
+
+    @Test
     fun invalidErrorNavigationPreservesTheCurrentSelection() {
         assertNull(validCommandSelection(6, -1, 4))
         assertNull(validCommandSelection(6, 2, 100))
