@@ -97,6 +97,7 @@ caidlist 在翻译文件缺失某 ID 时会自动猜测并**写回**翻译文件
 | block.json | `autocompletion.blocks` | `block.json` |
 | item.json | `items`（非方块项，或在翻译文件中有条目者）+ block 合并 | `item.json` |
 | entity.json | `entities`（命名空间合并） | `entity.json` |
+| summonableEntity.json | `summonableEntities`（`/summon` 补全和 ID 检查） | 复用实体译名 |
 | effect / enchantType / structure / biome | `effects` / `enchantments` / `locations` / `biomes` | `effect` / `enchant` / `location` / `biome` |
 | entityEvent / entityFamily / animation / animationController | `entityEventsMap` / `entityFamilyMap` / `animationMap` / `animationControllerMap` 的键 | 同名下划线文件 |
 | sound → music | `package.sounds` | `sound.json`；music 为 `music.` / `record.` 前缀子集 |

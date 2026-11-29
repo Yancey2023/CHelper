@@ -26,6 +26,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QPainter>
 #include <QPixmap>
 #include <QRegularExpression>
 #include <QSet>
@@ -97,7 +98,7 @@ namespace {
         QListView *view;
         QNetworkAccessManager *network;
         mutable QSet<QString> pending;
-        mutable QCache<QString, QIcon> icons{256};
+        mutable QCache<QString, QPixmap> icons{256};
 
         void requestIcon(const QString &url) const {
             if (pending.size() >= 8 || pending.contains(url)) return;
@@ -116,9 +117,10 @@ namespace {
                     pixmap.loadFromData(reply->readAll());
                 }
                 if (!pixmap.isNull()) {
-                    pixmap = pixmap.scaled(iconSize, iconSize, Qt::KeepAspectRatio);
+                    const int pixels = qRound(iconSize * view->devicePixelRatioF());
+                    pixmap = pixmap.scaled(pixels, pixels, Qt::KeepAspectRatio, Qt::FastTransformation);
                 }
-                icons.insert(url, new QIcon(pixmap));
+                icons.insert(url, new QPixmap(pixmap));
                 pending.remove(url);
                 reply->deleteLater();
                 view->viewport()->update();
@@ -145,12 +147,21 @@ namespace {
             initStyleOption(&row, index);
             row.features |= QStyleOptionViewItem::HasDecoration;
             row.decorationSize = QSize(iconSize, iconSize);
-            if (const auto *icon = icons.object(url)) {
-                row.icon = *icon;
-            } else {
+            const auto *icon = icons.object(url);
+            if (icon == nullptr) {
                 requestIcon(url);
             }
-            view->style()->drawControl(QStyle::CE_ItemViewItem, &row, painter, view);
+            const auto *style = view->style();
+            style->drawControl(QStyle::CE_ItemViewItem, &row, painter, view);
+            if (icon != nullptr && !icon->isNull()) {
+                const auto decoration = style->subElementRect(QStyle::SE_ItemViewItemDecoration, &row, view);
+                const auto size = icon->size().scaled(decoration.size(), Qt::KeepAspectRatio);
+                const auto target = QStyle::alignedRect(row.direction, row.decorationAlignment, size, decoration);
+                painter->save();
+                painter->setRenderHint(QPainter::SmoothPixmapTransform, false);
+                painter->drawPixmap(target, *icon);
+                painter->restore();
+            }
         }
     };
 }// namespace

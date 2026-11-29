@@ -1111,11 +1111,37 @@ TEST(BinaryUtilTest, BlockStateDescriptionsKeepPrefixesAndQuotedKeys) {
     const auto &entry = *static_cast<Node::NodeEntry *>(knownEntries.childNodes[0].data);
     const auto &key = *static_cast<Node::NodeText *>(entry.nodeKey.data);
     EXPECT_EQ(key.data->name, u"\"long_property_name\"");
+    EXPECT_EQ(key.data->description, std::optional<std::pmr::u16string>{u"fallback\u3000true：specific"});
     const auto &values = *static_cast<Node::NodeOr *>(entry.nodeValue.data);
     const auto &defaultValue = *static_cast<Node::NodeText *>(values.childNodes[0].data);
     const auto &validValue = *static_cast<Node::NodeText *>(values.childNodes[1].data);
     EXPECT_EQ(defaultValue.data->description, std::optional<std::pmr::u16string>{u"（无效）（默认值）fallback"});
     EXPECT_EQ(validValue.data->description, std::optional<std::pmr::u16string>{u"specific"});
+}
+
+TEST(BinaryUtilTest, BlockStateKeysListAllLegalValuesInDisplayOrder) {
+    using namespace CHelper;
+    BlockPropertyDescriptions descriptions;
+    auto &definition = descriptions.common.emplace_back();
+    definition.type = PropertyType::INTEGER;
+    definition.propertyName = u"direction";
+    for (const auto number: {10, 9, 2, -1}) {
+        auto &value = definition.values.emplace_back();
+        value.valueName.integer = number;
+        if (number == 2) value.description = u"说明";
+    }
+    Property property;
+    property.type = PropertyType::INTEGER;
+    property.defaultValue.integer = 10;
+    property.valid.emplace();
+    for (const auto number: {10, 2, -1}) {
+        property.valid->emplace_back().integer = number;
+    }
+    BlockPropertyNodeCache cache(descriptions);
+    const auto propertyNode = cache.getNode(definition, property);
+    const auto &entry = *static_cast<Node::NodeEntry *>(propertyNode->node.data);
+    const auto &key = *static_cast<Node::NodeText *>(entry.nodeKey.data);
+    EXPECT_EQ(key.data->description, std::optional<std::pmr::u16string>{u"-1\u30002：说明\u300010"});
 }
 
 TEST(BinaryUtilTest, BlockPropertyIndexPreservesSourceOrder) {

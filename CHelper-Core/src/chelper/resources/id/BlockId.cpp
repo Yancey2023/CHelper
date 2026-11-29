@@ -334,6 +334,20 @@ namespace CHelper {
         }
     }
 
+    static bool equalPropertyValue(const PropertyValue &left, const PropertyValue &right,
+                                   const PropertyType::PropertyType type) {
+        switch (type) {
+            case PropertyType::STRING:
+                return *left.string == *right.string;
+            case PropertyType::INTEGER:
+                return left.integer == right.integer;
+            case PropertyType::BOOLEAN:
+                return left.boolean == right.boolean;
+            default:
+                std::unreachable();
+        }
+    }
+
     Node::NodeEntry *getBlockStateNode(
             std::pmr::vector<Node::NodeWithType> &nodeChildren,
             const BlockPropertyDescription &blockPropertyDescription,
@@ -341,65 +355,47 @@ namespace CHelper {
             const std::optional<std::pmr::vector<PropertyValue>> &valid) {
         std::pmr::vector<Node::NodeWithType> valueNodes{CPackMemoryRouter::getAllocationResource()};
         valueNodes.reserve(blockPropertyDescription.values.size());
-        for (auto &item: blockPropertyDescription.values) {
-            bool isDefaultValue;
-            switch (blockPropertyDescription.type) {
-                case PropertyType::STRING:
-                    isDefaultValue = *item.valueName.string == *defaultValue.string;
-                    break;
-                case PropertyType::BOOLEAN:
-                    isDefaultValue = item.valueName.boolean == defaultValue.boolean;
-                    break;
-                case PropertyType::INTEGER:
-                    isDefaultValue = item.valueName.integer == defaultValue.integer;
-                    break;
-                default:
-                    std::unreachable();
-            }
-            bool isInvalid;
-            if (valid.has_value()) {
-                isInvalid = true;
-                switch (blockPropertyDescription.type) {
-                    case PropertyType::STRING:
-                        for (const auto &item1: valid.value()) {
-                            if (*item.valueName.string == *item1.string) {
-                                isInvalid = false;
-                                break;
-                            }
-                        }
-                        break;
-                    case PropertyType::BOOLEAN:
-                        for (const auto &item1: valid.value()) {
-                            if (item.valueName.boolean == item1.boolean) {
-                                isInvalid = false;
-                                break;
-                            }
-                        }
-                        break;
-                    case PropertyType::INTEGER:
-                        for (const auto &item1: valid.value()) {
-                            if (item.valueName.integer == item1.integer) {
-                                isInvalid = false;
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        std::unreachable();
-                }
-            } else {
-                isInvalid = false;
-            }
+        struct ValueSummary {
+            const BlockPropertyValueDescription *value;
+            std::u16string_view name;
+        };
+        std::vector<ValueSummary> availableValues;
+        availableValues.reserve(blockPropertyDescription.values.size());
+        const auto type = blockPropertyDescription.type;
+        for (const auto &item: blockPropertyDescription.values) {
+            const bool isDefaultValue = equalPropertyValue(item.valueName, defaultValue, type);
+            const bool isInvalid = valid.has_value() && std::ranges::none_of(*valid, [&](const auto &value) {
+                                       return equalPropertyValue(item.valueName, value, type);
+                                   });
             Node::NodeText *node = getBlockStateValueNode(
-                    item, blockPropertyDescription.type,
-                    blockPropertyDescription.description, isDefaultValue, isInvalid);
+                    item, type, blockPropertyDescription.description, isDefaultValue, isInvalid);
             valueNodes.emplace_back(*node);
             nodeChildren.emplace_back(*node);
+            if (!isInvalid) availableValues.push_back({&item, node->data->name});
         }
+
+        if (type == PropertyType::BOOLEAN) {
+            std::ranges::sort(availableValues, [](const auto &left, const auto &right) {
+                return left.value->valueName.boolean > right.value->valueName.boolean;
+            });
+        } else if (type == PropertyType::INTEGER) {
+            std::ranges::sort(availableValues, {}, [](const auto &entry) { return entry.value->valueName.integer; });
+        }
+        std::u16string keyDescription;
+        if (blockPropertyDescription.description) keyDescription.append(*blockPropertyDescription.description);
+        for (const auto &[value, name]: availableValues) {
+            if (!keyDescription.empty()) keyDescription.push_back(u'\u3000');
+            keyDescription.append(name);
+            if (value->description && !value->description->empty()) {
+                keyDescription.append(u"：");
+                keyDescription.append(*value->description);
+            }
+        }
+        const auto description = keyDescription.empty() ? std::nullopt : std::optional{std::u16string_view(keyDescription)};
         //key = value
         auto nodeKey = new Node::NodeText(
                 "BLOCK_STATE_ENTRY_KEY", u"方块状态键值对的键",
-                makeQuotedId(blockPropertyDescription.propertyName, blockPropertyDescription.description));
+                makeQuotedId(blockPropertyDescription.propertyName, description));
         auto nodeValue = new Node::NodeOr(std::move(valueNodes), false);
         auto result = new Node::NodeEntry(*nodeKey, nodeBlockStateEntrySeparator, *nodeValue);
         nodeChildren.emplace_back(*nodeKey);
@@ -416,20 +412,6 @@ namespace CHelper {
                 return XXH3_64bits_withSeed(&value.integer, sizeof(value.integer), seed);
             case PropertyType::BOOLEAN:
                 return XXH3_64bits_withSeed(&value.boolean, sizeof(value.boolean), seed);
-            default:
-                std::unreachable();
-        }
-    }
-
-    static bool equalPropertyValue(const PropertyValue &left, const PropertyValue &right,
-                                   const PropertyType::PropertyType type) {
-        switch (type) {
-            case PropertyType::STRING:
-                return *left.string == *right.string;
-            case PropertyType::INTEGER:
-                return left.integer == right.integer;
-            case PropertyType::BOOLEAN:
-                return left.boolean == right.boolean;
             default:
                 std::unreachable();
         }

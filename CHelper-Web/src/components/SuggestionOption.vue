@@ -31,6 +31,7 @@ defineEmits<{
 }>()
 
 const preview = computed(() => props.suggestion?.preview)
+const descriptionParts = computed(() => props.suggestion?.description?.split('\u3000'))
 const icon = computed(() => {
   const data = preview.value
   return data?.kind === 'icon' && isWikiSuggestionIconUrl(data.value) ? data.value : undefined
@@ -100,7 +101,15 @@ function measureRow(row: Element | ComponentPublicInstance | null): void {
         />
         <div class="min-w-0 flex-1">
           <div class="font-medium">{{ suggestion.title }}</div>
-          <div v-if="suggestion.description" class="text-muted-foreground">
+          <div
+            v-if="descriptionParts && descriptionParts.length > 1"
+            class="text-muted-foreground flex flex-wrap gap-x-4"
+          >
+            <span v-for="(part, index) in descriptionParts" :key="index" class="min-w-0">
+              {{ part }}
+            </span>
+          </div>
+          <div v-else-if="suggestion.description" class="text-muted-foreground">
             {{ suggestion.description }}
           </div>
         </div>

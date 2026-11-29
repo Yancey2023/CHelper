@@ -321,6 +321,10 @@ async fn generate_staged(
             tracing::info!("[{edition}/{branch}] 加载枚举并匹配翻译…");
             let enums = Enums::load(&snapshot, version_dir, branch)
                 .with_context(|| format!("[{edition}/{branch}] 加载枚举失败"))?;
+            let summonable_entities = enums.array("summonableEntities");
+            if summonable_entities.is_empty() {
+                bail!("[{edition}/{branch}] caidlist 缺少非空 summonableEntities 列表");
+            }
             let BranchTranslations {
                 result_maps,
                 warnings,
@@ -352,6 +356,7 @@ async fn generate_staged(
             let output_dir = cfg.output_dir.join(edition).join(branch).join("id");
             let input = ChelperInput {
                 result_maps: &result_maps,
+                summonable_entities: &summonable_entities,
                 gamerule_type: &gamerule_type,
                 block_property_descriptions: &block_property_descriptions,
                 gametest: &gametest,

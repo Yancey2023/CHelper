@@ -377,22 +377,27 @@ private fun CompletionSuggestionRow(
                 Column(modifier = Modifier.weight(1f)) {
                     if (suggestion != null) {
                         val description = suggestion.description
-                        Text(
-                            text =
-                                if (compact && description != null)
-                                    "${suggestion.name} - $description"
-                                else suggestion.name,
-                            style = TextStyle(fontSize = 14.sp),
-                        )
-                        if (!compact && description != null) {
+                        val descriptionParts = remember(description) { description?.split('\u3000') }
+                        val nameStyle = TextStyle(fontSize = 14.sp)
+                        val descriptionStyle = nameStyle.copy(color = CHelperTheme.colors.textSecondary)
+                        if (descriptionParts != null && descriptionParts.size > 1) {
+                            if (!compact) Text(text = suggestion.name, style = nameStyle)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (compact) Text(text = "${suggestion.name} -", style = nameStyle)
+                                for (part in descriptionParts) {
+                                    Text(text = part, style = if (compact) nameStyle else descriptionStyle)
+                                }
+                            }
+                        } else {
                             Text(
-                                text = description,
-                                style =
-                                    TextStyle(
-                                        color = CHelperTheme.colors.textSecondary,
-                                        fontSize = 14.sp,
-                                    ),
+                                text =
+                                    if (compact && description != null) "${suggestion.name} - $description"
+                                    else suggestion.name,
+                                style = nameStyle,
                             )
+                            if (!compact && description != null) {
+                                Text(text = description, style = descriptionStyle)
+                            }
                         }
                     }
                 }

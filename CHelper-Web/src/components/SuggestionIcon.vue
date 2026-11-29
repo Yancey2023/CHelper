@@ -23,3 +23,10 @@ watch([canvas, () => props.url], ([element, url], _, onCleanup) => {
     class="size-7 shrink-0"
   />
 </template>
+
+<style scoped>
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+</style>

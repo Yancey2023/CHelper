@@ -284,7 +284,7 @@ namespace CHelper::Test {
                 SCOPED_TRACE(std::string(edition) + "/" + branch);
                 const auto pack = serialization::createCPackByDirectory(resourceDir / "resources" / edition / branch);
                 ASSERT_NE(pack, nullptr);
-                for (const auto *category: {"entity", "block", "item"}) {
+                for (const auto *category: {"entity", "summonableEntity", "block", "item"}) {
                     SCOPED_TRACE(category);
                     const auto ids = pack->getNamespaceId(category);
                     ASSERT_NE(ids, nullptr);
@@ -299,6 +299,29 @@ namespace CHelper::Test {
                 }
             }
         }
+    }
+
+    TEST(CPackValidationTest, SummonSuggestionsUseTheSummonableEntityCatalog) {
+        const std::filesystem::path resourceDir(RESOURCE_DIR);
+        const std::shared_ptr<const CPack> pack =
+                serialization::createCPackByDirectory(resourceDir / "resources" / "release" / "vanilla");
+        ASSERT_NE(pack, nullptr);
+        const auto hasSuggestion = [&pack](std::u16string_view command, std::u16string_view name) {
+            const CommandContext context(pack, command);
+            const auto suggestions = context.getSuggestions(command.size());
+            return std::ranges::any_of(suggestions, [name](const auto &suggestion) {
+                return suggestion.content->name == name;
+            });
+        };
+        EXPECT_TRUE(hasSuggestion(u"/summon minecraft:p", u"minecraft:pig"));
+        EXPECT_FALSE(hasSuggestion(u"/summon minecraft:area_", u"minecraft:area_effect_cloud"));
+        EXPECT_TRUE(hasSuggestion(u"/kill @e[type=minecraft:area_", u"minecraft:area_effect_cloud"));
+        EXPECT_TRUE(CommandContext(pack, u"/summon minecraft:pig").getErrorReasons().empty());
+        EXPECT_TRUE(CommandContext(pack, u"/kill @e[type=minecraft:area_effect_cloud]").getErrorReasons().empty());
+        const CommandContext invalidSummon(pack, u"/summon minecraft:area_effect_cloud");
+        const auto &errors = invalidSummon.getErrorReasons();
+        ASSERT_EQ(errors.size(), 1);
+        EXPECT_EQ(errors.front()->getCode(), ErrorReasonCode::UnknownId);
     }
 
     TEST(CPackValidationTest, GrammarGraphBinaryRoundTrip) {

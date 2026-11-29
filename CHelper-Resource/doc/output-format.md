@@ -53,9 +53,9 @@ ID 字符串数组。只要类别仍有未翻译 ID 就保留该文件；漏译�
 
 - 条目仅 `name`（+ 可选 `description`）；无翻译时 `description` 整个省略。
 
-### namespace（仅 entity.json）
+### namespace（entity.json 和 summonableEntity.json）
 
-同 normal，但 `type: "namespace"`；键以 `minecraft:` 开头的条目被跳过。
+同 normal，使用 `type: "namespace"`。`minecraft` 为默认命名空间，其他命名空间以 `idNamespace` 保存。
 
 ### block（仅 block.json）
 
@@ -114,6 +114,7 @@ ID 字符串数组。只要类别仍有未翻译 ID 就保留该文件；漏译�
 | --- | --- |
 | `gameRuleInteger.json` / `gameRuleBoolean.json` | gamerule 按 wiki 类型表拆分；输出 `name` 为类型表中的 camelCase 原名（匹配大小写不敏感）；类型表之外的类型告警并跳过 |
 | `entity.json` | `namespace` 类型；跳过 `minecraft:` 前缀键 |
+| `summonableEntity.json` | 使用 caidlist 对应版本和分支扫描的 `summonableEntities`，合并裸名和 `minecraft:` 别名，沿用实体译名 |
 | `lootTable.json` | 键来自 `lootTableWrapped`：全部键的 JSON 引号化形式（`"\"entities/armor_stand\""`），不含 `/` 的键另有去引号形式 |
 | `music.json` | `sound` 结果中 `music.` / `record.` 前缀子集 |
 | `structure.json` | `location` 类别改名 |
@@ -121,7 +122,7 @@ ID 字符串数组。只要类别仍有未翻译 ID 就保留该文件；漏译�
 | `gameMode.json` | 本工具新增，内容来自 `data/game_mode.json` |
 | `particleEmitter.json` | 本工具新增，wiki《基岩版粒子》页解析（`minecraft:` 前缀键） |
 
-类别排除：`ability`、`command`、`blockState`、`lootTool`、`summonableEntity`
+类别排除：`ability`、`command`、`blockState`、`lootTool`
 以及未改名前的 `lootTable` 不输出（对齐 chelper.js 的过滤与改名表）。
 
 ## 补全媒体
@@ -129,7 +130,8 @@ ID 字符串数组。只要类别仍有未翻译 ID 就保留该文件；漏译�
 生成器从中文 Minecraft Wiki 自动抓取基岩版图标和音效表，并按各分支的 ID 生成包根目录的
 `suggestion_media.json`。文件按 `block`、`item`、`entity`、`effect` 和 `sound` 分类，记录
 `https://zh.minecraft.wiki/images/` 下的 PNG、GIF、WebP、Ogg Vorbis 或 WAV 直链。原版 ID 省略
-`minecraft:`，其他命名空间保留完整 ID。`music` 与 `sound` 复用同一份映射。
+`minecraft:`，其他命名空间保留完整 ID。`music` 与 `sound` 复用同一份映射，
+`summonableEntity` 复用 `entity` 的图标映射。
 常规 `generate` 随版本和 ID 自动生成媒体目录。`mise run resources:pack` 使用内置快照中的
 媒体网址。可以运行 `cargo run --locked --release -- refresh-suggestion-media` 单独刷新快照。
 

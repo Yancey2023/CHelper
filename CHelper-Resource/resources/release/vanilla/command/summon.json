@@ -15,7 +15,7 @@
             "brief": "要被召唤的实体类型",
             "description": "指定要被召唤的实体类型",
             "ignoreError": true,
-            "key": "entity"
+            "key": "summonableEntity"
         },
         "<nameTag: string>|[nameTag: string]": {
             "type": "STRING",

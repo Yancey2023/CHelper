@@ -82,8 +82,8 @@ CHelperResourceGenerator.exe CHelper-Resource/output/chelper CHelper-Resource/ge
 可用 `command_wiki_dir` 配置此目录。缺失页面或下载失败会明确记录，保留已有快照但
 不会伪造页面文本；缓存器只下载来源，逐命令的语义与原文审阅由 reviewer 完成。
 
-release / beta 每分支生成一个 `manifest.json` 和 29 个 ID 文件，包括
-`block.json`、`item.json`、`entity.json`、`gameRuleInteger/Boolean.json` 等，
+release / beta 每分支生成一个 `manifest.json` 和多类 ID 文件，包括
+`block.json`、`item.json`、`entity.json`、`summonableEntity.json`、`gameRuleInteger/Boolean.json` 等，
 以及本工具新增的 `gameMode.json`（手工数据）与 `particleEmitter.json`（wiki 抓取）。
 
 netease 默认使用基岩版 26.52（`1.26.52.3`）的 `version/release` 数据，由

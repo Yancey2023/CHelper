@@ -11,12 +11,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.size.Size
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp
@@ -32,13 +36,19 @@ internal fun SuggestionVisualPreview(preview: SuggestionPreview?, modifier: Modi
     when (preview) {
         is SuggestionPreview.Icon -> {
             if (isWikiSuggestionIconUrl(preview.url)) {
+                val context = LocalPlatformContext.current
+                val request = remember(context, preview.url) {
+                    ImageRequest.Builder(context).data(preview.url).size(Size.ORIGINAL).build()
+                }
                 AsyncImage(
-                    model = preview.url,
+                    model = request,
                     contentDescription = null,
                     modifier = modifier.size(28.dp),
+                    filterQuality = FilterQuality.None,
                 )
             }
         }
+
         is SuggestionPreview.Easing -> {
             val samples = remember(preview.id) { easingSamples(preview.id) } ?: return
             val line = CHelperTheme.colors.line
@@ -58,6 +68,7 @@ internal fun SuggestionVisualPreview(preview: SuggestionPreview?, modifier: Modi
                 drawPath(path, ink, style = Stroke(1.5.dp.toPx()))
             }
         }
+
         is SuggestionPreview.DyeColor -> {
             val color = dyeColors[preview.id] ?: return
             val shape = RoundedCornerShape(4.dp)
@@ -69,6 +80,7 @@ internal fun SuggestionVisualPreview(preview: SuggestionPreview?, modifier: Modi
                     .semantics { contentDescription = "染料色样" }
             )
         }
+
         else -> Unit
     }
 }

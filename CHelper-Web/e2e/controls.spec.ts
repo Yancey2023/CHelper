@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 test('centers completion icons and restores them on scroll and reload without the wiki', async ({
   page,
@@ -34,11 +34,19 @@ test('centers completion icons and restores them on scroll and reload without th
   )
   const selector = `[data-index="${index}"] canvas`
   const icon = list.locator(selector)
+  await expect(icon).toHaveCSS('image-rendering', /^(crisp-edges|pixelated)$/)
   const pixel = () =>
     icon.evaluate((canvas: HTMLCanvasElement) => [
       ...canvas.getContext('2d')!.getImageData(28, 28, 1, 1).data,
     ])
   await expect.poll(pixel).toEqual([123, 45, 67, 255])
+  const opacityLevels = await icon.evaluate((canvas: HTMLCanvasElement) => {
+    const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+    const levels = new Set<number>()
+    for (let i = 3; i < pixels.length; i += 4) levels.add(pixels[i]!)
+    return [...levels].sort((a, b) => a - b)
+  })
+  expect(opacityLevels).toEqual([0, 255])
   const rowAlignment = await icon.evaluate((canvas: HTMLCanvasElement) => {
     const card = canvas.closest('[data-slot="card"]')!
     const centerY = (element: Element) => {
@@ -442,6 +450,72 @@ test('keyboard navigation can apply a completion from the list', async ({ page }
   await expect(editor).toBeFocused()
 })
 
+function scrollFadeSizes(viewport: Locator) {
+  return viewport.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return ['--scroll-fade-t', '--scroll-fade-b'].map((edge) =>
+      Number.parseFloat(style.getPropertyValue(edge)),
+    )
+  })
+}
+
+test('the command information scrolls with edge fades and a fixed divider', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 340 })
+  await page.goto('/')
+  const banner = page.getByRole('banner')
+  const viewport = banner.locator('[data-slot="scroll-area-viewport"]')
+  const track = banner.locator('[data-slot="scroll-area-scrollbar"]')
+  const thumb = track.locator('[data-slot="scroll-area-thumb"]')
+  const divider = banner.locator('[data-slot="separator"]')
+  const scrollTop = () => viewport.evaluate((element) => element.scrollTop)
+  const dividerTop = () => divider.evaluate((element) => element.getBoundingClientRect().top)
+  await expect(banner.getByText('欢迎使用CHelper')).toBeVisible()
+  await expect(track).toBeHidden()
+  await expect.poll(() => scrollFadeSizes(viewport)).toEqual([0, 0])
+
+  await page.getByRole('textbox', { name: '命令输入' }).fill('setblock ~~~ acacia_log[')
+  await expect(banner.getByRole('alert')).toContainText('可能的错误原因')
+  await expect(viewport).toHaveCSS('scrollbar-width', 'none')
+  await expect(thumb).toBeVisible()
+  await expect.poll(() => scrollFadeSizes(viewport)).toEqual([0, 16])
+  await expect(divider).toBeInViewport({ ratio: 1 })
+  const initialDividerTop = await dividerTop()
+  expect(
+    initialDividerTop - (await viewport.evaluate((el) => el.getBoundingClientRect().bottom)),
+  ).toBeCloseTo(8, 0)
+
+  await viewport.evaluate((element) => {
+    element.scrollTop = (element.scrollHeight - element.clientHeight) / 2
+  })
+  await expect.poll(() => scrollFadeSizes(viewport)).toEqual([16, 16])
+  expect(await dividerTop()).toBe(initialDividerTop)
+
+  const [trackBounds, thumbBounds] = await Promise.all([track.boundingBox(), thumb.boundingBox()])
+  if (!trackBounds || !thumbBounds) {
+    throw new Error('Expected the command information scrollbar to be visible')
+  }
+
+  const thumbX = thumbBounds.x + thumbBounds.width / 2
+  await page.mouse.move(thumbX, thumbBounds.y + thumbBounds.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(thumbX, trackBounds.y + trackBounds.height)
+  await page.mouse.up()
+  await expect
+    .poll(() => viewport.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop))
+    .toBeLessThan(1)
+  await expect.poll(() => scrollFadeSizes(viewport)).toEqual([16, 0])
+  expect(await dividerTop()).toBe(initialDividerTop)
+
+  await viewport.hover()
+  await page.mouse.wheel(0, -500)
+  await expect.poll(scrollTop).toBe(0)
+  await expect.poll(() => scrollFadeSizes(viewport)).toEqual([0, 16])
+
+  await page.setViewportSize({ width: 800, height: 700 })
+  await expect(track).toBeHidden()
+  await expect.poll(() => scrollFadeSizes(viewport)).toEqual([0, 0])
+})
+
 test('the styled scrollbar spans every completion and supports on-demand dragging', async ({
   page,
 }) => {
@@ -474,13 +548,7 @@ test('the styled scrollbar spans every completion and supports on-demand draggin
   await editor.fill('sa')
   await editor.fill('')
   const list = page.getByRole('listbox', { name: '命令补全' })
-  const fadeSizes = () =>
-    list.evaluate((element) => {
-      const style = getComputedStyle(element)
-      return ['--scroll-fade-t', '--scroll-fade-b'].map((edge) =>
-        Number.parseFloat(style.getPropertyValue(edge)),
-      )
-    })
+  const fadeSizes = () => scrollFadeSizes(list)
   const first = list.locator('[aria-posinset="1"]')
   await expect(first).toBeVisible()
   await expect.poll(fadeSizes).toEqual([0, 16])
@@ -491,7 +559,7 @@ test('the styled scrollbar spans every completion and supports on-demand draggin
   expect(initialReads.length).toBeLessThan(total / 2)
   expect(await list.evaluate((element) => element.scrollHeight)).toBeGreaterThan(total * 50)
 
-  const scrollbar = page.locator('[data-slot="scroll-area-scrollbar"]')
+  const scrollbar = page.getByRole('main').locator('[data-slot="scroll-area-scrollbar"]')
   const thumb = scrollbar.locator('[data-slot="scroll-area-thumb"]')
   await expect(thumb).toBeVisible()
   await expect(list).toHaveCSS('scrollbar-width', 'none')

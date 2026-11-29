@@ -45,13 +45,14 @@ async function decodeIcon(source: string): Promise<HTMLCanvasElement> {
   const thumbnail = document.createElement('canvas')
   thumbnail.width = thumbnail.height = suggestionIconPixels
   const context = thumbnail.getContext('2d')!
+  context.imageSmoothingEnabled = false
   const scale = suggestionIconPixels / Math.max(image.naturalWidth, image.naturalHeight)
-  const width = image.naturalWidth * scale
-  const height = image.naturalHeight * scale
+  const width = Math.max(1, Math.round(image.naturalWidth * scale))
+  const height = Math.max(1, Math.round(image.naturalHeight * scale))
   context.drawImage(
     image,
-    (suggestionIconPixels - width) / 2,
-    (suggestionIconPixels - height) / 2,
+    Math.round((suggestionIconPixels - width) / 2),
+    Math.round((suggestionIconPixels - height) / 2),
     width,
     height,
   )

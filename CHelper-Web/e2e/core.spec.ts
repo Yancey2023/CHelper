@@ -1,6 +1,38 @@
 import { expect, test } from '@playwright/test'
 import type { Suggestion } from '../src/core/libCHelperWeb'
 
+test('expands legal block state values before selecting a property', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+  const editor = page.getByRole('textbox', { name: '命令输入' })
+  const list = page.getByRole('listbox', { name: '命令补全' })
+  await editor.fill('setblock ~~~ activator_rail[')
+
+  const option = (title: string) =>
+    list.getByRole('option').filter({ has: page.getByText(title, { exact: true }) })
+  const power = option('"rail_data_bit"')
+  await expect(power.locator('span')).toHaveText(['true：收到红石信号', 'false：没有红石信号'])
+  const directions = option('"rail_direction"').locator('span')
+  await expect(directions).toHaveText([
+    '0：南北水平',
+    '1：东西水平',
+    '2：西低东高',
+    '3：东低西高',
+    '4：南低北高',
+    '5：北低南高',
+  ])
+  const positions = await directions.evaluateAll((items) =>
+    items.map((item) => item.getBoundingClientRect().top),
+  )
+  expect(new Set(positions).size).toBeGreaterThan(1)
+
+  await power.click()
+  await option('=').click()
+  await expect(list.getByText('false', { exact: true })).toBeVisible()
+  await expect(list.getByText('（默认值）没有红石信号', { exact: true })).toBeVisible()
+})
+
 test('retries failed Wasm initialization without reloading the page', async ({ page }) => {
   await page.addInitScript(() => {
     const send = Worker.prototype.postMessage

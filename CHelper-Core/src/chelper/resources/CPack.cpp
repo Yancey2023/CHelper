@@ -131,8 +131,10 @@ namespace CHelper {
             else if (key == "effect")
                 applyPreviews(key, ids, SuggestionPreviewKind::ICON);
         }
-        if (const auto entity = namespaceIds.find("entity"); entity != namespaceIds.end()) {
-            applyPreviews("entity", entity->second, SuggestionPreviewKind::ICON);
+        for (const auto *key: {"entity", "summonableEntity"}) {
+            if (const auto ids = namespaceIds.find(key); ids != namespaceIds.end()) {
+                applyPreviews("entity", ids->second, SuggestionPreviewKind::ICON);
+            }
         }
         if (blockIds) applyPreviews("block", blockIds->blockStateValues, SuggestionPreviewKind::ICON);
         applyPreviews("item", itemIds, SuggestionPreviewKind::ICON);

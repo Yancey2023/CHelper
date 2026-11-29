@@ -1,37 +1,14 @@
 <script setup lang="ts">
-import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { injectScrollAreaRootContext } from 'reka-ui'
 import { onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import type { CSSProperties } from 'vue'
+import { useScrollFade } from './useScrollFade'
 
 const viewport = useTemplateRef<HTMLDivElement>('viewport')
 const contentExtent = useTemplateRef<HTMLDivElement>('contentExtent')
 const content = shallowRef<HTMLElement>()
 const { onViewportChange, onContentChange } = injectScrollAreaRootContext()
-const needsFadeFallback = !globalThis.CSS?.supports('animation-timeline: scroll()')
-const fadeStyle = shallowRef<CSSProperties | undefined>(
-  needsFadeFallback ? { '--scroll-fade-t-size': '0px', '--scroll-fade-b-size': '0px' } : undefined,
-)
-
-if (needsFadeFallback) {
-  function updateFade(): void {
-    const element = viewport.value
-    if (!element) {
-      return
-    }
-    const { scrollTop, scrollHeight, clientHeight } = element
-    const above = Math.max(0, scrollTop)
-    const below = Math.max(0, scrollHeight - clientHeight - scrollTop)
-    fadeStyle.value = {
-      '--scroll-fade-t-size': `min(var(--scroll-fade-size), ${above}px)`,
-      '--scroll-fade-b-size': `min(var(--scroll-fade-size), ${below}px)`,
-    }
-  }
-
-  // 虚拟列表重新测量行高后，总滚动长度也可能改变。
-  useEventListener(viewport, 'scroll', updateFade, { passive: true })
-  useResizeObserver([viewport, contentExtent], updateFade)
-}
+// 虚拟列表重新测量行高后，总滚动长度也可能改变。
+const fadeStyle = useScrollFade(viewport, contentExtent)
 
 watch(contentExtent, (element) => {
   if (element) onContentChange(element)

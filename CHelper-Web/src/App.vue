@@ -79,32 +79,42 @@ async function copy(): Promise<void> {
 <template>
   <div ref="appFrame" class="app-frame">
     <header class="command-info">
-      <Card class="gap-0 p-(--card-padding) wrap-break-word whitespace-pre-wrap ring-inset">
-        {{ structure }}
-      </Card>
-      <Card
-        class="gap-0 p-(--card-padding) wrap-break-word whitespace-pre-wrap text-muted-foreground ring-inset"
-      >
-        {{ paramHint }}
-      </Card>
-      <Alert
-        v-if="errorReason"
-        variant="destructive"
-        class="p-(--card-padding) wrap-break-word whitespace-pre-wrap ring-inset"
-      >
-        {{ errorReason }}
-      </Alert>
-      <Alert v-if="loadError" variant="destructive" class="p-(--card-padding) ring-inset">
-        <CircleAlert aria-hidden="true" />
-        <AlertTitle>CHelper 内核加载失败</AlertTitle>
-        <AlertDescription class="wrap-anywhere">
-          <p>{{ loadError }}</p>
-          <p>请检查网络后重试，或在底栏切换分支。</p>
-          <Button type="button" size="sm" variant="outline" class="mt-1 w-fit" @click="retryLoad">
-            重试
-          </Button>
-        </AlertDescription>
-      </Alert>
+      <ScrollArea type="auto" class="command-info-scroll">
+        <div class="command-info-content">
+          <Card class="gap-0 p-(--card-padding) wrap-break-word whitespace-pre-wrap ring-inset">
+            {{ structure }}
+          </Card>
+          <Card
+            class="gap-0 p-(--card-padding) wrap-break-word whitespace-pre-wrap text-muted-foreground ring-inset"
+          >
+            {{ paramHint }}
+          </Card>
+          <Alert
+            v-if="errorReason"
+            variant="destructive"
+            class="p-(--card-padding) wrap-break-word whitespace-pre-wrap ring-inset"
+          >
+            {{ errorReason }}
+          </Alert>
+          <Alert v-if="loadError" variant="destructive" class="p-(--card-padding) ring-inset">
+            <CircleAlert aria-hidden="true" />
+            <AlertTitle>CHelper 内核加载失败</AlertTitle>
+            <AlertDescription class="wrap-anywhere">
+              <p>{{ loadError }}</p>
+              <p>请检查网络后重试，或在底栏切换分支。</p>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                class="mt-1 w-fit"
+                @click="retryLoad"
+              >
+                重试
+              </Button>
+            </AlertDescription>
+          </Alert>
+        </div>
+      </ScrollArea>
       <Separator />
     </header>
 
@@ -184,6 +194,8 @@ async function copy(): Promise<void> {
 .app-frame {
   --component-gap: 0.5rem;
   --card-padding: 0.75rem;
+  /* 为 shadcn 的 w-2.5 滚动条留出轨道宽度及卡片间距。 */
+  --scrollbar-gutter: calc(var(--component-gap) + var(--spacing) * 2.5);
 
   position: fixed;
   inset: var(--visual-viewport-top, 0px) 0 auto;
@@ -199,6 +211,7 @@ async function copy(): Promise<void> {
 }
 
 .command-info,
+.command-info-content,
 .command-footer {
   display: grid;
   gap: var(--component-gap);
@@ -206,9 +219,17 @@ async function copy(): Promise<void> {
 }
 
 .command-info {
-  grid-auto-rows: max-content;
-  overflow: auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.command-info-scroll :deep([data-slot='scroll-area-viewport']) {
   overscroll-behavior-y: contain;
+}
+
+.command-info-scroll:has(> [data-slot='scroll-area-scrollbar']) .command-info-content {
+  padding-inline-end: var(--scrollbar-gutter);
 }
 
 .command-footer {
@@ -230,8 +251,7 @@ async function copy(): Promise<void> {
 
 .suggestion-viewport {
   container: suggestion-list / size;
-  /* 为 shadcn 的 w-2.5 滚动条留出轨道宽度及卡片间距。 */
-  padding-inline-end: calc(var(--component-gap) + var(--spacing) * 2.5);
+  padding-inline-end: var(--scrollbar-gutter);
   overscroll-behavior-y: contain;
 }
 

@@ -7,9 +7,10 @@ use crate::jfmt::to_string_pretty4;
 use crate::translate::ResultMaps;
 use crate::write_crlf;
 use anyhow::{Context, Result};
-use indexmap::IndexMap;
+use indexmap::{IndexMap, IndexSet};
 use regex::Regex;
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
 use std::path::Path;
 use std::sync::OnceLock;
 
@@ -17,6 +18,8 @@ use std::sync::OnceLock;
 pub struct ChelperInput<'a> {
     /// 翻译结果表（含 `lootTableWrapped` 等中间键）。
     pub result_maps: &'a ResultMaps,
+    /// caidlist 为 /summon 扫描的实体 ID。
+    pub summonable_entities: &'a [String],
     /// wiki 游戏规则类型表（camelCase → int|bool）。
     pub gamerule_type: &'a IndexMap<String, String>,
     /// wiki 方块属性描述（`{common, block}`）。
@@ -32,14 +35,7 @@ pub struct ChelperInput<'a> {
 }
 
 /// chelper.js 的键过滤与改名。
-const EXCLUDE: &[&str] = &[
-    "ability",
-    "command",
-    "blockState",
-    "lootTable",
-    "lootTool",
-    "summonableEntity",
-];
+const EXCLUDE: &[&str] = &["ability", "command", "blockState", "lootTable", "lootTool"];
 const RENAME: &[(&str, &str)] = &[
     ("enchant", "enchantType"),
     ("location", "structure"),
@@ -64,19 +60,47 @@ fn rename_maps(maps: &ResultMaps) -> IndexMap<String, &IndexMap<String, String>>
     renamed
 }
 
-fn content_array(map: &IndexMap<String, String>) -> Value {
-    let entries: Vec<Value> = map
-        .iter()
-        .map(|(name, description)| {
-            let mut obj = Map::new();
-            obj.insert("name".into(), json!(name));
-            if !description.is_empty() {
-                obj.insert("description".into(), json!(description));
-            }
-            Value::Object(obj)
-        })
+fn id_entry(name: &str, description: &str) -> Map<String, Value> {
+    let mut entry = Map::new();
+    entry.insert("name".into(), json!(name));
+    if !description.is_empty() {
+        entry.insert("description".into(), json!(description));
+    }
+    entry
+}
+
+fn content_array<'a>(entries: impl Iterator<Item = (&'a str, &'a str)>) -> Value {
+    Value::Array(
+        entries
+            .map(|(name, description)| Value::Object(id_entry(name, description)))
+            .collect(),
+    )
+}
+
+fn summonable_entity_content(ids: &[String], entities: Option<&IndexMap<String, String>>) -> Value {
+    fn catalog_name(id: &str) -> &str {
+        id.strip_prefix("minecraft:").unwrap_or(id)
+    }
+
+    let descriptions: HashMap<_, _> = entities
+        .into_iter()
+        .flatten()
+        .filter(|(_, description)| !description.is_empty())
+        .map(|(id, description)| (catalog_name(id), description.as_str()))
         .collect();
-    json!(entries)
+    let ids: IndexSet<_> = ids.iter().map(|id| catalog_name(id)).collect();
+    Value::Array(
+        ids.into_iter()
+            .map(|id| {
+                let (namespace, name) = id.split_once(':').unwrap_or(("", id));
+                let mut entry = id_entry(name, descriptions.get(id).copied().unwrap_or_default());
+                if !namespace.is_empty() {
+                    entry.insert("idNamespace".into(), json!(namespace));
+                }
+                Value::Object(entry)
+            })
+            .collect(),
+    )
 }
 
 fn parse_wiki_text(text: &str) -> String {
@@ -201,13 +225,16 @@ pub fn write_resource_pack(input: ChelperInput<'_>, output_dir: &Path) -> Result
 
     // 普通类别
     for (key, value) in &renamed {
-        if matches!(key.as_str(), "gameRule" | "entity" | "block" | "item") {
+        if matches!(
+            key.as_str(),
+            "gameRule" | "entity" | "summonableEntity" | "block" | "item"
+        ) {
             continue;
         }
         let doc = json!({
             "id": key,
             "type": "normal",
-            "content": content_array(value),
+            "content": content_array(value.iter().map(|(id, desc)| (id.as_str(), desc.as_str()))),
         });
         write_crlf(
             &output_dir.join(format!("{key}.json")),
@@ -261,24 +288,27 @@ pub fn write_resource_pack(input: ChelperInput<'_>, output_dir: &Path) -> Result
         file_count += 1;
     }
 
-    // entity：namespace 类型，跳过 minecraft: 前缀
-    let mut entity_contents: Vec<Value> = Vec::new();
-    if let Some(entity) = renamed.get("entity") {
-        for (name, description) in entity.iter() {
-            if name.starts_with("minecraft:") {
-                continue;
-            }
-            let mut obj = Map::new();
-            obj.insert("name".into(), json!(name));
-            if !description.is_empty() {
-                obj.insert("description".into(), json!(description));
-            }
-            entity_contents.push(Value::Object(obj));
-        }
+    // 选择器和 /summon 使用不同的命名空间 ID 表，译名共用。
+    let entities = renamed.get("entity").copied();
+    let entity_content = content_array(
+        entities
+            .into_iter()
+            .flatten()
+            .filter(|(id, _)| !id.starts_with("minecraft:"))
+            .map(|(id, desc)| (id.as_str(), desc.as_str())),
+    );
+    let summonable_content = summonable_entity_content(input.summonable_entities, entities);
+    for (id, content) in [
+        ("entity", entity_content),
+        ("summonableEntity", summonable_content),
+    ] {
+        let doc = json!({"id": id, "type": "namespace", "content": content});
+        write_crlf(
+            &output_dir.join(format!("{id}.json")),
+            &to_string_pretty4(&doc),
+        )?;
+        file_count += 1;
     }
-    let doc = json!({"id": "entity", "type": "namespace", "content": entity_contents});
-    write_crlf(&output_dir.join("entity.json"), &to_string_pretty4(&doc))?;
-    file_count += 1;
 
     // block：方块状态值 + 方块属性描述（属性数据固定取 beta/gametest 缓存）
     let gametest = input.gametest;
@@ -489,4 +519,27 @@ pub fn write_resource_pack(input: ChelperInput<'_>, output_dir: &Path) -> Result
     file_count += 1;
 
     Ok(file_count)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn summonable_entities_follow_caidlist_membership_and_reuse_entity_translations() {
+        let entities = IndexMap::from([
+            ("minecraft:pig".into(), "猪".into()),
+            ("player".into(), "玩家".into()),
+            ("pack:pig".into(), "附加包的猪".into()),
+        ]);
+        let ids = ["pig", "pack:pig", "minecraft:pig", "new_entity"].map(String::from);
+        assert_eq!(
+            summonable_entity_content(&ids, Some(&entities)),
+            json!([
+                {"name": "pig", "description": "猪"},
+                {"name": "pig", "description": "附加包的猪", "idNamespace": "pack"},
+                {"name": "new_entity"},
+            ]),
+        );
+    }
 }
