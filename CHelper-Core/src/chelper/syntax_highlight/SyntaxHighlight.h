@@ -20,9 +20,10 @@
 
 #include <chelper/parser/ASTNode.h>
 #include <chelper/syntax_highlight/SyntaxResult.h>
+#include <chelper/util/LifetimeBound.h>
 
 namespace CHelper::SyntaxHighlight {
 
-    SyntaxResult getSyntaxResult(const ASTNode &astNode);
+    SyntaxResult getSyntaxResult(const ASTNode &astNode CHELPER_LIFETIME_BOUND);
 
 }// namespace CHelper::SyntaxHighlight

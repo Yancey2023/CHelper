@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <chelper/util/LifetimeBound.h>
 #include <exception>
 #include <fmt/format.h>
 #include <fmt/ranges.h>
@@ -58,13 +59,13 @@ namespace CHelper {
          */
         class Scope {
         public:
-            Scope(LoadTrail &trail, std::string_view label)
+            Scope(LoadTrail &trail CHELPER_LIFETIME_BOUND, std::string_view label)
                 : trail_(trail), uncaughtOnEntry_(std::uncaught_exceptions()) {
                 trail_.push(label);
             }
 
             template<typename... Args>
-            Scope(LoadTrail &trail, const fmt::format_string<Args...> fmt, Args &&...args)
+            Scope(LoadTrail &trail CHELPER_LIFETIME_BOUND, const fmt::format_string<Args...> fmt, Args &&...args)
                 : trail_(trail), uncaughtOnEntry_(std::uncaught_exceptions()) {
                 trail_.push(fmt, std::forward<Args>(args)...);
             }

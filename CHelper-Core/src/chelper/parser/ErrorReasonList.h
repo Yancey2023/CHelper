@@ -8,6 +8,7 @@
 
 #include <chelper/parser/ErrorReason.h>
 #include <chelper/util/CPackMemory.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <cstdint>
 #include <initializer_list>
@@ -34,8 +35,8 @@ namespace CHelper {
 
         struct alignas(value_type) Array {
             size_t count, capacity;
-            value_type *data() noexcept { return reinterpret_cast<value_type *>(this + 1); }
-            const value_type *data() const noexcept { return reinterpret_cast<const value_type *>(this + 1); }
+            value_type *data() noexcept CHELPER_LIFETIME_BOUND { return reinterpret_cast<value_type *>(this + 1); }
+            const value_type *data() const noexcept CHELPER_LIFETIME_BOUND { return reinterpret_cast<const value_type *>(this + 1); }
         };
         union Storage {
             value_type single;
@@ -77,17 +78,17 @@ namespace CHelper {
         }
 
     public:
-        explicit ErrorReasonList(std::pmr::memory_resource *resource = CPackMemoryRouter::getAllocationResource()) noexcept
+        explicit ErrorReasonList(std::pmr::memory_resource *resource CHELPER_LIFETIME_BOUND = CPackMemoryRouter::getAllocationResource()) noexcept
             : resourceAndMode(reinterpret_cast<uintptr_t>(resource) & ~modeMask) {}
 
         ErrorReasonList(std::initializer_list<value_type> values,
-                        std::pmr::memory_resource *resource = CPackMemoryRouter::getAllocationResource())
+                        std::pmr::memory_resource *resource CHELPER_LIFETIME_BOUND = CPackMemoryRouter::getAllocationResource())
             : ErrorReasonList(resource) {
             for (const auto &value: values) push_back(value);
         }
 
         ErrorReasonList(const ErrorReasonList &other,
-                        std::pmr::memory_resource *resource = CPackMemoryRouter::getAllocationResource())
+                        std::pmr::memory_resource *resource CHELPER_LIFETIME_BOUND = CPackMemoryRouter::getAllocationResource())
             : ErrorReasonList(resource) {
             if (other.mode() == Multiple) {
                 auto *array = allocateArray(other.size());
@@ -143,14 +144,14 @@ namespace CHelper {
         [[nodiscard]] allocator_type get_allocator() const noexcept { return allocator_type(resource()); }
         [[nodiscard]] size_t size() const noexcept { return mode() == Multiple ? storage.array->count : static_cast<size_t>(mode()); }
         [[nodiscard]] bool empty() const noexcept { return mode() == Empty; }
-        [[nodiscard]] value_type *begin() noexcept { return mode() == Multiple ? storage.array->data() : &storage.single; }
-        [[nodiscard]] const value_type *begin() const noexcept { return mode() == Multiple ? storage.array->data() : &storage.single; }
-        [[nodiscard]] value_type *end() noexcept { return begin() + size(); }
-        [[nodiscard]] const value_type *end() const noexcept { return begin() + size(); }
-        [[nodiscard]] value_type &operator[](size_t index) noexcept { return begin()[index]; }
-        [[nodiscard]] const value_type &operator[](size_t index) const noexcept { return begin()[index]; }
-        [[nodiscard]] value_type &front() noexcept { return *begin(); }
-        [[nodiscard]] const value_type &front() const noexcept { return *begin(); }
+        [[nodiscard]] value_type *begin() noexcept CHELPER_LIFETIME_BOUND { return mode() == Multiple ? storage.array->data() : &storage.single; }
+        [[nodiscard]] const value_type *begin() const noexcept CHELPER_LIFETIME_BOUND { return mode() == Multiple ? storage.array->data() : &storage.single; }
+        [[nodiscard]] value_type *end() noexcept CHELPER_LIFETIME_BOUND { return begin() + size(); }
+        [[nodiscard]] const value_type *end() const noexcept CHELPER_LIFETIME_BOUND { return begin() + size(); }
+        [[nodiscard]] value_type &operator[](size_t index) noexcept CHELPER_LIFETIME_BOUND { return begin()[index]; }
+        [[nodiscard]] const value_type &operator[](size_t index) const noexcept CHELPER_LIFETIME_BOUND { return begin()[index]; }
+        [[nodiscard]] value_type &front() noexcept CHELPER_LIFETIME_BOUND { return *begin(); }
+        [[nodiscard]] const value_type &front() const noexcept CHELPER_LIFETIME_BOUND { return *begin(); }
 
         void clear() noexcept {
             if (mode() == Multiple) {

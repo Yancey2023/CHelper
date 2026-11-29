@@ -50,7 +50,7 @@ namespace CHelper {
 
     Token::Token(TokenType::TokenType type,
                  const size_t &pos,
-                 const std::u16string_view &content)
+                 std::u16string_view content)
         : type(type),
           pos(pos),
           content(content) {}

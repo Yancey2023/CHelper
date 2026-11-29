@@ -17,6 +17,7 @@
  */
 
 #include <chelper/lexer/Lexer.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <memory>
 #include <memory_resource>
@@ -35,7 +36,7 @@ namespace CHelper::Lexer {
         Tokens &tokens;
 
     public:
-        Lexer(const std::u16string_view content, Tokens &tokens)
+        Lexer(std::u16string_view content CHELPER_LIFETIME_BOUND, Tokens &tokens CHELPER_LIFETIME_BOUND)
             : content(content), tokens(tokens) {}
 
     private:

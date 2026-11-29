@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <cstring>
 #include <limits>
@@ -49,7 +50,7 @@ namespace CHelper::CommandStructure {
         = default;
 
         // 调用方必须先用计长构建器遍历，提供至少同样长度的输出缓冲区。
-        explicit BasicStructureBuilder(char16_t *output)
+        explicit BasicStructureBuilder(char16_t *output CHELPER_LIFETIME_BOUND)
             requires(!measure)
             : output(output) {}
 
@@ -57,18 +58,18 @@ namespace CHelper::CommandStructure {
             return length;
         }
 
-        BasicStructureBuilder &appendUnknown(bool isMustHave) {
+        BasicStructureBuilder &appendUnknown(bool isMustHave) CHELPER_LIFETIME_BOUND {
             return appendStringWithBracket(isMustHave, u"未知");
         }
 
-        BasicStructureBuilder &appendSymbol(char16_t ch) {
+        BasicStructureBuilder &appendSymbol(char16_t ch) CHELPER_LIFETIME_BOUND {
             if constexpr (measure) increaseSize(1);
             else
                 output[length++] = ch;
             return *this;
         }
 
-        BasicStructureBuilder &appendString(std::u16string_view str) {
+        BasicStructureBuilder &appendString(std::u16string_view str) CHELPER_LIFETIME_BOUND {
             if constexpr (measure) increaseSize(str.size());
             else if (!str.empty()) {
                 std::memcpy(output + length, str.data(), str.size() * sizeof(char16_t));
@@ -77,20 +78,20 @@ namespace CHelper::CommandStructure {
             return *this;
         }
 
-        BasicStructureBuilder &appendSpace() {
+        BasicStructureBuilder &appendSpace() CHELPER_LIFETIME_BOUND {
             if (size() == 0) return *this;
             return appendSymbol(u' ');
         }
 
-        BasicStructureBuilder &appendLeftBracket(bool isMustHave) {
+        BasicStructureBuilder &appendLeftBracket(bool isMustHave) CHELPER_LIFETIME_BOUND {
             return appendSymbol(isMustHave ? u'<' : u'[');
         }
 
-        BasicStructureBuilder &appendRightBracket(bool isMustHave) {
+        BasicStructureBuilder &appendRightBracket(bool isMustHave) CHELPER_LIFETIME_BOUND {
             return appendSymbol(isMustHave ? u'>' : u']');
         }
 
-        BasicStructureBuilder &appendStringWithBracket(bool isMustHave, std::u16string_view str) {
+        BasicStructureBuilder &appendStringWithBracket(bool isMustHave, std::u16string_view str) CHELPER_LIFETIME_BOUND {
             return appendSpace().appendLeftBracket(isMustHave).appendString(str).appendRightBracket(isMustHave);
         }
     };

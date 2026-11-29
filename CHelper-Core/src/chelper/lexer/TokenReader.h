@@ -24,6 +24,7 @@
 #include <chelper/parser/ASTNode.h>
 #include <chelper/parser/TokensView.h>
 #include <chelper/util/IdMatchCache.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <memory>
 #include <vector>
@@ -50,14 +51,14 @@ namespace CHelper {
             return index < lexerResult->allTokens.size();
         }
 
-        [[nodiscard]] const Token *peek() const {
+        [[nodiscard]] const Token *peek() const CHELPER_LIFETIME_BOUND {
             if (!ready()) [[unlikely]] {
                 return nullptr;
             }
             return &lexerResult->allTokens[index];
         }
 
-        [[nodiscard]] const Token *read() {
+        [[nodiscard]] const Token *read() CHELPER_LIFETIME_BOUND {
             const Token *result = peek();
             if (result != nullptr) [[likely]] {
                 skip();
@@ -65,7 +66,7 @@ namespace CHelper {
             return result;
         }
 
-        [[nodiscard]] const Token *next() {
+        [[nodiscard]] const Token *next() CHELPER_LIFETIME_BOUND {
             skip();
             return peek();
         }
@@ -134,22 +135,22 @@ namespace CHelper {
         }
 
 
-        ASTNode readStringASTNode(const Node::NodeWithType &node,
+        ASTNode readStringASTNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                   const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
 
-        ASTNode readIntegerASTNode(const Node::NodeWithType &node,
+        ASTNode readIntegerASTNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                    const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
 
-        ASTNode readFloatASTNode(const Node::NodeWithType &node,
+        ASTNode readFloatASTNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                  const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
 
-        ASTNode readSymbolASTNode(const Node::NodeWithType &node,
+        ASTNode readSymbolASTNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                   const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
 
-        ASTNode readUntilSpace(const Node::NodeWithType &node,
+        ASTNode readUntilSpace(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
 
-        ASTNode readStringOrNumberASTNode(const Node::NodeWithType &node,
+        ASTNode readStringOrNumberASTNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                           const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
     };
 

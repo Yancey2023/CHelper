@@ -26,6 +26,7 @@
 #include <chelper/resources/id/ItemId.h>
 #include <chelper/util/CPackMemory.h>
 #include <chelper/util/HashContainer.h>
+#include <chelper/util/LifetimeBound.h>
 #include <deque>
 #include <map>
 #include <memory>
@@ -195,16 +196,16 @@ namespace CHelper {
 #endif
 
         [[nodiscard]] std::shared_ptr<std::pmr::vector<std::shared_ptr<NormalId>>>
-        getNormalId(std::string_view key) const;
+        getNormalId(std::string_view key) const CHELPER_LIFETIME_BOUND;
 
         [[nodiscard]] std::shared_ptr<std::pmr::vector<std::shared_ptr<NamespaceId>>>
-        getNamespaceId(std::string_view key) const;
+        getNamespaceId(std::string_view key) const CHELPER_LIFETIME_BOUND;
 
-        [[nodiscard]] std::pmr::memory_resource *getMemoryResource() const noexcept {
+        [[nodiscard]] std::pmr::memory_resource *getMemoryResource() const noexcept CHELPER_LIFETIME_BOUND {
             return cpackMemory->getResource();
         }
 
-        [[nodiscard]] const Node::NodeWithType *getGrammar(std::string_view key) const;
+        [[nodiscard]] const Node::NodeWithType *getGrammar(std::string_view key) const CHELPER_LIFETIME_BOUND;
     };
 
 }// namespace CHelper

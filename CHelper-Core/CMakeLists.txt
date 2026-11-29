@@ -340,6 +340,17 @@ if(NOT ANDROID AND NOT EMSCRIPTEN)
     target_link_libraries(CHelperTest PRIVATE CHelper::Core GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(CHelperTest DISCOVERY_TIMEOUT 30)
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+      # Clang verifies the expected diagnostics at compile time. This fixture is
+      # never linked.
+      add_library(CHelperLifetimeBoundTest OBJECT tests/LifetimeBoundTest.cpp)
+      chelper_configure_target(CHelperLifetimeBoundTest)
+      target_compile_options(CHelperLifetimeBoundTest PRIVATE -Wdangling
+                                                              -Xclang -verify)
+      target_link_libraries(CHelperLifetimeBoundTest PRIVATE CHelper::Core)
+      add_dependencies(CHelperTest CHelperLifetimeBoundTest)
+    endif()
   endif()
   if(CHELPER_BUILD_BENCHMARKS)
     add_executable(CHelperBench tests/BenchTest.cpp

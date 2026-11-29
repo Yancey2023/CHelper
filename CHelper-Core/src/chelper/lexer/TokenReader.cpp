@@ -107,12 +107,12 @@ namespace CHelper {
         }
     }// namespace
 
-    ASTNode TokenReader::readStringASTNode(const Node::NodeWithType &node,
+    ASTNode TokenReader::readStringASTNode(Node::NodeWithType node,
                                            const ASTNodeId::ASTNodeId &astNodeId) {
         return CHelper::readSimpleASTNode(*this, node, TokenType::STRING, ErrorReasonExpectedType::String, astNodeId);
     }
 
-    ASTNode TokenReader::readIntegerASTNode(const Node::NodeWithType &node,
+    ASTNode TokenReader::readIntegerASTNode(Node::NodeWithType node,
                                             const ASTNodeId::ASTNodeId &astNodeId) {
         return CHelper::readSimpleASTNode(
                 *this, node, TokenType::NUMBER, ErrorReasonExpectedType::Integer, astNodeId,
@@ -128,7 +128,7 @@ namespace CHelper {
                 });
     }
 
-    ASTNode TokenReader::readFloatASTNode(const Node::NodeWithType &node,
+    ASTNode TokenReader::readFloatASTNode(Node::NodeWithType node,
                                           const ASTNodeId::ASTNodeId &astNodeId) {
         return CHelper::readSimpleASTNode(
                 *this, node, TokenType::NUMBER, ErrorReasonExpectedType::Float, astNodeId,
@@ -140,12 +140,12 @@ namespace CHelper {
                 });
     }
 
-    ASTNode TokenReader::readSymbolASTNode(const Node::NodeWithType &node,
+    ASTNode TokenReader::readSymbolASTNode(Node::NodeWithType node,
                                            const ASTNodeId::ASTNodeId &astNodeId) {
         return CHelper::readSimpleASTNode(*this, node, TokenType::SYMBOL, ErrorReasonExpectedType::Symbol, astNodeId);
     }
 
-    ASTNode TokenReader::readUntilSpace(const Node::NodeWithType &node,
+    ASTNode TokenReader::readUntilSpace(Node::NodeWithType node,
                                         const ASTNodeId::ASTNodeId &astNodeId) {
         push();
         while (ready()) {
@@ -158,7 +158,7 @@ namespace CHelper {
         return ASTNode::simpleNode(node, collect(), nullptr, astNodeId);
     }
 
-    ASTNode TokenReader::readStringOrNumberASTNode(const Node::NodeWithType &node,
+    ASTNode TokenReader::readStringOrNumberASTNode(Node::NodeWithType node,
                                                    const ASTNodeId::ASTNodeId &astNodeId) {
         push();
         while (ready()) {

@@ -17,6 +17,7 @@
  */
 
 #include <chelper/CHelperCore.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <string>
 #include <string_view>
@@ -43,7 +44,7 @@ namespace CHelper {
         // 补全结果引用上下文持有的资源，必须在 parsedCommand 之前销毁。
         const std::unique_ptr<const CommandContext> parsedCommand;
 
-        const std::vector<AutoSuggestion::Suggestion> &getSuggestions(size_t cursor) {
+        const std::vector<AutoSuggestion::Suggestion> &getSuggestions(size_t cursor) CHELPER_LIFETIME_BOUND {
             if (suggestionCursor != cursor) {
                 suggestions = parsedCommand->getSuggestions(cursor);
                 suggestionCursor = cursor;

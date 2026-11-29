@@ -21,7 +21,7 @@
 
 namespace CHelper::SyntaxHighlight {
 
-    SyntaxResult::SyntaxResult(const std::u16string_view &str)
+    SyntaxResult::SyntaxResult(std::u16string_view str)
         : str(str),
           tokenTypes(str.length(), SyntaxTokenType::UNKNOWN) {}
 

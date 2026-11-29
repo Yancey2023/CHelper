@@ -10,6 +10,7 @@
 
 #pragma once
 
+#include <chelper/util/LifetimeBound.h>
 #include <chelper/util/ResourceAudit.h>
 
 #include <algorithm>
@@ -41,7 +42,7 @@ namespace CHelper {
     public:
         CPackMemoryResource() = default;
 
-        void *allocate(const size_t bytes, const size_t alignment) {
+        void *allocate(const size_t bytes, const size_t alignment) CHELPER_LIFETIME_BOUND {
             return resource.allocate(bytes, alignment);
         }
 
@@ -49,7 +50,7 @@ namespace CHelper {
             resource.deallocate(pointer, bytes, alignment);
         }
 
-        [[nodiscard]] std::pmr::memory_resource *getResource() noexcept {
+        [[nodiscard]] std::pmr::memory_resource *getResource() noexcept CHELPER_LIFETIME_BOUND {
             return &resource;
         }
     };
@@ -75,6 +76,23 @@ namespace CHelper {
             if (scopeDepth == depth || scopeDepth == 0) current = previous;
             if (scopeDepth != 0) --scopeDepth;
         }
+    };
+
+    // 独立于当前资源包或解析作用域分配，退出时恢复调用方的线程路由。
+    class DefaultCPackMemoryScope {
+        std::pmr::memory_resource *previous = CPackMemoryRouter::getCurrent();
+
+    public:
+        DefaultCPackMemoryScope() noexcept {
+            if (previous != nullptr) CPackMemoryRouter::setCurrent(nullptr);
+        }
+
+        ~DefaultCPackMemoryScope() {
+            if (previous != nullptr) CPackMemoryRouter::setCurrent(previous);
+        }
+
+        DefaultCPackMemoryScope(const DefaultCPackMemoryScope &) = delete;
+        DefaultCPackMemoryScope &operator=(const DefaultCPackMemoryScope &) = delete;
     };
 
     namespace Detail {
@@ -230,7 +248,7 @@ namespace CHelper {
     }
 
     template<class T>
-    T &emplaceScopedOptional(std::optional<T> &value) {
+    T &emplaceScopedOptional(std::optional<T> &value CHELPER_LIFETIME_BOUND) {
         if constexpr (std::uses_allocator_v<T, std::pmr::polymorphic_allocator<std::byte>>) {
             return value.emplace(CPackMemoryRouter::getAllocationResource());
         } else {

@@ -20,6 +20,7 @@
 
 #include <chelper/resources/id/NormalId.h>
 #include <chelper/util/CPackMemory.h>
+#include <chelper/util/LifetimeBound.h>
 #include <memory>
 #include <optional>
 #include <string>
@@ -34,7 +35,7 @@ namespace CHelper {
         std::shared_ptr<NormalId> idWithNamespace;
 
     public:
-        std::shared_ptr<NormalId> &getIdWithNamespace();
+        std::shared_ptr<NormalId> &getIdWithNamespace() CHELPER_LIFETIME_BOUND;
     };
 
 }// namespace CHelper

@@ -19,6 +19,7 @@
 #pragma once
 
 #include <chelper/parser/TokensView.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -71,7 +72,7 @@ namespace CHelper {
     public:
 #if defined(CHELPER_RESOURCE_AUDIT)
         // Audit-only injection: the upstream must outlive strong and weak results.
-        explicit ErrorReasonMemoryScope(std::pmr::memory_resource *upstream = std::pmr::new_delete_resource());
+        explicit ErrorReasonMemoryScope(std::pmr::memory_resource *upstream CHELPER_LIFETIME_BOUND = std::pmr::new_delete_resource());
 #else
         ErrorReasonMemoryScope();
 #endif
@@ -153,7 +154,7 @@ namespace CHelper {
 
         ErrorReason(ErrorReasonLevel::ErrorReasonLevel level, size_t start, size_t end, ErrorReasonCode code);
         template<class T>
-        const T &parametersAs() const noexcept {
+        const T &parametersAs() const noexcept CHELPER_LIFETIME_BOUND {
             return *static_cast<const T *>(parameters);
         }
 

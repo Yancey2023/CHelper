@@ -36,7 +36,7 @@ namespace CHelper {
           errorReasons(other.errorReasons, getASTMemoryResource()),
           whichBest(other.whichBest) {}
 
-    ASTNode ASTNode::simpleNode(const Node::NodeWithType &node,
+    ASTNode ASTNode::simpleNode(Node::NodeWithType node,
                                 TokensView tokens,
                                 std::shared_ptr<ErrorReason> errorReason,
                                 const ASTNodeId::ASTNodeId &id) {
@@ -48,7 +48,7 @@ namespace CHelper {
                 std::move(tokens), std::move(errorReasons), id};
     }
 
-    ASTNode ASTNode::andNode(const Node::NodeWithType &node,
+    ASTNode ASTNode::andNode(Node::NodeWithType node,
                              std::pmr::vector<ASTNode> &&childNodes,
                              TokensView tokens,
                              std::shared_ptr<ErrorReason> errorReason,
@@ -69,7 +69,7 @@ namespace CHelper {
                 ErrorReasonList(getASTMemoryResource()), id};
     }
 
-    ASTNode ASTNode::orNode(const Node::NodeWithType &node,
+    ASTNode ASTNode::orNode(Node::NodeWithType node,
                             std::pmr::vector<ASTNode> &&childNodes,
                             const TokensView *tokens,
                             const char16_t *errorReason,
@@ -145,7 +145,7 @@ namespace CHelper {
         return {ASTNodeMode::OR, node, std::move(childNodes), std::move(tokens1), std::move(errorReasons), id, whichBest};
     }
 
-    ASTNode ASTNode::orNode(const Node::NodeWithType &node,
+    ASTNode ASTNode::orNode(Node::NodeWithType node,
                             std::pmr::vector<ASTNode> &&childNodes,
                             const TokensView &tokens,
                             const char16_t *errorReason,

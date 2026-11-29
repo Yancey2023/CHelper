@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <chelper/auto_suggestion/AutoSuggestion.h>
 #include <chelper/node/NodeType.h>
+#include <chelper/util/CPackMemory.h>
 #include <chelper/util/JsonUtil.h>
 #include <chelper/util/KMPMatcher.h>
 #include <cstddef>
@@ -590,6 +591,8 @@ namespace CHelper::AutoSuggestion {
     }
 
     Suggestions getSuggestions(const ASTNode &astNode, size_t index) {
+        // 查询可能发生在另一次解析或加载的内存作用域内，新补全文本可以离开该作用域。
+        const DefaultCPackMemoryScope memoryScope;
         std::u16string_view str = astNode.tokens.string();
         Suggestions suggestions;
         if (canAddSpace0(astNode, index)) [[unlikely]] {

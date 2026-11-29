@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <memory>
 #include <optional>
@@ -56,9 +57,9 @@ namespace CHelper {
             std::shared_ptr<ErrorReason> errorReason;
             bool isComplete = false;
 
-            explicit DecodedStringView(std::u16string_view input);
+            explicit DecodedStringView(std::u16string_view input CHELPER_LIFETIME_BOUND);
 
-            [[nodiscard]] std::u16string_view string() const noexcept {
+            [[nodiscard]] std::u16string_view string() const noexcept CHELPER_LIFETIME_BOUND {
                 return converted ? std::u16string_view(converted->result) : plain;
             }
 

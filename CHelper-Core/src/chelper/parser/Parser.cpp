@@ -248,7 +248,7 @@ namespace CHelper::Parser {
     std::pair<ASTNode, JsonUtil::DecodedStringView>
     getInnerASTNode(const Node::NodeWithType &node,
                     const TokensView &tokens,
-                    const std::u16string_view &content,
+                    std::u16string_view content CHELPER_LIFETIME_BOUND,
                     const Node::NodeWithType &mainNode) {
         auto convertResult = JsonUtil::DecodedStringView(content);
         if (convertResult.errorReason != nullptr) [[unlikely]] {
@@ -1118,7 +1118,7 @@ namespace CHelper::Parser {
         });
     }
 
-    ASTNode parse(const std::u16string_view content, const Node::NodeWithType &mainNode) {
+    ASTNode parse(const std::u16string_view content, Node::NodeWithType mainNode) {
         ErrorReasonMemoryScope errorMemory;
         InnerLexerScope lexerScope;
         TokenReader tokenReader(lexerScope.lex(content));

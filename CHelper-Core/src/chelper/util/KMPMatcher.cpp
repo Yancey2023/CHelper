@@ -5,7 +5,7 @@
 
 namespace CHelper {
 
-    KMPMatcher::KMPMatcher(const std::u16string_view &pattern) : pattern(pattern) {
+    KMPMatcher::KMPMatcher(std::u16string_view pattern) : pattern(pattern) {
         size_t patternLength = this->pattern.size();
         // 空串与单字符查询无需失败表；常见的短查询直接使用栈内存。
         if (patternLength <= 1) return;

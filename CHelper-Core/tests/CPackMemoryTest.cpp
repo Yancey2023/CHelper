@@ -7,9 +7,11 @@
 #include <algorithm>
 #include <array>
 #include <chelper/CommandContext.h>
+#include <chelper/auto_suggestion/AutoSuggestion.h>
 #include <chelper/lexer/Lexer.h>
 #include <chelper/node/CommandNode.h>
 #include <chelper/parser/ErrorReasonFactory.h>
+#include <chelper/parser/Parser.h>
 #include <chelper/serialization/Serialization.h>
 #include <cstddef>
 #include <cstdint>
@@ -392,6 +394,38 @@ namespace CHelper::Test {
         ItemId invalid;
         invalid.max = -1;
         EXPECT_THROW((void) invalid.getNode(), std::runtime_error);
+    }
+
+    TEST(CPackMemoryTest, BuiltInGrammarOutlivesThePoolAtFirstUse) {
+        Node::NodeWithType grammar;
+        {
+            const auto memory = std::make_shared<CPackMemoryResource>();
+            const CPackMemoryScope scope(memory);
+            grammar = Node::NodeAny::getNodeAny();
+            const auto &root = *static_cast<const Node::NodeAny *>(grammar.data);
+            EXPECT_NE(root.nodeAny.childNodes.get_allocator().resource(), memory->getResource());
+            EXPECT_NE(Node::NodeLF::getInstance()->nextNodes.get_allocator().resource(), memory->getResource());
+            EXPECT_EQ(CPackMemoryRouter::getCurrent(), memory->getResource());
+        }
+        const auto ast = Parser::parse(u"42", grammar);
+        EXPECT_FALSE(ast.isError());
+    }
+
+    TEST(CPackMemoryTest, GeneratedSuggestionsOutliveAnEnclosingPool) {
+        Node::NodeBoolean boolean;
+        boolean.descriptionTrue = u"Description large enough to need a separate allocation";
+        const auto ast = Parser::parse(u"", boolean);
+        std::vector<AutoSuggestion::Suggestion> suggestions;
+        {
+            const auto memory = std::make_shared<CPackMemoryResource>();
+            const CPackMemoryScope scope(memory);
+            suggestions = AutoSuggestion::getSuggestions(ast, 0).collect();
+            ASSERT_FALSE(suggestions.empty());
+            EXPECT_NE(suggestions.front().content->name.get_allocator().resource(), memory->getResource());
+            EXPECT_EQ(CPackMemoryRouter::getCurrent(), memory->getResource());
+        }
+        EXPECT_EQ(suggestions.front().content->name, u"true");
+        EXPECT_EQ(suggestions.front().content->description, boolean.descriptionTrue);
     }
 
     TEST(CPackMemoryTest, HeapNodeCanBeDeletedWhilePoolIsActive) {

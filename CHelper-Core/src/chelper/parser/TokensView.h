@@ -21,6 +21,7 @@
 
 #include <chelper/lexer/LexerResult.h>
 #include <chelper/lexer/Token.h>
+#include <chelper/util/LifetimeBound.h>
 #include <concepts>
 #include <cstddef>
 #include <functional>
@@ -46,7 +47,7 @@ namespace CHelper {
             return start < end;
         }
 
-        const Token &operator[](size_t which) const {
+        const Token &operator[](size_t which) const CHELPER_LIFETIME_BOUND {
             return lexerResult->allTokens[start + which];
         }
 
@@ -71,7 +72,7 @@ namespace CHelper {
             }
         }
 
-        [[nodiscard]] std::u16string_view string() const {
+        [[nodiscard]] std::u16string_view string() const CHELPER_LIFETIME_BOUND {
             return {lexerResult->content.data() + startIndex, endIndex - startIndex};
         }
     };

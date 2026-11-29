@@ -21,6 +21,7 @@
 #include <algorithm>
 #include <chelper/node/NodeWithType.h>
 #include <chelper/parser/ErrorReasonList.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -81,7 +82,7 @@ namespace CHelper {
         size_t whichBest;
 
         ASTNode(ASTNodeMode::ASTNodeMode mode,
-                const Node::NodeWithType &node,
+                Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                 std::pmr::vector<ASTNode> &&childNodes,
                 TokensView tokens,
                 ErrorReasonList errorReasons,
@@ -111,24 +112,24 @@ namespace CHelper {
             return result;
         }
 
-        static ASTNode simpleNode(const Node::NodeWithType &node,
+        static ASTNode simpleNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                   TokensView tokens,
                                   std::shared_ptr<ErrorReason> errorReason = nullptr,
                                   const ASTNodeId::ASTNodeId &id = ASTNodeId::NONE);
 
-        static ASTNode andNode(const Node::NodeWithType &node,
+        static ASTNode andNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                std::pmr::vector<ASTNode> &&childNodes,
                                TokensView tokens,
                                std::shared_ptr<ErrorReason> errorReason = nullptr,
                                const ASTNodeId::ASTNodeId &id = ASTNodeId::NONE);
 
-        static ASTNode orNode(const Node::NodeWithType &node,
+        static ASTNode orNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                               std::pmr::vector<ASTNode> &&childNodes,
                               const TokensView *tokens,
                               const char16_t *errorReason = nullptr,
                               const ASTNodeId::ASTNodeId &id = ASTNodeId::NONE);
 
-        static ASTNode orNode(const Node::NodeWithType &node,
+        static ASTNode orNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                               std::pmr::vector<ASTNode> &&childNodes,
                               const TokensView &tokens,
                               const char16_t *errorReason = nullptr,
@@ -149,7 +150,7 @@ namespace CHelper {
                    });
         }
 
-        [[nodiscard]] const ASTNode &getBestNode() const {
+        [[nodiscard]] const ASTNode &getBestNode() const CHELPER_LIFETIME_BOUND {
 #if CHelperDebug
             if (mode != ASTNodeMode::OR) {
                 throw std::runtime_error("invalid mode");

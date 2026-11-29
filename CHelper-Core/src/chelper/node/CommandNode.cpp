@@ -28,6 +28,14 @@
 
 namespace CHelper::Node {
 
+    namespace {
+        template<class Factory>
+        auto makeBuiltInNode(Factory factory) {
+            const DefaultCPackMemoryScope memoryScope;
+            return factory();
+        }
+    }// namespace
+
     NodeSerializable::NodeSerializable(const std::optional<std::string_view> id,
                                        const std::optional<std::u16string_view> description,
                                        bool isMustAfterSpace)
@@ -65,9 +73,12 @@ namespace CHelper::Node {
         : NodeSerializable(id, description, false) {}
 
     NodeWrapped *NodeLF::getInstance() {
-        static NodeLF INSTANCE("LF", u"命令终止");
-        static NodeWrapped INSTANCE_WRAPPED(INSTANCE);
-        return &INSTANCE_WRAPPED;
+        struct BuiltInLF {
+            NodeLF node{"LF", u"命令终止"};
+            NodeWrapped wrapped{node};
+        };
+        static auto instance = makeBuiltInNode([] { return BuiltInLF{}; });
+        return &instance.wrapped;
     }
 
     NodeNamespaceId::NodeNamespaceId(const std::optional<std::string> &id,
@@ -187,7 +198,7 @@ namespace CHelper::Node {
     }
 
     NodeWithType NodeAny::getNodeAny() {
-        static NodeAny node;
+        static auto node = makeBuiltInNode([] { return NodeAny{}; });
         return node;
     }
 
@@ -216,10 +227,10 @@ namespace CHelper::Node {
             });
     NodeOr NodeEqualEntry::nodeEqualOrNotEqual({nodeEqual, nodeNotEqual}, false);
 
-    NodeList::NodeList(const NodeWithType &nodeLeft,
-                       const NodeWithType &nodeElement,
-                       const NodeWithType &nodeSeparator,
-                       const NodeWithType &nodeRight)
+    NodeList::NodeList(NodeWithType nodeLeft,
+                       NodeWithType nodeElement,
+                       NodeWithType nodeSeparator,
+                       NodeWithType nodeRight)
         : nodeLeft(nodeLeft),
           nodeElement(nodeElement),
           nodeSeparator(nodeSeparator),
@@ -309,17 +320,18 @@ namespace CHelper::Node {
     }
 
     NodeWithType NodeJsonElement::getNodeJsonElement() {
-        static NodeJsonString jsonString("JSON_STRING", u"JSON字符串");
-        static NodeJsonInteger jsonInteger("JSON_INTEGER", u"JSON整数", std::nullopt, std::nullopt);
-        static NodeJsonFloat jsonFloat("JSON_FLOAT", u"JSON小数", std::nullopt, std::nullopt);
-        static NodeJsonNull jsonNull("JSON_NULL", u"JSON空值");
-        static NodeJsonBoolean jsonBoolean("JSON_BOOLEAN", u"JSON布尔值", std::nullopt, std::nullopt);
-        static NodeJsonList jsonList("JSON_LIST", u"JSON列表");
-        static NodeJsonObject jsonObject("JSON_OBJECT", u"JSON对象");
-        static NodeOr jsonElement(
-                {jsonBoolean, jsonFloat, jsonInteger, jsonNull, jsonString, jsonList, jsonObject},
-                false, false, true,
-                u"类型不匹配，当前内容不是有效的JSON元素");
+        static auto jsonElement = makeBuiltInNode([] {
+            static NodeJsonString jsonString("JSON_STRING", u"JSON字符串");
+            static NodeJsonInteger jsonInteger("JSON_INTEGER", u"JSON整数", std::nullopt, std::nullopt);
+            static NodeJsonFloat jsonFloat("JSON_FLOAT", u"JSON小数", std::nullopt, std::nullopt);
+            static NodeJsonNull jsonNull("JSON_NULL", u"JSON空值");
+            static NodeJsonBoolean jsonBoolean("JSON_BOOLEAN", u"JSON布尔值", std::nullopt, std::nullopt);
+            static NodeJsonList jsonList("JSON_LIST", u"JSON列表");
+            static NodeJsonObject jsonObject("JSON_OBJECT", u"JSON对象");
+            return NodeOr({jsonBoolean, jsonFloat, jsonInteger, jsonNull, jsonString, jsonList, jsonObject},
+                          false, false, true,
+                          u"类型不匹配，当前内容不是有效的JSON元素");
+        });
         return jsonElement;
     }
 
@@ -341,7 +353,7 @@ namespace CHelper::Node {
           value(std::move(value)) {}
 
     NodeWithType NodeJsonEntry::getNodeJsonAllEntry() {
-        static NodeJsonEntry nodeJsonAllEntry("NODE_JSON_ENTRY", u"JSON对象键值对");
+        static auto nodeJsonAllEntry = makeBuiltInNode([] { return NodeJsonEntry("NODE_JSON_ENTRY", u"JSON对象键值对"); });
         return nodeJsonAllEntry;
     }
 

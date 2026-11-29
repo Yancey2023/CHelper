@@ -24,6 +24,7 @@
 #include <chelper/CHelperCore.h>
 #include <chelper/serialization/IO.h>
 #include <chelper/serialization/Serialization.h>
+#include <chelper/util/LifetimeBound.h>
 #include <chelper/util/Logging.h>
 #include <cstddef>
 #include <exception>
@@ -135,7 +136,7 @@ namespace {
         }
         ~JavaStringChars() { env->ReleaseStringChars(value, characters); }
         JavaStringChars(const JavaStringChars &) = delete;
-        std::u16string_view view() const {
+        std::u16string_view view() const CHELPER_LIFETIME_BOUND {
             return {reinterpret_cast<const char16_t *>(characters), static_cast<size_t>(length)};
         }
     };

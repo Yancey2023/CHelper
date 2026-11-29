@@ -18,6 +18,8 @@
 
 #pragma once
 
+#include <chelper/util/LifetimeBound.h>
+
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -46,7 +48,7 @@ namespace CHelper {
         const size_t pos;
         const std::u16string_view content;
 
-        Token(TokenType::TokenType type, const size_t &pos, const std::u16string_view &content);
+        Token(TokenType::TokenType type, const size_t &pos, std::u16string_view content CHELPER_LIFETIME_BOUND);
 
         [[nodiscard]] size_t getStartIndex() const {
             return pos;

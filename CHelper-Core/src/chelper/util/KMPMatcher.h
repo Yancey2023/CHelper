@@ -14,6 +14,7 @@
 #pragma once
 
 #include <array>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <string>
 #include <string_view>
@@ -32,10 +33,9 @@ namespace CHelper {
     public:
         /**
          * @brief Generate the partial match table aka failure function for a pattern to search.
-         * @param pattern text for which to create the partial match table
-         * @returns the partial match table as a vector array
+         * @param pattern borrowed text that must outlive the matcher
          */
-        explicit KMPMatcher(const std::u16string_view &pattern);
+        explicit KMPMatcher(std::u16string_view pattern CHELPER_LIFETIME_BOUND);
 
         KMPMatcher(const KMPMatcher &pattern) = delete;
 

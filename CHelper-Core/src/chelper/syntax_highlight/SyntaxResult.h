@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <chelper/parser/TokensView.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -54,7 +55,8 @@ namespace CHelper::SyntaxHighlight {
         std::u16string_view str;
         std::span<SyntaxTokenType::SyntaxTokenType> tokenTypes;
 
-        SyntaxResultView(std::u16string_view str, std::span<SyntaxTokenType::SyntaxTokenType> tokenTypes)
+        SyntaxResultView(std::u16string_view str CHELPER_LIFETIME_BOUND,
+                         std::span<SyntaxTokenType::SyntaxTokenType> tokenTypes CHELPER_LIFETIME_BOUND)
             : str(str), tokenTypes(tokenTypes) {}
 
         void update(size_t index, SyntaxTokenType::SyntaxTokenType syntaxTokenType) {
@@ -87,9 +89,9 @@ namespace CHelper::SyntaxHighlight {
         std::u16string_view str;
         std::vector<SyntaxTokenType::SyntaxTokenType> tokenTypes;
 
-        explicit SyntaxResult(const std::u16string_view &str);
+        explicit SyntaxResult(std::u16string_view str CHELPER_LIFETIME_BOUND);
 
-        [[nodiscard]] SyntaxResultView view() noexcept { return {str, tokenTypes}; }
+        [[nodiscard]] SyntaxResultView view() noexcept CHELPER_LIFETIME_BOUND { return {str, tokenTypes}; }
 
         void update(size_t index, SyntaxTokenType::SyntaxTokenType syntaxTokenType) {
             view().update(index, syntaxTokenType);

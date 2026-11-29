@@ -1,6 +1,7 @@
 // Allocation instrumentation is compiled only into dedicated resource audits.
 #pragma once
 
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <memory_resource>
 
@@ -23,8 +24,9 @@ namespace CHelper {
         bool do_is_equal(const std::pmr::memory_resource &other) const noexcept override { return this == &other; }
 
     public:
-        explicit MonotonicResource(std::pmr::memory_resource *upstream) : storage(upstream) {}
-        MonotonicResource(void *buffer, size_t bytes, std::pmr::memory_resource *upstream) : storage(buffer, bytes, upstream) {}
+        explicit MonotonicResource(std::pmr::memory_resource *upstream CHELPER_LIFETIME_BOUND) : storage(upstream) {}
+        MonotonicResource(void *buffer CHELPER_LIFETIME_BOUND, size_t bytes, std::pmr::memory_resource *upstream CHELPER_LIFETIME_BOUND)
+            : storage(buffer, bytes, upstream) {}
         struct Snapshot {
             size_t allocations;
             size_t requestedBytes;

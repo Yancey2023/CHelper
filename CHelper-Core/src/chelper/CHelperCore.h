@@ -21,6 +21,7 @@
 #include "old2new/Old2New.h"
 #include <chelper/CommandContext.h>
 #include <chelper/resources/CPack.h>
+#include <chelper/util/LifetimeBound.h>
 #include <chelper/util/Logging.h>
 #include <concepts>
 #include <exception>
@@ -95,7 +96,7 @@ namespace CHelper {
 
         static CHelperCore *createByBinary(std::string_view data);
 
-        [[nodiscard]] const CPack &getCPack() const;
+        [[nodiscard]] const CPack &getCPack() const CHELPER_LIFETIME_BOUND;
 
         /**
          * 把命令文本解析成AST，生成独立的命令上下文

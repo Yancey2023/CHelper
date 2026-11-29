@@ -24,6 +24,7 @@
 #include <chelper/resources/id/ItemId.h>
 #include <chelper/resources/id/NormalId.h>
 #include <chelper/util/CPackMemory.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cinttypes>
 #include <cstddef>
 #include <cstdint>
@@ -98,11 +99,11 @@ namespace CHelper {
             std::pmr::vector<NodeWrapped *> nextNodes{CPackMemoryRouter::getAllocationResource()};
             bool hasNextLF = false;
 
-            explicit NodeWrapped(NodeWithType innerNode);
+            explicit NodeWrapped(NodeWithType innerNode CHELPER_LIFETIME_BOUND);
 
             void pushNextNode(NodeWrapped *node);
 
-            [[nodiscard]] NodeSerializable &getNodeSerializable() const;
+            [[nodiscard]] NodeSerializable &getNodeSerializable() const CHELPER_LIFETIME_BOUND;
         };
 
         class NodeSingleSymbol;
@@ -202,14 +203,14 @@ namespace CHelper {
                    bool isAttachToEnd,
                    bool isUseFirst = false,
                    bool noSuggestion = false,
-                   const char16_t *defaultErrorReason = nullptr,
+                   const char16_t *defaultErrorReason CHELPER_LIFETIME_BOUND = nullptr,
                    ASTNodeId::ASTNodeId nodeId = ASTNodeId::NONE);
 
             NodeOr(std::initializer_list<NodeWithType> childNodes,
                    bool isAttachToEnd,
                    bool isUseFirst = false,
                    bool noSuggestion = false,
-                   const char16_t *defaultErrorReason = nullptr,
+                   const char16_t *defaultErrorReason CHELPER_LIFETIME_BOUND = nullptr,
                    ASTNodeId::ASTNodeId nodeId = ASTNodeId::NONE);
         };
 
@@ -222,9 +223,9 @@ namespace CHelper {
 
             NodeEntry() = default;
 
-            NodeEntry(NodeWithType nodeKey,
-                      NodeWithType nodeSeparator,
-                      NodeWithType nodeValue);
+            NodeEntry(NodeWithType nodeKey CHELPER_LIFETIME_BOUND,
+                      NodeWithType nodeSeparator CHELPER_LIFETIME_BOUND,
+                      NodeWithType nodeValue CHELPER_LIFETIME_BOUND);
         };
 
         struct EqualData {
@@ -320,10 +321,10 @@ namespace CHelper {
 
             NodeList() = default;
 
-            NodeList(const NodeWithType &nodeLeft,
-                     const NodeWithType &nodeElement,
-                     const NodeWithType &nodeSeparator,
-                     const NodeWithType &nodeRight);
+            NodeList(NodeWithType nodeLeft CHELPER_LIFETIME_BOUND,
+                     NodeWithType nodeElement CHELPER_LIFETIME_BOUND,
+                     NodeWithType nodeSeparator CHELPER_LIFETIME_BOUND,
+                     NodeWithType nodeRight CHELPER_LIFETIME_BOUND);
         };
 
         class NodeAny : public NodeBase {
@@ -363,7 +364,7 @@ namespace CHelper {
 
             NodeOptional() = default;
 
-            explicit NodeOptional(NodeWithType optionalNode);
+            explicit NodeOptional(NodeWithType optionalNode CHELPER_LIFETIME_BOUND);
         };
 
         class NodeNamespaceId : public NodeSerializable {
@@ -427,7 +428,7 @@ namespace CHelper {
 
             NodeCommand(const std::optional<std::string> &id,
                         const std::optional<std::u16string> &description,
-                        std::pmr::vector<NodePerCommand> *commands);
+                        std::pmr::vector<NodePerCommand> *commands CHELPER_LIFETIME_BOUND);
 
             NodeCommand() = default;
         };

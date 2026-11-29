@@ -22,6 +22,7 @@
 #include <chelper/parser/ASTNode.h>
 #include <chelper/resources/CPack.h>
 #include <chelper/syntax_highlight/SyntaxResult.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <memory>
 #include <memory_resource>
@@ -45,7 +46,7 @@ namespace CHelper {
             Node::initializeStaticNodes();
         }
 
-        [[nodiscard]] std::pmr::memory_resource *getResource() noexcept {
+        [[nodiscard]] std::pmr::memory_resource *getResource() noexcept CHELPER_LIFETIME_BOUND {
             return &resource;
         }
 #if defined(CHELPER_RESOURCE_AUDIT)
@@ -60,7 +61,7 @@ namespace CHelper {
         bool active = false;
 
     public:
-        explicit CommandContextMemoryScope(std::pmr::memory_resource *resource)
+        explicit CommandContextMemoryScope(std::pmr::memory_resource *resource CHELPER_LIFETIME_BOUND)
             : restore(CPackMemoryRouter::getCurrent()), active(true) {
             depth = CPackMemoryRouter::enter(resource);
         }
@@ -114,7 +115,7 @@ namespace CHelper {
 
         ~CommandContext();
 
-        [[nodiscard]] const CPack &getCPack() const { return *cpack; }
+        [[nodiscard]] const CPack &getCPack() const CHELPER_LIFETIME_BOUND { return *cpack; }
 
 #if defined(CHELPER_RESOURCE_AUDIT)
         [[nodiscard]] MonotonicResource::Snapshot getMemorySnapshot() const noexcept {
@@ -125,13 +126,13 @@ namespace CHelper {
         /**
          * 获取这个上下文对应的命令文本（借用视图，仅在上下文存活期间有效）
          */
-        [[nodiscard]] std::u16string_view getCommand() const { return command; }
+        [[nodiscard]] std::u16string_view getCommand() const CHELPER_LIFETIME_BOUND { return command; }
 
         /**
          * 获取解析好的 AST（借用视图，仅在上下文存活期间有效）。
          * 发布给查询线程后不得修改其引用的资源节点。
          */
-        [[nodiscard]] const ASTNode *getAstNode() const { return &astNode; }
+        [[nodiscard]] const ASTNode *getAstNode() const CHELPER_LIFETIME_BOUND { return &astNode; }
 
         /**
          * 获取命令结构
@@ -151,12 +152,12 @@ namespace CHelper {
          * 上下文销毁，shared_ptr 不单独保证底层 PMR 资源的生命周期。
          * @param index 光标位置
          */
-        [[nodiscard]] std::vector<AutoSuggestion::Suggestion> getSuggestions(size_t index) const;
+        [[nodiscard]] std::vector<AutoSuggestion::Suggestion> getSuggestions(size_t index) const CHELPER_LIFETIME_BOUND;
 
         /**
          * 获取语法高亮结果；其中 str 借用命令文本，须保持当前上下文存活。
          */
-        [[nodiscard]] SyntaxHighlight::SyntaxResult getSyntaxResult() const;
+        [[nodiscard]] SyntaxHighlight::SyntaxResult getSyntaxResult() const CHELPER_LIFETIME_BOUND;
 
         /**
          * 获取只读错误原因；参数独立持有，结果可在上下文销毁后格式化

@@ -19,6 +19,7 @@
 #pragma once
 
 #include <chelper/util/CPackMemory.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstdint>
 #include <vector>
 
@@ -78,7 +79,7 @@ namespace CHelper::Node {
 
     class NodeBase;
 
-    class NodeWithType {
+    class CHELPER_LIFETIME_POINTER NodeWithType {
     public:
         //默认值只是一个占位，默认构造的NodeWithType的data是nullptr，
         //Parser::parse会在访问data之前检查nullptr，因此未初始化的nodeTypeId不会被使用
@@ -88,7 +89,7 @@ namespace CHelper::Node {
         NodeWithType() = default;
 
         template<class NodeType>
-        NodeWithType(NodeType &node);// NOLINT(*-explicit-constructor)
+        NodeWithType(NodeType &node CHELPER_LIFETIME_BOUND);// NOLINT(*-explicit-constructor)
 
         NodeWithType(NodeWithType &node) = default;
 
@@ -119,8 +120,7 @@ namespace CHelper::Node {
     };
 
     /**
-     * Initializes lazily-created shared node definitions while the global PMR
-     * resource is still active, before a CPack-specific resource is installed.
+     * Initializes lazily-created shared node definitions before parsing.
      */
     void initializeStaticNodes();
 

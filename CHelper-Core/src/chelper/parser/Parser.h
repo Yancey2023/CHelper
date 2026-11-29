@@ -20,12 +20,14 @@
 
 #include <chelper/parser/ASTNode.h>
 #include <chelper/resources/CPack.h>
+#include <chelper/util/LifetimeBound.h>
 #include <string_view>
 
 namespace CHelper::Parser {
 
-    ASTNode parse(std::u16string_view content, const Node::NodeWithType &mainNode);
+    // AST 节点借用语法定义。命令文本由词法结果持有。
+    ASTNode parse(std::u16string_view content, Node::NodeWithType mainNode CHELPER_LIFETIME_BOUND);
 
-    ASTNode parse(std::u16string_view content, const CPack &cpack);
+    ASTNode parse(std::u16string_view content, const CPack &cpack CHELPER_LIFETIME_BOUND);
 
 }// namespace CHelper::Parser

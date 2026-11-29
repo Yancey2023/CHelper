@@ -21,6 +21,7 @@
 #include <chelper/node/NodeWithType.h>
 #include <chelper/resources/id/NamespaceId.h>
 #include <chelper/util/HashContainer.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -127,7 +128,7 @@ namespace CHelper {
         [[nodiscard]] const BlockPropertyDescription &getPropertyDescription(
                 std::u16string_view blockIdWithNamespace,
                 std::u16string_view blockId,
-                std::u16string_view propertyName) const;
+                std::u16string_view propertyName) const CHELPER_LIFETIME_BOUND;
 
         //按条目顺序收集包含该方块 ID 的属性表（同一方块 ID 通常只属于一个条目）。
         //供 getPropertyDescription 与 BlockId::getNode 共用：条目解析一次，属性查找在条目内进行
@@ -152,10 +153,10 @@ namespace CHelper {
         std::vector<BlockEntry> block;
 
     public:
-        explicit BlockPropertyDescriptionIndex(const BlockPropertyDescriptions &descriptions);
+        explicit BlockPropertyDescriptionIndex(const BlockPropertyDescriptions &descriptions CHELPER_LIFETIME_BOUND);
 
         [[nodiscard]] const BlockPropertyDescription &getPropertyDescription(
-                std::u16string_view blockIdWithNamespace, std::u16string_view blockId, std::u16string_view propertyName) const;
+                std::u16string_view blockIdWithNamespace, std::u16string_view blockId, std::u16string_view propertyName) const CHELPER_LIFETIME_BOUND;
     };
 
     struct BlockPropertyNode {
@@ -215,7 +216,7 @@ namespace CHelper {
     public:
         const Node::NodeWithType &getNode(const BlockPropertyDescriptions &blockPropertyDescriptions,
                                           const BlockPropertyDescriptionIndex *index = nullptr,
-                                          BlockPropertyNodeCache *propertyNodes = nullptr);
+                                          BlockPropertyNodeCache *propertyNodes = nullptr) CHELPER_LIFETIME_BOUND;
 
         static Node::NodeWithType getNodeAllBlockState();
     };

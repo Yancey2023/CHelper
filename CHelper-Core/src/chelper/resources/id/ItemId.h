@@ -21,6 +21,7 @@
 #include <chelper/node/NodeWithType.h>
 #include <chelper/resources/id/NamespaceId.h>
 #include <chelper/util/CPackMemory.h>
+#include <chelper/util/LifetimeBound.h>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -40,7 +41,7 @@ namespace CHelper {
     public:
         ItemId() = default;
 
-        const Node::NodeWithType &getNode();
+        const Node::NodeWithType &getNode() CHELPER_LIFETIME_BOUND;
     };
 
 }// namespace CHelper
