@@ -194,7 +194,7 @@ defineExpose({
   padding: 0 var(--card-padding, 0.75rem);
 }
 
-.editor-shell :deep(.cm-editor .cm-selectionBackground) {
+.editor-shell :deep(.cm-editor > .cm-scroller > .cm-selectionLayer .cm-selectionBackground) {
   background-color: color-mix(in srgb, var(--ring) 33%, var(--background));
 }
 
@@ -203,7 +203,7 @@ defineExpose({
 }
 
 @media (forced-colors: active) {
-  .editor-shell :deep(.cm-editor .cm-selectionBackground) {
+  .editor-shell :deep(.cm-editor > .cm-scroller > .cm-selectionLayer .cm-selectionBackground) {
     background-color: Highlight;
   }
 }

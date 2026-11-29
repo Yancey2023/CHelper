@@ -143,15 +143,28 @@ test.describe('contenteditable selection behavior', () => {
     await expect.poll(() => editorText(page)).toBe('hello ')
   })
 
-  test('uses an opaque selection background while syntax is visible', async ({ page }) => {
+  test('uses the theme selection background in the focused editor', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/')
     await typeHelloWorld(page)
     await highlightEditor(page)
     await setEditorSelection(page, 0, 5)
 
+    const editor = page.getByRole('textbox', { name: '命令输入' })
     const selection = page.locator('.editor-shell .cm-selectionBackground').first()
+    await expect(editor).toBeFocused()
     await expect(selection).toBeVisible()
     await expect(selection).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    const darkBackground = await selection.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    )
+
+    await page.getByRole('button', { name: '复制' }).focus()
+    await expect(selection).toHaveCSS('background-color', darkBackground)
+
+    await editor.focus()
+    await page.emulateMedia({ colorScheme: 'light' })
+    await expect(selection).not.toHaveCSS('background-color', darkBackground)
   })
 
   test('Shift+Arrow selection works with both Backspace and Delete', async ({ page }) => {
