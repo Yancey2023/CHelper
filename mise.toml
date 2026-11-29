@@ -1,14 +1,14 @@
 min_version = "2026.11.7"
 
 [tools]
-cmake = "4.4.5"
+cmake = "4.5.1"
 java = "temurin-27"
 ninja = "1.13.2"
 node = "26.13.1"
-pnpm = "12.21.0"
-python = "3.14.7"
-rust = "1.99.0"
-ccache = "4.14.1"
+pnpm = "12.23.0"
+python = "3.15.2"
+rust = "1.100.1"
+ccache = "4.14.3"
 
 [task_config]
 shell = "{% if os() == 'windows' %}pwsh -NoProfile -Command{% else %}sh -c{% endif %}"
@@ -111,13 +111,13 @@ hide = true
 run = '''
 set -eu
 case "$CXX" in
-    g++-13) package=g++-13 ;;
-    clang++-19) package=clang-19 ;;
+    g++-14) set -- g++-14 ;;
+    clang++-20) set -- clang-20 libclang-rt-20-dev ;;
     *) echo "Unexpected Linux CI compiler: $CXX" >&2; exit 1 ;;
 esac
 if ! command -v "$CXX" >/dev/null; then
     sudo apt-get update
-    sudo apt-get -o Dir::Cache::archives="$RUNNER_TEMP/chelper-apt" install -y "$package"
+    sudo apt-get -o Dir::Cache::archives="$RUNNER_TEMP/chelper-apt" install -y "$@"
 fi
 '''
 
@@ -197,11 +197,11 @@ exit $LASTEXITCODE
 '''
 
 [tasks."core:wasm".tools."http:emsdk"]
-version = "7.0.0"
-url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/1693ce7359fc9694f198694f902a2cc061239b86"
+version = "7.0.1"
+url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/a7c808831a666cc903fedb906c171a718cd97341"
 format = "tar.gz"
-checksum = "sha256:fd37b19a256254cd90c1737062ee77ab4d82341c4c7bc890601b1a355034f345"
-size = 178744
+checksum = "sha256:5c3ac494d7917be781f29b8f75f27bd725dc268a96df2654442511d9570fadc2"
+size = 179269
 strip_components = 1
 depends = ["python"]
 postinstall = '''

@@ -3,50 +3,62 @@
 lockfile_version = 4
 
 [[tools.ccache]]
-version = "4.14.1"
+version = "4.14.3"
 backend = "github:ccache/ccache"
-specifiers = ["4.14.1"]
+specifiers = ["4.14.3"]
 
 [tools.ccache."platforms.linux-x64"]
-checksum = "sha256:ad63d19f5d09ea13f749651653a561c98a59994e673504a4266617b8754218f7"
+checksum = "sha256:c94a5688546883eee4c87764b34fa2eb18a4879421a51589c37538aed6312dfc"
 checksum_source = "mise-versions"
-url = "https://github.com/ccache/ccache/releases/download/v4.14.1/ccache-4.14.1-linux-x86_64-glibc.tar.xz"
-url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/592501808"
+url = "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3-linux-x86_64-glibc.tar.xz"
+url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/725170273"
 
 [tools.ccache."platforms.macos-arm64"]
-checksum = "sha256:c279fa81e2e806b4d9e64d4a06cb569a84ef54151feef796e5d4f4e95a464563"
+checksum = "sha256:764dd2a8100ff83e6bbd7b9a1e2016cc401be34bee8a70ea99698186622c34d5"
 checksum_source = "mise-versions"
-url = "https://github.com/ccache/ccache/releases/download/v4.14.1/ccache-4.14.1-darwin.tar.gz"
-url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/592501700"
+url = "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/725170134"
+
+[tools.ccache."platforms.macos-x64"]
+checksum = "sha256:764dd2a8100ff83e6bbd7b9a1e2016cc401be34bee8a70ea99698186622c34d5"
+checksum_source = "mise-versions"
+url = "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/725170134"
 
 [tools.ccache."platforms.windows-x64"]
-checksum = "sha256:6219f3865ca59aec41ee4b678df171d5d35855ecb2b6dbbbd20690b3a68af7b4"
+checksum = "sha256:c845c3d65be81954c75659145a522a793a27586bf940c5dcfe18af33fa1a67dd"
 checksum_source = "mise-versions"
-url = "https://github.com/ccache/ccache/releases/download/v4.14.1/ccache-4.14.1-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/592501853"
+url = "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/725170322"
 
 [[tools.cmake]]
-version = "4.4.5"
+version = "4.5.1"
 backend = "aqua:Kitware/CMake"
-specifiers = ["4.4.5"]
+specifiers = ["4.5.1"]
 
 [tools.cmake."platforms.linux-x64"]
-checksum = "sha256:ed85135c5a5135b45e50423cb406dea04ca3338da0b8ef3c9ede963559680be0"
+checksum = "sha256:83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d"
 checksum_source = "mise-versions"
-url = "https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/682699189"
+url = "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/768368919"
 
 [tools.cmake."platforms.macos-arm64"]
-checksum = "sha256:679e77a96b9ef9484cc6c1445255fc4f84206b48a65420efbedf16bdab55fbff"
+checksum = "sha256:e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d"
 checksum_source = "mise-versions"
-url = "https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5-macos-universal.tar.gz"
-url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/682699600"
+url = "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz"
+url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/768369798"
+
+[tools.cmake."platforms.macos-x64"]
+checksum = "sha256:e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d"
+checksum_source = "mise-versions"
+url = "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz"
+url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/768369798"
 
 [tools.cmake."platforms.windows-x64"]
-checksum = "sha256:326c826486d46a23cf9d5a1c9ee3a567d427bdd02c4a34071937a2a675cff004"
+checksum = "sha256:bfe6eadb245dc8213e0d3feea316b520cb2aae92f5667ffd76059ba6b05c430c"
 checksum_source = "mise-versions"
-url = "https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/682701242"
+url = "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/768373732"
 
 [[tools."http:android-ndk"]]
 version = "30.0.16248370"
@@ -73,43 +85,46 @@ checksum = "sha1:9bf167a1985fa7d4a036186b78f702eab9179408"
 url = "https://dl.google.com/android/repository/android-ndk-r30-windows.zip"
 
 [[tools."http:emsdk"]]
-version = "7.0.0"
+version = "7.0.1"
 backend = "http:emsdk"
-specifiers = ["7.0.0"]
+specifiers = ["7.0.1"]
 
 [tools."http:emsdk".options]
 format = "tar.gz"
 strip_components = "1"
 
 [tools."http:emsdk"."platforms.linux-arm64"]
-checksum = "sha256:fd37b19a256254cd90c1737062ee77ab4d82341c4c7bc890601b1a355034f345"
-url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/1693ce7359fc9694f198694f902a2cc061239b86"
+checksum = "sha256:5c3ac494d7917be781f29b8f75f27bd725dc268a96df2654442511d9570fadc2"
+url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/a7c808831a666cc903fedb906c171a718cd97341"
 
 [tools."http:emsdk"."platforms.linux-x64"]
-checksum = "sha256:fd37b19a256254cd90c1737062ee77ab4d82341c4c7bc890601b1a355034f345"
-url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/1693ce7359fc9694f198694f902a2cc061239b86"
+checksum = "sha256:5c3ac494d7917be781f29b8f75f27bd725dc268a96df2654442511d9570fadc2"
+url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/a7c808831a666cc903fedb906c171a718cd97341"
 
 [tools."http:emsdk"."platforms.macos-arm64"]
-checksum = "sha256:fd37b19a256254cd90c1737062ee77ab4d82341c4c7bc890601b1a355034f345"
-url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/1693ce7359fc9694f198694f902a2cc061239b86"
+checksum = "sha256:5c3ac494d7917be781f29b8f75f27bd725dc268a96df2654442511d9570fadc2"
+url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/a7c808831a666cc903fedb906c171a718cd97341"
 
 [tools."http:emsdk"."platforms.macos-x64"]
-checksum = "sha256:fd37b19a256254cd90c1737062ee77ab4d82341c4c7bc890601b1a355034f345"
-url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/1693ce7359fc9694f198694f902a2cc061239b86"
+checksum = "sha256:5c3ac494d7917be781f29b8f75f27bd725dc268a96df2654442511d9570fadc2"
+url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/a7c808831a666cc903fedb906c171a718cd97341"
 
 [tools."http:emsdk"."platforms.windows-x64"]
-checksum = "sha256:fd37b19a256254cd90c1737062ee77ab4d82341c4c7bc890601b1a355034f345"
-url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/1693ce7359fc9694f198694f902a2cc061239b86"
+checksum = "sha256:5c3ac494d7917be781f29b8f75f27bd725dc268a96df2654442511d9570fadc2"
+url = "https://codeload.github.com/emscripten-core/emsdk/tar.gz/a7c808831a666cc903fedb906c171a718cd97341"
 
 [[tools.java]]
 version = "temurin-27.0.1+0"
 backend = "core:java"
 specifiers = ["temurin-27"]
-unsupported_platforms = ["macos-arm64"]
 
 [tools.java."platforms.linux-x64"]
-checksum = "sha256:30cb129f6cf299c852cec0feca9ea2a596d2ee9f26d8605d3a253951f6c8b20f"
-url = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.0.2_1.tar.gz"
+checksum = "sha256:005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107"
+url = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz"
+
+[tools.java."platforms.macos-arm64"]
+checksum = "sha256:bd5ff11de5e247372e8b27df700938bd02fe8fe81e24cd297e1daeb027d3151b"
+url = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.tar.gz"
 
 [tools.java."platforms.windows-x64"]
 checksum = "sha256:5fac419f00d2256941a6b1253a827bb8b904da215a1ec0667035e5592811c1dc"
@@ -156,49 +171,49 @@ checksum = "sha256:e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools.pnpm]]
-version = "12.21.0"
+version = "12.23.0"
 backend = "aqua:pnpm/pnpm"
-specifiers = ["12.21.0"]
+specifiers = ["12.23.0"]
 
 [tools.pnpm."platforms.linux-x64"]
-checksum = "sha256:84c4773bcf4a217f4083cd7b2a91e4cee6103cf42426c1282ef37d308f55a410"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.21.0/pnpm-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/744357264"
+checksum = "sha256:b515e29f2ac1adc0fbe63173414a6682827baff24f17e7ad3476821bdef236ac"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.23.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/779077165"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-arm64"]
-checksum = "sha256:5c4d73018e00dd602531ce714625594fb693cbe110e6719df2b043b0ae62ab1a"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.21.0/pnpm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/744357270"
+checksum = "sha256:52bb314bf0d48928fc15126ccce42aa199275e29018bef112a04ae8acdcaaf14"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.23.0/pnpm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/779077158"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.windows-x64"]
-checksum = "sha256:4fb64bb37e46c788309e0fd4ea93beb512546fdc7348121194fb704fbb72c09c"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.21.0/pnpm-win32-x64.zip"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/744357265"
+checksum = "sha256:1a954bdc1b15ff036294279391d01a09407b7d46ff972a59d81f23becce96c1c"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.23.0/pnpm-win32-x64.zip"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/779077146"
 provenance = "github-attestations"
 
 [[tools.python]]
-version = "3.14.7"
+version = "3.15.2"
 backend = "core:python"
-specifiers = ["3.14.7"]
+specifiers = ["3.15.2"]
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:da5357f47b1d9c8d4c439004d463d893ef688a44c27438a62b47073d26d1377e"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.14.7+20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:d94bcba1ca1c63f591fa63109c3eeaacc76ee6796844ac7bdf2ae10715646f05"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:44b4716f4e63bc85e1c07ea2aca730d13a0ec3557d06526d84a13b1d111cf4f9"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.14.7+20260929-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:2cc8874f034f7a0deff879530020108ebe6d318f5e8c6689673a866ab5fb7fdc"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.windows-x64"]
-checksum = "sha256:6378385d5e42ec0874656e5efd707fb92334a6972b1aca90fd254eb924a8f404"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.14.7+20260929-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+checksum = "sha256:547cdbb844edc425b235513fdf0267f64e8e59c8f484527bb7ef92d3aad91dd9"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [[tools.rust]]
-version = "1.99.0"
+version = "1.100.1"
 backend = "core:rust"
-specifiers = ["1.99.0"]
+specifiers = ["1.100.1"]

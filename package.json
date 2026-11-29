@@ -1,7 +1,7 @@
 {
   "name": "chelper",
   "version": "1.0.0",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "private": true,
   "scripts": {
     "dev": "mise run web:dev",

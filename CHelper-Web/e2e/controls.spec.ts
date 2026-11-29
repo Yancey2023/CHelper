@@ -25,7 +25,10 @@ test('centers completion icons and restores them on scroll and reload without th
   await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
   await editor.fill('give @s ')
 
-  const firstIcon = list.locator('canvas').first()
+  // Reka keeps the initially highlighted row and its neighbor mounted while scrolling.
+  const firstIcon = list
+    .locator('[data-index]:not([data-index="0"], [data-index="1"]) canvas')
+    .first()
   const index = await firstIcon.evaluate((icon) =>
     icon.closest('[data-index]')!.getAttribute('data-index'),
   )

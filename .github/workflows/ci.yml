@@ -31,7 +31,7 @@ jobs:
       docs: ${{ steps.paths.outputs.docs }}
       clients: ${{ steps.paths.outputs.core == 'true' || steps.paths.outputs.android == 'true' || steps.paths.outputs.windows == 'true' || steps.paths.outputs.web == 'true' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
       - id: paths
@@ -92,7 +92,7 @@ jobs:
     if: needs.changes.outputs.resources == 'true' || needs.changes.outputs.clients == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: cmake ninja ccache
@@ -100,7 +100,7 @@ jobs:
           resources-cache: "true"
       - run: mise run resources:pack
       - if: needs.changes.outputs.clients == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ env.CLIENT_RESOURCES_ARTIFACT }}
           path: build/artifacts/resources/
@@ -112,11 +112,11 @@ jobs:
     if: needs.changes.outputs.resource-rust == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: rust
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: CHelper-Resource
       - run: mise run resources:test
@@ -134,22 +134,23 @@ jobs:
           - {
               compiler: gcc,
               os: ubuntu-24.04,
-              cc: gcc-13,
-              cxx: g++-13,
-              qt: "6.12.0",
+              cc: gcc-14,
+              cxx: g++-14,
+              qt: "6.12.1",
             }
           - {
               compiler: clang,
               os: ubuntu-24.04,
-              cc: clang-19,
-              cxx: clang++-19,
-              qt: "6.12.0",
+              cc: clang-20,
+              cxx: clang++-20,
+              qt: "6.12.1",
             }
           - {
               compiler: msvc,
               os: windows-2025,
               cc: cl,
               cxx: cl,
+              # aqtinstall 3.3.0 cannot locate the architecture-specific Windows repositories for Qt 6.11+.
               qt: "6.10.3",
             }
           - {
@@ -164,7 +165,7 @@ jobs:
       CC: ${{ matrix.cc }}
       CXX: ${{ matrix.cxx }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: cmake ninja ccache ${{ matrix.qt != '' && 'python' || '' }}
@@ -192,10 +193,10 @@ jobs:
       matrix:
         task: [tests, fuzz]
     env:
-      CXX: clang++-19
-      CC: clang-19
+      CXX: clang++-20
+      CC: clang-20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: cmake ninja ccache
@@ -208,19 +209,19 @@ jobs:
     if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: cmake ninja java ccache
           task-tools: http:android-ndk
           native-cache: android
           resources-artifact: ${{ env.CLIENT_RESOURCES_ARTIFACT }}
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.4.1
         with:
           cache-read-only: ${{ github.event_name != 'push' }}
       - name: Build and test Android
         run: mise run android:ci
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: chelper-android
           path: CHelper-Compose/apps/android/build/outputs/apk/release/*.apk
@@ -230,18 +231,18 @@ jobs:
     if: needs.changes.outputs.windows == 'true'
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: cmake ninja java ccache
           native-cache: windows
           resources-artifact: ${{ env.CLIENT_RESOURCES_ARTIFACT }}
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.4.1
         with:
           cache-read-only: ${{ github.event_name != 'push' }}
       - name: Build and test Windows
         run: mise run windows:ci
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: chelper-windows-x64
           path: |
@@ -254,7 +255,7 @@ jobs:
     if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: cmake ninja node pnpm python ccache
@@ -271,7 +272,7 @@ jobs:
     if: needs.changes.outputs.docs == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-mise
         with:
           tools: node pnpm

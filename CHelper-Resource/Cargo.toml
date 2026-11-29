@@ -19,16 +19,16 @@ serde_json5 = "0.2.1"
 indexmap = "2.14.2"
 tokio = { version = "1.54.1", features = ["full"] }
 reqwest = { version = "0.13.5", features = ["json", "gzip", "form"] }
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 thiserror = "2.0.21"
-clap = { version = "4.6.9", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 tar = "0.4.46"
 flate2 = "1.1.11"
 regex = "1.13.2"
-scraper = { version = "0.27.0", default-features = false }
-sha2 = "0.11.1"
+scraper = { version = "0.29.0", default-features = false }
+sha2 = "0.11.2"
 sha1 = "0.11.0"
 hex = "0.4.3"
-toml = "1.2.2"
+toml = "1.2.3"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
