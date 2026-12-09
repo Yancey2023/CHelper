@@ -27,14 +27,77 @@
 
 namespace CHelper {
 
-    ASTNode::ASTNode(const ASTNode &other)
+    ASTNode::ASTNode(const ASTNode &other, std::pmr::memory_resource *resource)
         : mode(other.mode),
           id(other.id),
           node(other.node),
-          childNodes(other.childNodes, getASTMemoryResource()),
+          childNodes(resource),
           tokens(other.tokens),
-          errorReasons(other.errorReasons, getASTMemoryResource()),
+          errorReasons(other.errorReasons, resource),
           whichBest(other.whichBest) {}
+
+    ASTNode::ASTNode(const ASTNode &other) : ASTNode(other, getASTMemoryResource()) {
+        copyChildren(other);
+    }
+
+    ASTNode &ASTNode::operator=(const ASTNode &other) {
+        if (this != &other) {
+            // Keep the destination's allocator and handle assignment from its own subtree.
+            ASTNode copy(other, childNodes.get_allocator().resource());
+            copy.copyChildren(other);
+            *this = std::move(copy);
+        }
+        return *this;
+    }
+
+    ASTNode &ASTNode::operator=(ASTNode &&other) {
+        if (this == &other) return *this;
+        // A PMR vector can only take ownership of its buffer when its allocator matches.
+        if (childNodes.get_allocator() != other.childNodes.get_allocator()) {
+            return operator=(std::as_const(other));
+        }
+        mode = other.mode;
+        id = other.id;
+        node = other.node;
+        childNodes = std::move(other.childNodes);
+        tokens = std::move(other.tokens);
+        errorReasons = std::move(other.errorReasons);
+        whichBest = other.whichBest;
+        return *this;
+    }
+
+    void ASTNode::copyChildren(const ASTNode &other) {
+        if (other.childNodes.empty()) return;
+        std::vector<std::pair<ASTNode *, const ASTNode *>> pending{{this, &other}};
+        while (!pending.empty()) {
+            const auto [target, source] = pending.back();
+            pending.pop_back();
+            auto &children = target->childNodes;
+            children.reserve(source->childNodes.size());
+            for (const auto &child: source->childNodes) {
+                auto &copy = children.emplace_back(ASTNode(child, children.get_allocator().resource()));
+                if (!child.childNodes.empty()) pending.emplace_back(&copy, &child);
+            }
+        }
+    }
+
+    void ASTNode::clearChildren() noexcept {
+        // Unlink each leaf before ascending. pop_back() only ever destroys an
+        // empty node, and destruction can complete even when allocation fails.
+        auto *current = this;
+        for (;;) {
+            if (!current->childNodes.empty()) {
+                auto *child = &current->childNodes.back();
+                child->destructionParent = current;
+                current = child;
+            } else {
+                if (current == this) return;
+                auto *parent = current->destructionParent;
+                parent->childNodes.pop_back();
+                current = parent;
+            }
+        }
+    }
 
     ASTNode ASTNode::simpleNode(Node::NodeWithType node,
                                 TokensView tokens,

@@ -48,63 +48,50 @@ namespace CHelper {
             return false;
         }
 
-        size_t countChildNodes(const ASTNode &astNode) {
-            if (astNode.mode == ASTNodeMode::OR) {
-                if (astNode.whichBest >= astNode.childNodes.size()) [[unlikely]] {
-                    return 0;
-                }
-                return countSemanticNodes(astNode.childNodes[astNode.whichBest]);
-            }
-            if (astNode.mode == ASTNodeMode::AND) {
-                size_t result = 0;
-                for (const auto &childNode: astNode.childNodes) {
-                    result += countSemanticNodes(childNode);
-                }
-                return result;
-            }
-            return 0;
-        }
-
-        size_t countWrappedNode(const ASTNode &astNode) {
-            if (astNode.childNodes.empty()) [[unlikely]] {
-                return 0;
-            }
-            const ASTNode &currentNode = astNode.childNodes[0];
-            size_t result;
-            switch (currentNode.node.nodeTypeId) {
-                case Node::NodeTypeId::COMMAND:
-                case Node::NodeTypeId::REPEAT:
-                    result = countSemanticNodes(currentNode);
-                    break;
-                case Node::NodeTypeId::LF:
-                    result = 0;
-                    break;
-                default:
-                    result = hasSemanticContent(currentNode) ? 1 : 0;
-                    break;
-            }
-            for (size_t i = 1; i < astNode.childNodes.size(); ++i) {
-                result += countSemanticNodes(astNode.childNodes[i]);
-            }
-            return result;
-        }
-
     }// namespace
 
     size_t countSemanticNodes(const ASTNode &astNode) {
-        if (astNode.node.nodeTypeId == Node::NodeTypeId::WRAPPED) {
-            return countWrappedNode(astNode);
-        }
-        if (astNode.node.nodeTypeId == Node::NodeTypeId::COMMAND) {
-            if (astNode.id == ASTNodeId::NODE_COMMAND_COMMAND_NAME) {
-                return hasSemanticContent(astNode) ? 1 : 0;
+        std::vector<const ASTNode *> pending;
+        const auto *current = &astNode;
+        size_t result = 0;
+        for (;;) {
+            const auto &children = current->childNodes;
+            if (current->node.nodeTypeId == Node::NodeTypeId::WRAPPED) {
+                if (!children.empty()) {
+                    for (size_t i = children.size(); i > 1; --i) pending.push_back(&children[i - 1]);
+                    const auto &inner = children.front();
+                    switch (inner.node.nodeTypeId) {
+                        case Node::NodeTypeId::COMMAND:
+                        case Node::NodeTypeId::REPEAT:
+                            current = &inner;
+                            continue;
+                        case Node::NodeTypeId::LF:
+                            break;
+                        default:
+                            result += hasSemanticContent(inner);
+                            break;
+                    }
+                }
+            } else if (current->node.nodeTypeId == Node::NodeTypeId::COMMAND &&
+                       current->id == ASTNodeId::NODE_COMMAND_COMMAND_NAME) {
+                result += hasSemanticContent(*current);
+            } else if (current->node.nodeTypeId != Node::NodeTypeId::COMMAND ||
+                       current->id != ASTNodeId::NODE_COMMAND_COMMAND || children.size() >= 2) {
+                // 未知命令只有命令名子节点，不计入已匹配节点。
+                if (current->mode == ASTNodeMode::OR && current->whichBest < children.size()) {
+                    current = &current->getBestNode();
+                    continue;
+                }
+                if (current->mode == ASTNodeMode::AND && !children.empty()) {
+                    for (size_t i = children.size(); i > 1; --i) pending.push_back(&children[i - 1]);
+                    current = &children.front();
+                    continue;
+                }
             }
-            // 未知命令只有命令名子节点，不能算作已经匹配的语义节点。
-            if (astNode.id == ASTNodeId::NODE_COMMAND_COMMAND && astNode.childNodes.size() < 2) {
-                return 0;
-            }
+            if (pending.empty()) return result;
+            current = pending.back();
+            pending.pop_back();
         }
-        return countChildNodes(astNode);
     }
 
     CommandContext::CommandContext(std::shared_ptr<const CPack> cpack, std::u16string_view command)

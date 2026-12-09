@@ -19,9 +19,11 @@
 #include <algorithm>
 #include <chelper/linter/Linter.h>
 #include <chelper/node/NodeType.h>
+#include <chelper/parser/ASTTraversal.h>
 #include <chelper/parser/ErrorReasonFactory.h>
 #include <chelper/util/IdMatchCache.h>
 #include <chelper/util/JsonUtil.h>
+#include <chelper/util/StackTask.h>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -52,21 +54,24 @@ namespace CHelper::Linter {
         }
     };
 
-    void lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state);
+    StackTask<std::monostate> lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state);
 
     template<class NodeType>
     struct Linter {};
 
     template<>
     struct Linter<Node::NodeJsonString> {
-        static bool lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
-            if (astNode.id == ASTNodeId::NODE_STRING_INNER) [[unlikely]] {
-                const QueryState::StringMapping mapping{JsonUtil::DecodedStringView(astNode.tokens.string()), astNode.tokens.startIndex, state.mapping};
-                state.mapping = &mapping;
-                CHelper::Linter::lint(astNode.childNodes[0], errorReasons, state);
-                state.mapping = mapping.parent;
-            }
-            return true;
+        static StackTask<bool> lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
+            if (astNode.id != ASTNodeId::NODE_STRING_INNER) return true;
+            return lintInner(astNode, errorReasons, state);
+        }
+
+        static StackTask<bool> lintInner(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
+            const QueryState::StringMapping mapping{JsonUtil::DecodedStringView(astNode.tokens.string()), astNode.tokens.startIndex, state.mapping};
+            state.mapping = &mapping;
+            co_await CHelper::Linter::lint(astNode.childNodes[0], errorReasons, state);
+            state.mapping = mapping.parent;
+            co_return true;
         }
     };
 
@@ -204,36 +209,22 @@ namespace CHelper::Linter {
         }
     };
 
-    void lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
-        const ASTNode *next = &astNode;
-        while (true) {
-            const auto &current = *next;
-            bool isDirty = Node::dispatchRecursiveNodeType(current.node.nodeTypeId, [&]<class NodeType>() {
+    StackTask<std::monostate> lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
+        ASTTraversal traversal(astNode);
+        while (const auto *node = traversal.next()) {
+            const auto &current = *node;
+            const bool isDirty = co_await Node::dispatchNodeType(current.node.nodeTypeId, [&]<class NodeType>() -> StackTask<bool> {
                 if constexpr (requires { Linter<NodeType>::lint(current, errorReasons, state); }) {
-                    // 容器、分支和符号等节点没有语义检查，不读取其结构诊断列表。
-                    return !current.isAllSpaceError() && Linter<NodeType>::lint(current, errorReasons, state);
-                } else {
-                    return false;
+                    // 容器、分支和符号等节点没有语义检查。
+                    if (!current.isAllSpaceError()) return Linter<NodeType>::lint(current, errorReasons, state);
                 }
+                return false;
             });
-            if (isDirty) [[unlikely]]
-                return;
-            // 单子节点和 OR 最佳分支继续在本层检查；多子节点仍按原顺序递归。
-            switch (current.mode) {
-                case ASTNodeMode::AND:
-                    if (current.childNodes.size() == 1) {
-                        next = &current.childNodes.front();
-                        continue;
-                    }
-                    for (const auto &item: current.childNodes) lint(item, errorReasons, state);
-                    return;
-                case ASTNodeMode::OR:
-                    next = &current.getBestNode();
-                    continue;
-                default:
-                    return;
-            }
+            if (isDirty) continue;
+            if (current.mode == ASTNodeMode::AND) traversal.visit(current.childNodes);
+            if (current.mode == ASTNodeMode::OR) traversal.visit(current.getBestNode());
         }
+        co_return {};
     }
 
     std::vector<std::shared_ptr<const ErrorReason>> sortByLevel(std::vector<std::shared_ptr<const ErrorReason>> &&input) {
@@ -265,7 +256,7 @@ namespace CHelper::Linter {
         ErrorReasonMemoryScope errorMemory;
         QueryState state;
         std::vector<std::shared_ptr<const ErrorReason>> result;
-        lint(astNode, result, state);
+        lint(astNode, result, state).run();
         return sortByLevel(std::move(result));
     }
 
@@ -275,7 +266,7 @@ namespace CHelper::Linter {
         std::vector<std::shared_ptr<const ErrorReason>> result;
         result.reserve(astNode.errorReasons.size());
         result.insert(result.end(), astNode.errorReasons.begin(), astNode.errorReasons.end());
-        lint(astNode, result, state);
+        lint(astNode, result, state).run();
         return sortByLevel(std::move(result));
     }
 

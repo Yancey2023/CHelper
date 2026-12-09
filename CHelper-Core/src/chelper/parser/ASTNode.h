@@ -67,6 +67,13 @@ namespace CHelper {
     }
 
     class ASTNode {
+        // Populated only while the owning subtree is being destroyed.
+        ASTNode *destructionParent = nullptr;
+
+        ASTNode(const ASTNode &other, std::pmr::memory_resource *resource);
+        void copyChildren(const ASTNode &other);
+        void clearChildren() noexcept;
+
     public:
         ASTNodeMode::ASTNodeMode mode;
         //AST节点ID；与 mode 相邻，避免两个字节字段分别产生对齐填充。
@@ -98,8 +105,11 @@ namespace CHelper {
 
         ASTNode(const ASTNode &other);
         ASTNode(ASTNode &&) noexcept = default;
-        ASTNode &operator=(const ASTNode &) = default;
-        ASTNode &operator=(ASTNode &&) = default;
+        ASTNode &operator=(const ASTNode &other);
+        ASTNode &operator=(ASTNode &&other);
+        ~ASTNode() {
+            if (!childNodes.empty()) clearChildren();
+        }
 
         // initializer_list 的元素是 const，{std::move(node)} 仍会深拷贝 AST。
         // 显式构造子节点数组，保证调用方交出子树的所有权。

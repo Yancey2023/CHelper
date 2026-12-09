@@ -49,6 +49,28 @@ for (const mode of ['lock_in_inventory', 'lock_in_slot']) {
   })
 }
 
+test('applies item lock completion inside deeply nested execute commands in Wasm', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/')
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+  const editor = page.getByRole('textbox', { name: '命令输入' })
+  const list = page.getByRole('listbox', { name: '命令补全' })
+  const command =
+    'execute as @s run '.repeat(256) + 'give @p acacia_boat 1 0 {"minecraft:item_lock":{"mode":"'
+
+  await editor.fill(command)
+  await list.getByText('lock_in_slot', { exact: true }).click()
+  await expect(list.getByText('"', { exact: true })).toBeVisible()
+  await expect(page.getByText('应用补全失败')).toBeHidden()
+  await page.getByRole('button', { name: '复制' }).click()
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe(command + 'lock_in_slot')
+})
+
 test('reports a completion error with its own title and preserves the command on retry', async ({
   page,
 }) => {

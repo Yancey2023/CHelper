@@ -178,6 +178,63 @@ namespace CHelper::Test {
         EXPECT_FALSE(context.applySuggestion(command.size(), suggestions.size()).has_value());
     }
 
+    TEST(CommandContextTest, DeeplyNestedExecutePreservesQueriesAndCompletion) {
+        const auto cpack = loadCPack();
+        std::u16string command;
+        for (size_t i = 0; i < 512; ++i) command.append(u"execute as @s run ");
+        command.append(u"give @p acacia_boat 1 0 {\"minecraft:item_lock\":{\"mode\":\"");
+        const CommandContext context(cpack, command);
+        const size_t cursor = command.size();
+        const auto suggestions = context.getSuggestions(cursor);
+        for (const std::u16string_view mode: {u"lock_in_inventory", u"lock_in_slot"}) {
+            const auto found = std::ranges::find_if(suggestions, [mode](const auto &suggestion) {
+                return suggestion.content->name == mode;
+            });
+            ASSERT_NE(found, suggestions.end());
+            const auto applied = context.applySuggestion(cursor, static_cast<size_t>(found - suggestions.begin()));
+            ASSERT_TRUE(applied.has_value());
+            EXPECT_EQ(applied->first, std::u16string(command).append(mode));
+            EXPECT_EQ(applied->second, applied->first.size());
+        }
+        EXPECT_EQ(context.getCommand(), command);
+        EXPECT_NE(context.getStructure().find(u"give"), std::u16string::npos);
+        EXPECT_FALSE(context.getParamHint(cursor).empty());
+        EXPECT_FALSE(context.getErrorReasons().empty());
+        EXPECT_EQ(context.getSyntaxResult().tokenTypes.size(), command.size());
+        EXPECT_GE(context.getNodeCount(), 512u);
+
+        const ASTNode copy(*context.getAstNode());
+        EXPECT_EQ(CommandStructure::getStructure(copy), context.getStructure());
+        auto assigned = ASTNode::simpleNode(copy.node, copy.tokens);
+        assigned = copy;
+        {
+            CommandContextMemoryResource scratch;
+            CommandContextMemoryScope scope(scratch.getResource());
+            assigned = copy;
+        }
+        EXPECT_EQ(SyntaxHighlight::getSyntaxResult(assigned).tokenTypes, context.getSyntaxResult().tokenTypes);
+    }
+
+    TEST(CommandContextTest, DeeplyNestedRawtextPreservesInnerStringHighlighting) {
+        const auto cpack = loadCPack();
+        std::u16string command = u"tellraw @a ";
+        for (size_t i = 0; i < 256; ++i) command.append(uR"({"rawtext":[{"with":)");
+        command.append(uR"({"rawtext":[{"selector":"\u0040a"}]})");
+        for (size_t i = 0; i < 256; ++i) command.append(u"}]}");
+
+        const CommandContext context(cpack, command);
+        EXPECT_TRUE(context.getErrorReasons().empty());
+        const auto types = context.getSyntaxResult().tokenTypes;
+        ASSERT_EQ(types.size(), command.size());
+        const size_t begin = command.find(u"\\u0040a");
+        ASSERT_NE(begin, std::u16string::npos);
+        const CommandContext plain(cpack, uR"(tellraw @a {"rawtext":[{"selector":"@a"}]})");
+        const auto plainTypes = plain.getSyntaxResult().tokenTypes;
+        const size_t plainBegin = plain.getCommand().rfind(u"@a");
+        for (size_t i = 0; i < 6; ++i) EXPECT_EQ(types[begin + i], plainTypes[plainBegin]);
+        EXPECT_EQ(types[begin + 6], plainTypes[plainBegin + 1]);
+    }
+
     TEST(CommandContextTest, ParallelContextsOnSharedCPack) {
         std::shared_ptr<const CPack> cpack = loadCPack();
 

@@ -18,6 +18,7 @@
 
 #include <chelper/node/NodeType.h>
 #include <chelper/parameter_hint/ParameterHint.h>
+#include <chelper/parser/ASTTraversal.h>
 #include <cstddef>
 #include <optional>
 #include <string>
@@ -91,33 +92,19 @@ namespace CHelper::ParameterHint {
     };
 
     std::optional<std::u16string> getParameterHint(const ASTNode &astNode, size_t index) {
-        if (index < astNode.tokens.startIndex || index > astNode.tokens.endIndex) [[unlikely]] {
-            return std::nullopt;
-        }
-        if (!astNode.isAllSpaceError()) [[unlikely]] {
-            std::optional<std::u16string> parameterHint = Node::dispatchRecursiveNodeType(astNode.node.nodeTypeId, [&]<class NodeType>() {
-                return ParameterHint<NodeType>::getHint(astNode);
-            });
-            if (parameterHint.has_value()) {
-                return parameterHint;
+        ASTTraversal traversal(astNode);
+        while (const auto *current = traversal.next()) {
+            if (index < current->tokens.startIndex || index > current->tokens.endIndex) continue;
+            if (!current->isAllSpaceError()) {
+                auto hint = Node::dispatchNodeType(current->node.nodeTypeId, [&]<class NodeType>() {
+                    return ParameterHint<NodeType>::getHint(*current);
+                });
+                if (hint.has_value()) return hint;
             }
+            if (current->mode == ASTNodeMode::AND) traversal.visit(current->childNodes);
+            if (current->mode == ASTNodeMode::OR) traversal.visit(current->getBestNode());
         }
-        switch (astNode.mode) {
-            case ASTNodeMode::NONE:
-                return std::nullopt;
-            case ASTNodeMode::AND:
-                for (const ASTNode &item: astNode.childNodes) {
-                    auto parameterHint = getParameterHint(item, index);
-                    if (parameterHint.has_value()) [[unlikely]] {
-                        return parameterHint;
-                    }
-                }
-                return std::nullopt;
-            case ASTNodeMode::OR:
-                return getParameterHint(astNode.getBestNode(), index);
-            default:
-                std::unreachable();
-        }
+        return std::nullopt;
     }
 
 }// namespace CHelper::ParameterHint
