@@ -854,13 +854,87 @@ namespace CHelper::Parser {
             return !accepted && children.size() < node.childNodes.size();
         }
 
-        // 连续处理立即得到结果的分支，遇到复合子节点时才返回解析循环。
-        bool readOrBranches(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &children) {
-            do {
-                m.reader().push();
-                if (!m.read(node.childNodes[children.size()])) return false;
-            } while (addOrBranch(m, node, children));
+        template<class Reader>
+        bool usesWordReader(const Reader &reader) {
+            const auto target = reader.template target<decltype(&TokenReader::readWordASTNode)>();
+            return target != nullptr && *target == &TokenReader::readWordASTNode;
+        }
+
+        bool rejectsLeadingWord(const Node::NodeWithType &first, const TokensView &word, XXH64_hash_t hash,
+                                TokenReader &reader) {
+            if (first.nodeTypeId == Node::NodeTypeId::TEXT) {
+                const auto &literal = asNode<Node::NodeText>(first);
+                return usesWordReader(literal.getTextASTNode) && literal.data->name != word.string();
+            }
+            if (first.nodeTypeId == Node::NodeTypeId::NORMAL_ID) {
+                const auto &id = asNode<Node::NodeNormalId>(first);
+                return !id.wildcard && !id.allowMissingID && !id.ignoreError.value_or(true) &&
+                       usesWordReader(id.getNormalIdASTNode) && !reader.idMatches.containsId(id.customContents, hash);
+            }
+            return false;
+        }
+
+        // 将失败 AST 的临时对象留在首词预判路径，普通 OR 无需为它们预留栈空间。
+#if defined(_MSC_VER)
+        __declspec(noinline)
+#elif defined(__GNUC__)
+        __attribute__((noinline))
+#endif
+        bool rejectWordAlternative(TokenReader &reader, const Node::NodeWithType &candidate, const TokensView &word,
+                                   XXH64_hash_t hash, std::pmr::vector<ASTNode> &children) {
+            if (candidate.nodeTypeId != Node::NodeTypeId::AND) return false;
+            const auto &sequence = asNode<Node::NodeAnd>(candidate);
+            if (sequence.childNodes.empty() || sequence.childNodes.front().nodeTypeId != Node::NodeTypeId::WRAPPED) return false;
+            const auto &wrapper = asNode<Node::NodeWrapped>(sequence.childNodes.front());
+            const bool afterSpace = wrapper.getNodeSerializable().getIsMustAfterSpace();
+            // NORMAL_ID 的普通读词器依赖 Wrapped 消费空格，而 TEXT 会自行跳过空格。
+            if (wrapper.innerNode.nodeTypeId == Node::NodeTypeId::NORMAL_ID && !afterSpace) return false;
+            if (!rejectsLeadingWord(wrapper.innerNode, word, hash, reader)) return false;
+
+            // 首词失败时，Wrapped 和 AND 都会立即结束。保留原子树与 token 范围，供补全和诊断访问。
+            auto wordNode = ASTNode::simpleNode(wrapper.innerNode, word);
+            const auto level = wrapper.innerNode.nodeTypeId == Node::NodeTypeId::NORMAL_ID
+                                       ? ErrorReasonLevel::INCOMPLETE
+                                       : ErrorReasonLevel::CONTENT_ERROR;
+            auto mismatch = wrapWithError(wrapper.innerNode, std::move(wordNode),
+                                          ErrorReasons::unknownMeaning(level, word, word.string()));
+            const auto start = reader.index;
+            const auto wrapperStart = afterSpace ? word.start : start;
+            auto wrapped = ASTNode::andNode(wrapper, ASTNode::children(std::move(mismatch)), {word.lexerResult, wrapperStart, word.end});
+            children.push_back(ASTNode::andNode(sequence, ASTNode::children(std::move(wrapped)), {word.lexerResult, start, word.end}));
             return true;
+        }
+
+        // 连续处理立即得到结果的分支，遇到仍需解析的复合子节点时才返回解析循环。
+        template<class Reject>
+        bool readOrBranches(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &children, Reject reject) {
+            for (;;) {
+                const auto &candidate = node.childNodes[children.size()];
+                if (reject(candidate)) {
+                    if (children.size() == node.childNodes.size()) return true;
+                    continue;
+                }
+                m.reader().push();
+                if (!m.read(candidate)) return false;
+                if (!addOrBranch(m, node, children)) return true;
+            }
+        }
+
+        bool readOrBranches(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &children) {
+            if (node.wordAlternatives) {
+                const auto word = m.reader().peekWord();
+                // 缺少空格和空输入的诊断仍由原处理器决定。
+                if (word.hasValue() && word.start != m.reader().index) {
+                    const auto text = word.string();
+                    const auto hash = XXH3_64bits(text.data(), text.size() * sizeof(char16_t));
+                    return readOrBranches(m, node, children, [&](const auto &candidate) {
+                        if (!rejectWordAlternative(m.reader(), candidate, word, hash, children)) return false;
+                        if (!node.isAttachToEnd) m.branchEnds.push_back(word.end);
+                        return true;
+                    });
+                }
+            }
+            return readOrBranches(m, node, children, [](const auto &) { return false; });
         }
 
         ASTNode makeOrResult(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &&children, size_t mark) {

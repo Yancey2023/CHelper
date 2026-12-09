@@ -39,6 +39,8 @@ namespace CHelper {
     private:
         std::pmr::vector<size_t> lineFeedIndexes{CPackMemoryRouter::getAllocationResource()};
 
+        [[nodiscard]] size_t wordEnd(size_t start) const noexcept;
+
     public:
         const std::shared_ptr<LexerResult> lexerResult;
         size_t index = 0;
@@ -149,6 +151,10 @@ namespace CHelper {
 
         ASTNode readUntilSpace(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);
+
+        [[nodiscard]] TokensView peekWord() const;
+
+        static ASTNode readWordASTNode(const Node::NodeWithType &node CHELPER_LIFETIME_BOUND, TokenReader &reader);
 
         ASTNode readStringOrNumberASTNode(Node::NodeWithType node CHELPER_LIFETIME_BOUND,
                                           const ASTNodeId::ASTNodeId &astNodeId = ASTNodeId::NONE);

@@ -168,9 +168,7 @@ namespace CHelper::Node {
         static void init(NodeNormalId &node, const CPack &cpack) {
             NodeInitialization<NodeWildcardArgument>::init(node, cpack);
             if (node.getNormalIdASTNode == nullptr) [[unlikely]] {
-                node.getNormalIdASTNode = [](const NodeWithType &node, TokenReader &tokenReader) -> ASTNode {
-                    return tokenReader.readUntilSpace(node);
-                };
+                node.getNormalIdASTNode = TokenReader::readWordASTNode;
             }
             if (node.contents.has_value()) [[likely]] {
                 node.customContents = node.contents.value();
@@ -302,9 +300,7 @@ namespace CHelper::Node {
     template<>
     struct NodeInitialization<NodeText> {
         static void init(NodeText &node, const CPack &cpack) {
-            node.getTextASTNode = [](const NodeWithType &node, TokenReader &tokenReader) -> ASTNode {
-                return tokenReader.readUntilSpace(node);
-            };
+            node.getTextASTNode = TokenReader::readWordASTNode;
         }
     };
 

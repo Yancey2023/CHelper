@@ -306,6 +306,50 @@ namespace CHelper::Test {
         EXPECT_EQ(symbols[1].tokens.endIndex, 1u);
     }
 
+    TEST(ParserTest, WordAlternativesPreserveRejectedSpansAndCustomReaders) {
+        Node::NodeText literal(std::nullopt, u"literal", NormalId::make(u"as"), TokenReader::readWordASTNode);
+        literal.isMustAfterSpace = true;
+        auto ids = std::make_shared<std::pmr::vector<std::shared_ptr<NormalId>>>();
+        ids->push_back(NormalId::make(u"if"));
+        ids->front()->buildHash();
+        Node::NodeNormalId condition(std::nullopt, u"condition", ids, false, false, TokenReader::readWordASTNode);
+        condition.isMustAfterSpace = true;
+        Node::NodeNormalId unspaced(std::nullopt, u"unspaced", ids, false, false, TokenReader::readWordASTNode);
+        Node::NodeText symbol(std::nullopt, u"symbol", NormalId::make(u"@"),
+                              [](const Node::NodeWithType &node, TokenReader &reader) {
+                                  return reader.readSymbolASTNode(node);
+                              });
+        Node::NodeWrapped literalWrapper(literal), conditionWrapper(condition), unspacedWrapper(unspaced), symbolWrapper(symbol);
+        Node::NodeAnd first({literalWrapper}), second({conditionWrapper}), third({unspacedWrapper}), fourth({symbolWrapper});
+        Node::NodeOr alternatives({first, second, third, fourth}, false);
+        alternatives.wordAlternatives = true;
+
+        const auto ast = Parser::parse(u" @s", alternatives);
+        ASSERT_FALSE(ast.isError());
+        ASSERT_EQ(ast.childNodes.size(), 4u);
+        EXPECT_EQ(ast.whichBest, 3u);
+        EXPECT_EQ(ast.tokens.string(), u" @");
+        for (size_t i = 0; i < 2; ++i) {
+            const auto &rejected = ast.childNodes[i];
+            EXPECT_EQ(rejected.tokens.string(), u" @s");
+            ASSERT_EQ(rejected.childNodes.size(), 1u);
+            const auto &wrapped = rejected.childNodes.front();
+            EXPECT_EQ(wrapped.tokens.string(), u"@s");
+            ASSERT_EQ(wrapped.childNodes.size(), 1u);
+            ASSERT_EQ(wrapped.errorReasons.size(), 1u);
+            EXPECT_EQ(wrapped.errorReasons.front()->getCode(), ErrorReasonCode::UnknownMeaning);
+            EXPECT_EQ(wrapped.errorReasons.front()->level, i == 0 ? ErrorReasonLevel::CONTENT_ERROR : ErrorReasonLevel::INCOMPLETE);
+            EXPECT_EQ(wrapped.errorReasons.front()->start, 1u);
+            EXPECT_EQ(wrapped.errorReasons.front()->end, 3u);
+        }
+        const auto &empty = ast.childNodes[2];
+        EXPECT_TRUE(empty.tokens.isEmpty());
+        ASSERT_EQ(empty.errorReasons.size(), 1u);
+        EXPECT_EQ(empty.errorReasons.front()->getCode(), ErrorReasonCode::Incomplete);
+        EXPECT_EQ(empty.errorReasons.front()->start, 0u);
+        EXPECT_EQ(empty.errorReasons.front()->end, 0u);
+    }
+
     TEST(ParserTest, DeepJsonCanReenterWithoutWrappedNodes) {
         constexpr size_t depth = 1024;
         const std::u16string input = std::u16string(depth, u'[') + u"0" + std::u16string(depth, u']');

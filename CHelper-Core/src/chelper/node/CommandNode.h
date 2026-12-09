@@ -194,6 +194,8 @@ namespace CHelper {
             std::pmr::vector<std::pmr::string> childNodeIds{CPackMemoryRouter::getAllocationResource()};
             bool isAttachToEnd = false, isUseFirst = false;
             bool noSuggestion = false;
+            // 资源包生成的重复选项可共用一次首词读取。
+            bool wordAlternatives = false;
             const char16_t *defaultErrorReason = nullptr;
             ASTNodeId::ASTNodeId nodeId = ASTNodeId::NONE;
 

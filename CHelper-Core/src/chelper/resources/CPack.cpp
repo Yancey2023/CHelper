@@ -194,6 +194,8 @@ namespace CHelper {
             auto unBreakNode = new Node::NodeOr(std::move(content), false);
             auto breakNode = new Node::NodeAnd(std::move(breakChildNodes));
             auto orNode = new Node::NodeOr({*unBreakNode, *breakNode}, false);
+            unBreakNode->wordAlternatives = true;
+            orNode->wordAlternatives = true;
             repeatNodes.emplace(item.id, std::make_pair<const Node::RepeatData *, Node::NodeWithType>(&item, *orNode));
             cacheNodes.nodes.emplace_back(*unBreakNode);
             cacheNodes.nodes.emplace_back(*breakNode);

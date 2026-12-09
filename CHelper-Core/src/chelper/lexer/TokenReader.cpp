@@ -145,17 +145,32 @@ namespace CHelper {
         return CHelper::readSimpleASTNode(*this, node, TokenType::SYMBOL, ErrorReasonExpectedType::Symbol, astNodeId);
     }
 
+    size_t TokenReader::wordEnd(size_t start) const noexcept {
+        const auto &tokens = lexerResult->allTokens;
+        while (start < tokens.size()) {
+            const auto type = tokens[start].type;
+            if (type == TokenType::SPACE || type == TokenType::LF) break;
+            ++start;
+        }
+        return start;
+    }
+
     ASTNode TokenReader::readUntilSpace(Node::NodeWithType node,
                                         const ASTNodeId::ASTNodeId &astNodeId) {
-        push();
-        while (ready()) {
-            TokenType::TokenType tokenType = peek()->type;
-            if (tokenType == TokenType::SPACE || tokenType == TokenType::LF) [[unlikely]] {
-                break;
-            }
-            skip();
-        }
-        return ASTNode::simpleNode(node, collect(), nullptr, astNodeId);
+        const auto start = index;
+        index = wordEnd(start);
+        return ASTNode::simpleNode(node, {lexerResult, start, index}, nullptr, astNodeId);
+    }
+
+    TokensView TokenReader::peekWord() const {
+        const auto &tokens = lexerResult->allTokens;
+        auto start = index;
+        while (start < tokens.size() && tokens[start].type == TokenType::SPACE) ++start;
+        return {lexerResult, start, wordEnd(start)};
+    }
+
+    ASTNode TokenReader::readWordASTNode(const Node::NodeWithType &node, TokenReader &reader) {
+        return reader.readUntilSpace(node);
     }
 
     ASTNode TokenReader::readStringOrNumberASTNode(Node::NodeWithType node,
