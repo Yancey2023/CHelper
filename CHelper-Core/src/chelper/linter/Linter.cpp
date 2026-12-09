@@ -23,13 +23,13 @@
 #include <chelper/parser/ErrorReasonFactory.h>
 #include <chelper/util/IdMatchCache.h>
 #include <chelper/util/JsonUtil.h>
-#include <chelper/util/StackTask.h>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <memory>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utf8.h>
 #include <utility>
 #include <vector>
@@ -38,42 +38,24 @@
 namespace CHelper::Linter {
 
     struct QueryState : IdMatchCache {
-        struct StringMapping {
+        struct InnerString {
+            ASTTraversal outerTraversal;
             JsonUtil::DecodedStringView decoded;
             size_t offset;
-            const StringMapping *parent;
         };
-        const StringMapping *mapping = nullptr;
+        std::vector<InnerString> innerStrings;
 
         void add(std::vector<std::shared_ptr<const ErrorReason>> &output, std::shared_ptr<ErrorReason> reason) const {
-            for (auto currentMapping = mapping; currentMapping != nullptr; currentMapping = currentMapping->parent) {
-                reason->start = currentMapping->decoded.convert(reason->start) + currentMapping->offset;
-                reason->end = currentMapping->decoded.convert(reason->end) + currentMapping->offset;
+            for (auto it = innerStrings.rbegin(); it != innerStrings.rend(); ++it) {
+                reason->start = it->decoded.convert(reason->start) + it->offset;
+                reason->end = it->decoded.convert(reason->end) + it->offset;
             }
             output.push_back(std::move(reason));
         }
     };
 
-    StackTask<std::monostate> lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state);
-
     template<class NodeType>
     struct Linter {};
-
-    template<>
-    struct Linter<Node::NodeJsonString> {
-        static StackTask<bool> lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
-            if (astNode.id != ASTNodeId::NODE_STRING_INNER) return true;
-            return lintInner(astNode, errorReasons, state);
-        }
-
-        static StackTask<bool> lintInner(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
-            const QueryState::StringMapping mapping{JsonUtil::DecodedStringView(astNode.tokens.string()), astNode.tokens.startIndex, state.mapping};
-            state.mapping = &mapping;
-            co_await CHelper::Linter::lint(astNode.childNodes[0], errorReasons, state);
-            state.mapping = mapping.parent;
-            co_return true;
-        }
-    };
 
     template<>
     struct Linter<Node::NodeCommandName> {
@@ -209,22 +191,36 @@ namespace CHelper::Linter {
         }
     };
 
-    StackTask<std::monostate> lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
+    void lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
         ASTTraversal traversal(astNode);
-        while (const auto *node = traversal.next()) {
-            const auto &current = *node;
-            const bool isDirty = co_await Node::dispatchNodeType(current.node.nodeTypeId, [&]<class NodeType>() -> StackTask<bool> {
-                if constexpr (requires { Linter<NodeType>::lint(current, errorReasons, state); }) {
-                    // 容器、分支和符号等节点没有语义检查。
-                    if (!current.isAllSpaceError()) return Linter<NodeType>::lint(current, errorReasons, state);
-                }
-                return false;
-            });
-            if (isDirty) continue;
-            if (current.mode == ASTNodeMode::AND) traversal.visit(current.childNodes);
-            if (current.mode == ASTNodeMode::OR) traversal.visit(current.getBestNode());
+        for (;;) {
+            while (const auto *node = traversal.next()) {
+                const auto &current = *node;
+                const bool isDirty = Node::dispatchNodeType(current.node.nodeTypeId, [&]<class NodeType>() {
+                    if constexpr (std::is_same_v<NodeType, Node::NodeJsonString>) {
+                        if (current.isAllSpaceError()) return false;
+                        if (current.id == ASTNodeId::NODE_STRING_INNER) {
+                            state.innerStrings.emplace_back(std::move(traversal),
+                                                            JsonUtil::DecodedStringView(current.tokens.string()),
+                                                            current.tokens.startIndex);
+                            traversal = ASTTraversal(current.childNodes[0]);
+                        }
+                        return true;
+                    } else if constexpr (requires { Linter<NodeType>::lint(current, errorReasons, state); }) {
+                        return !current.isAllSpaceError() && Linter<NodeType>::lint(current, errorReasons, state);
+                    } else {
+                        // 容器、分支和符号等节点没有语义检查。
+                        return false;
+                    }
+                });
+                if (isDirty) continue;
+                if (current.mode == ASTNodeMode::AND) traversal.visit(current.childNodes);
+                if (current.mode == ASTNodeMode::OR) traversal.visit(current.getBestNode());
+            }
+            if (state.innerStrings.empty()) return;
+            traversal = std::move(state.innerStrings.back().outerTraversal);
+            state.innerStrings.pop_back();
         }
-        co_return {};
     }
 
     std::vector<std::shared_ptr<const ErrorReason>> sortByLevel(std::vector<std::shared_ptr<const ErrorReason>> &&input) {
@@ -256,7 +252,7 @@ namespace CHelper::Linter {
         ErrorReasonMemoryScope errorMemory;
         QueryState state;
         std::vector<std::shared_ptr<const ErrorReason>> result;
-        lint(astNode, result, state).run();
+        lint(astNode, result, state);
         return sortByLevel(std::move(result));
     }
 
@@ -266,7 +262,7 @@ namespace CHelper::Linter {
         std::vector<std::shared_ptr<const ErrorReason>> result;
         result.reserve(astNode.errorReasons.size());
         result.insert(result.end(), astNode.errorReasons.begin(), astNode.errorReasons.end());
-        lint(astNode, result, state).run();
+        lint(astNode, result, state);
         return sortByLevel(std::move(result));
     }
 

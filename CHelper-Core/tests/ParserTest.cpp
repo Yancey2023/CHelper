@@ -17,6 +17,7 @@
  */
 
 #include "CpackTestHelper.h"
+#include <chelper/auto_suggestion/AutoSuggestion.h>
 #include <chelper/linter/Linter.h>
 #include <chelper/node/CommandNode.h>
 #include <chelper/parser/ASTNode.h>
@@ -24,11 +25,13 @@
 #include <chelper/parser/Parser.h>
 #include <chelper/resources/id/NormalId.h>
 #include <chelper/serialization/Serialization.h>
+#include <chelper/syntax_highlight/SyntaxHighlight.h>
 #include <cstddef>
 #include <filesystem>
 #include <gtest/gtest.h>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <utf8.h>
 #include <utility>
@@ -68,6 +71,56 @@ namespace CHelper::Test {
             EXPECT_EQ(errors[i]->getMessage(), ErrorReasons::unknownId(ErrorReasonLevel::ID_ERROR, {0, 0}, i == 2 ? u"other" : u"missing")->getMessage());
             for (size_t j = i + 1; j < errors.size(); ++j) EXPECT_NE(errors[i].get(), errors[j].get());
         }
+    }
+
+    TEST(ParserTest, NestedEscapedStringsMapQueriesBackToTheOriginalText) {
+        Node::NodeJsonString outer;
+        auto *inner = new Node::NodeJsonString;
+        outer.data.emplace().nodes.push_back(*inner);
+        outer.nodeData = Node::NodeOr({*inner}, false);
+        auto *word = new Node::NodeNormalId(std::nullopt, std::nullopt, "test", true);
+        word->customContents = std::make_shared<std::pmr::vector<std::shared_ptr<NormalId>>>();
+        word->customContents->push_back(NormalId::make(u"apple"));
+        word->customContents->push_back(NormalId::make(u"apricot"));
+        inner->data.emplace().nodes.push_back(*word);
+        inner->nodeData = Node::NodeOr({*word}, false);
+        Node::NodeSingleSymbol left(u'[', u"left"), comma(u',', u"comma"), right(u']', u"right");
+        Node::NodeList list(left, outer, comma, right);
+        const std::u16string_view input = uR"(["\"\\u0061p\"","\"other\""])";
+        const auto ast = Parser::parse(input, list);
+        ASSERT_FALSE(ast.isError());
+        const std::u16string_view encodedWord = uR"(\\u0061p)";
+        const size_t start = input.find(encodedWord);
+        ASSERT_NE(start, std::u16string_view::npos);
+        const size_t end = start + encodedWord.size();
+        const size_t sibling = input.find(u"other");
+        ASSERT_NE(sibling, std::u16string_view::npos);
+
+        const auto suggestions = AutoSuggestion::getSuggestions(ast, end).idSuggestions;
+        ASSERT_EQ(suggestions.size(), 2u);
+        EXPECT_EQ(suggestions[0].content->name, u"apple");
+        EXPECT_EQ(suggestions[1].content->name, u"apricot");
+        for (const auto &suggestion: suggestions) {
+            EXPECT_EQ(suggestion.start, start);
+            EXPECT_EQ(suggestion.end, end);
+        }
+
+        const auto errors = Linter::getErrorReasons(ast);
+        ASSERT_EQ(errors.size(), 2u);
+        EXPECT_EQ(errors[0]->getCode(), ErrorReasonCode::UnknownId);
+        EXPECT_EQ(errors[0]->start, start);
+        EXPECT_EQ(errors[0]->end, end);
+        EXPECT_EQ(errors[1]->getCode(), ErrorReasonCode::UnknownId);
+        EXPECT_EQ(errors[1]->start, sibling);
+        EXPECT_EQ(errors[1]->end, sibling + 5);
+
+        const auto syntax = SyntaxHighlight::getSyntaxResult(ast);
+        using namespace SyntaxHighlight::SyntaxTokenType;
+        for (size_t i = start; i < end; ++i) EXPECT_EQ(syntax.tokenTypes[i], ID);
+        for (size_t i = sibling; i < sibling + 5; ++i) EXPECT_EQ(syntax.tokenTypes[i], ID);
+        EXPECT_EQ(syntax.tokenTypes[start - 1], STRING);
+        EXPECT_EQ(syntax.tokenTypes[end], STRING);
+        EXPECT_EQ(syntax.tokenTypes.back(), BRACKET1);
     }
 
     TEST(ParserTest, InnerStringsAreParsedSeparatelyForDifferentGrammars) {
@@ -115,6 +168,32 @@ namespace CHelper::Test {
                              });
         EXPECT_FALSE(Parser::parse(u"outer", outer).isError());
         EXPECT_FALSE(Parser::parse(u"outer", outer).isError());
+    }
+
+    TEST(ParserTest, NestedDecodedInputsRestoreScopesAfterAnException) {
+        bool fail = true;
+        Node::NodeJsonString outer;
+        auto *inner = new Node::NodeJsonString;
+        outer.data.emplace().nodes.push_back(*inner);
+        outer.nodeData = Node::NodeOr({*inner}, false);
+        auto *word = new Node::NodeText(std::nullopt, u"word", NormalId::make(u"good"),
+                                        [&](const Node::NodeWithType &node, TokenReader &reader) {
+                                            if (fail) throw std::runtime_error("inner callback");
+                                            return reader.readStringASTNode(node);
+                                        });
+        inner->data.emplace().nodes.push_back(*word);
+        inner->nodeData = Node::NodeOr({*word}, false);
+
+        EXPECT_THROW((void) Parser::parse(uR"("\"good\"")", outer), std::runtime_error);
+        fail = false;
+        EXPECT_FALSE(Parser::parse(uR"("\"good\"")", outer).isError());
+
+        const std::u16string_view command = uR"("\"bad\"")";
+        const auto result = Parser::parse(command, outer);
+        ASSERT_EQ(result.errorReasons.size(), 1u);
+        EXPECT_EQ(result.errorReasons.front()->getCode(), ErrorReasonCode::UnknownMeaning);
+        EXPECT_EQ(result.errorReasons.front()->start, command.find(u"bad"));
+        EXPECT_EQ(result.errorReasons.front()->end, command.find(u"bad") + 3);
     }
 
     TEST(ParserTest, EntryStopsAtTheFirstErrorAndPreservesEachChildSpan) {

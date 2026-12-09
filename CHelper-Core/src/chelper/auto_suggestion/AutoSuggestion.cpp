@@ -23,11 +23,12 @@
 #include <chelper/util/CPackMemory.h>
 #include <chelper/util/JsonUtil.h>
 #include <chelper/util/KMPMatcher.h>
-#include <chelper/util/StackTask.h>
 #include <cstddef>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -468,41 +469,6 @@ namespace CHelper::AutoSuggestion {
         }
     };
 
-    StackTask<Suggestions> suggestionsFor(const ASTNode &astNode, size_t index);
-
-    template<>
-    struct AutoSuggestion<Node::NodeJsonString> {
-        static StackTask<bool> collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
-            if (astNode.tokens.isEmpty()) [[unlikely]] {
-                suggestions.addSymbolSuggestion({index, index, false, doubleQuoteMask});
-                co_return true;
-            }
-            auto convertResult = JsonUtil::DecodedStringView(astNode.tokens.string());
-            auto convertResult1 = JsonUtil::DecodedStringView(astNode.tokens.string().substr(0, index - astNode.tokens.startIndex));
-            if (convertResult1.errorReason == nullptr && astNode.id == ASTNodeId::NODE_STRING_INNER) [[unlikely]] {
-                Suggestions childSuggestions = co_await suggestionsFor(astNode.childNodes[0], convertResult1.string().size());
-                suggestions.combine(childSuggestions, [&convertResult, &astNode](Suggestion &suggestion) {
-                    std::u16string convertStr = JsonUtil::string2jsonString(suggestion.content->name);
-                    suggestion.start = convertResult.convert(suggestion.start) + astNode.tokens.startIndex;
-                    suggestion.end = convertResult.convert(suggestion.end) + astNode.tokens.startIndex;
-                    if (convertStr.size() != astNode.tokens.string().size()) [[unlikely]] {
-                        auto content = NormalId::make(convertStr, suggestion.content->description);
-                        content->preview = suggestion.content->preview;
-                        suggestion.content = std::move(content);
-                    }
-                    return true;
-                });
-                if (astNode.hasChildNode() && !astNode.childNodes[0].isError() &&
-                    convertResult.errorReason == nullptr && !convertResult.isComplete) [[likely]] {
-                    suggestions.addSymbolSuggestion({index, index, false, doubleQuoteMask});
-                }
-            } else if (convertResult.errorReason == nullptr && !convertResult.isComplete) [[likely]] {
-                suggestions.addSymbolSuggestion({index, index, false, doubleQuoteMask});
-            }
-            co_return true;
-        }
-    };
-
     template<>
     struct AutoSuggestion<Node::NodeOr> {
         static bool collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
@@ -522,26 +488,6 @@ namespace CHelper::AutoSuggestion {
         }
     };
 
-    template<>
-    struct AutoSuggestion<Node::NodeOptional> {
-        static StackTask<bool> collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
-            if (astNode.mode != ASTNodeMode::OR || astNode.tokens.startIndex != index) return false;
-            return collectOptionalSuggestions(astNode.childNodes[1], index, suggestions);
-        }
-
-        static StackTask<bool> collectOptionalSuggestions(const ASTNode &child, size_t index, Suggestions &suggestions) {
-            const size_t suggestionIndex = child.tokens.startIndex;
-            Suggestions childSuggestions = co_await suggestionsFor(child, suggestionIndex);
-            suggestions.combine(childSuggestions, [suggestionIndex, index](Suggestion &suggestion) {
-                if (suggestion.start != suggestionIndex || suggestion.end != suggestionIndex) return false;
-                suggestion.start = index;
-                suggestion.end = index;
-                return true;
-            });
-            co_return false;
-        }
-    };
-
     bool canAddSpace(const ASTNode &astNode, size_t index) {
         ASTTraversal traversal(astNode);
         while (const auto *current = traversal.next()) {
@@ -558,30 +504,143 @@ namespace CHelper::AutoSuggestion {
         return false;
     }
 
-    StackTask<Suggestions> suggestionsFor(const ASTNode &astNode, size_t index) {
-        Suggestions suggestions;
-        if (canAddSpace(astNode, index)) [[unlikely]] {
-            const auto length = astNode.tokens.string().size();
-            suggestions.addSpaceSuggestion({length, length, false, spaceId});
-        }
-        ASTTraversal traversal(astNode);
-        while (const auto *current = traversal.next()) {
-            if (index < current->tokens.startIndex || index > current->tokens.endIndex) continue;
-            if (!current->isAllSpaceError()) {
-                const bool isDirty = co_await Node::dispatchNodeType(current->node.nodeTypeId, [&]<class NodeType>() -> StackTask<bool> {
-                    return AutoSuggestion<NodeType>::collectSuggestions(*current, index, suggestions);
-                });
-                if (isDirty) continue;
+    namespace {
+
+        struct SuggestionQuery {
+            ASTTraversal traversal;
+            size_t index;
+            Suggestions suggestions;
+
+            SuggestionQuery(const ASTNode &root, size_t index) : traversal(root), index(index) {
+                suggestSpace(root);
             }
-            if (current->mode != ASTNodeMode::NONE) traversal.visit(current->childNodes);
+
+            // 调用前已把父查询移入续帧。
+            void enter(const ASTNode &root, size_t cursor) {
+                traversal = ASTTraversal(root);
+                index = cursor;
+                suggestions = Suggestions();
+                suggestSpace(root);
+            }
+
+        private:
+            void suggestSpace(const ASTNode &root) {
+                if (canAddSpace(root, index)) [[unlikely]] {
+                    const auto length = root.tokens.string().size();
+                    suggestions.addSpaceSuggestion({length, length, false, spaceId});
+                }
+            }
+        };
+
+        struct InnerSuggestion {
+            SuggestionQuery parent;
+            const ASTNode *wrapper;
+            std::optional<JsonUtil::DecodedStringView> decoded;
+        };
+
+        void enterJsonSuggestions(const ASTNode &node, SuggestionQuery &query, std::vector<InnerSuggestion> &pending) {
+            const size_t index = query.index;
+            if (node.tokens.isEmpty()) [[unlikely]] {
+                query.suggestions.addSymbolSuggestion({index, index, false, doubleQuoteMask});
+                return;
+            }
+            const auto text = node.tokens.string();
+            auto decoded = JsonUtil::DecodedStringView(text);
+            if (node.id == ASTNodeId::NODE_STRING_INNER) [[unlikely]] {
+                const auto prefix = JsonUtil::DecodedStringView(text.substr(0, index - node.tokens.startIndex));
+                if (prefix.errorReason == nullptr) {
+                    pending.emplace_back(std::move(query), &node, std::move(decoded));
+                    query.enter(node.childNodes[0], prefix.string().size());
+                    return;
+                }
+            }
+            if (decoded.errorReason == nullptr && !decoded.isComplete) [[likely]] {
+                query.suggestions.addSymbolSuggestion({index, index, false, doubleQuoteMask});
+            }
         }
-        co_return suggestions;
-    }
+
+        void mergeJsonSuggestions(InnerSuggestion &scope, Suggestions &child) {
+            const auto &node = *scope.wrapper;
+            const auto &decoded = *scope.decoded;
+            auto &parent = scope.parent;
+            parent.suggestions.combine(child, [&](Suggestion &suggestion) {
+                auto escaped = JsonUtil::string2jsonString(suggestion.content->name);
+                suggestion.start = decoded.convert(suggestion.start) + node.tokens.startIndex;
+                suggestion.end = decoded.convert(suggestion.end) + node.tokens.startIndex;
+                if (escaped.size() != node.tokens.string().size()) [[unlikely]] {
+                    auto content = NormalId::make(escaped, suggestion.content->description);
+                    content->preview = suggestion.content->preview;
+                    suggestion.content = std::move(content);
+                }
+                return true;
+            });
+            if (node.hasChildNode() && !node.childNodes[0].isError() &&
+                decoded.errorReason == nullptr && !decoded.isComplete) [[likely]] {
+                parent.suggestions.addSymbolSuggestion({parent.index, parent.index, false, doubleQuoteMask});
+            }
+        }
+
+        void mergeOptionalSuggestions(InnerSuggestion &scope, Suggestions &child) {
+            const size_t index = scope.parent.index;
+            const size_t childIndex = scope.wrapper->childNodes[1].tokens.startIndex;
+            scope.parent.suggestions.combine(child, [index, childIndex](Suggestion &suggestion) {
+                if (suggestion.start != childIndex || suggestion.end != childIndex) return false;
+                suggestion.start = index;
+                suggestion.end = index;
+                return true;
+            });
+        }
+
+        bool enterOptionalSuggestions(const ASTNode &node, SuggestionQuery &query, std::vector<InnerSuggestion> &pending) {
+            if (node.mode != ASTNodeMode::OR || node.tokens.startIndex != query.index) return false;
+            // 先合并偏移后的补全，再按原顺序访问 OPTIONAL 的分支。
+            query.traversal.visit(node.childNodes);
+            pending.emplace_back(std::move(query), &node, std::nullopt);
+            const auto &child = node.childNodes[1];
+            query.enter(child, child.tokens.startIndex);
+            return true;
+        }
+
+        Suggestions suggestionsFor(const ASTNode &astNode, size_t index) {
+            SuggestionQuery query(astNode, index);
+            std::vector<InnerSuggestion> pending;
+            for (;;) {
+                while (const auto *current = query.traversal.next()) {
+                    if (query.index < current->tokens.startIndex || query.index > current->tokens.endIndex) continue;
+                    if (!current->isAllSpaceError()) {
+                        const bool isDirty = Node::dispatchNodeType(current->node.nodeTypeId, [&]<class NodeType>() {
+                            if constexpr (std::is_same_v<NodeType, Node::NodeJsonString>) {
+                                enterJsonSuggestions(*current, query, pending);
+                                return true;
+                            } else if constexpr (std::is_same_v<NodeType, Node::NodeOptional>) {
+                                return enterOptionalSuggestions(*current, query, pending);
+                            } else {
+                                return AutoSuggestion<NodeType>::collectSuggestions(*current, query.index, query.suggestions);
+                            }
+                        });
+                        if (isDirty) continue;
+                    }
+                    if (current->mode != ASTNodeMode::NONE) query.traversal.visit(current->childNodes);
+                }
+                if (pending.empty()) return std::move(query.suggestions);
+
+                auto &scope = pending.back();
+                if (scope.decoded.has_value()) {
+                    mergeJsonSuggestions(scope, query.suggestions);
+                } else {
+                    mergeOptionalSuggestions(scope, query.suggestions);
+                }
+                query = std::move(scope.parent);
+                pending.pop_back();
+            }
+        }
+
+    }// namespace
 
     Suggestions getSuggestions(const ASTNode &astNode, size_t index) {
         // 查询可能发生在另一次解析或加载的内存作用域内，新补全文本可以离开该作用域。
         const DefaultCPackMemoryScope memoryScope;
-        return suggestionsFor(astNode, index).run();
+        return suggestionsFor(astNode, index);
     }
 
 }// namespace CHelper::AutoSuggestion
