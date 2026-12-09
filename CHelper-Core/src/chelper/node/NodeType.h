@@ -31,8 +31,10 @@
 // 分发层必须完全内联，避免多层实际调用带来的开销和寄存器隔离。
 #if defined(_MSC_VER) && !defined(__clang__)
 #define CHELPER_FORCEINLINE __forceinline
+#define CHELPER_NOINLINE __declspec(noinline)
 #else
 #define CHELPER_FORCEINLINE inline __attribute__((always_inline))
+#define CHELPER_NOINLINE __attribute__((noinline))
 #endif
 
 namespace CHelper {
@@ -415,6 +417,11 @@ namespace CHelper {
             }
 
 #undef CHELPER_NODE_DISPATCH_CASE
+
+            template<class NodeType, class F>
+            CHELPER_NOINLINE decltype(auto) invokeNodeHandler(F &&handler) {
+                return std::forward<F>(handler).template operator()<NodeType>();
+            }
         }// namespace detail
 
         template<class F>
@@ -425,6 +432,14 @@ namespace CHelper {
         template<class F, class G>
         CHELPER_FORCEINLINE decltype(auto) dispatchNodeType(NodeTypeId::NodeTypeId id, F &&onMatch, G &&onMiss) {
             return detail::dispatchNodeType(id, std::forward<F>(onMatch), std::forward<G>(onMiss));
+        }
+
+        // 递归遍历共用同一处分发。保留各类型处理器的栈帧，避免每层递归都预留所有分支的临时空间。
+        template<class F>
+        CHELPER_FORCEINLINE decltype(auto) dispatchRecursiveNodeType(NodeTypeId::NodeTypeId id, F &&onMatch) {
+            return dispatchNodeType(id, [&]<class NodeType>() -> decltype(auto) {
+                return detail::invokeNodeHandler<NodeType>(std::forward<F>(onMatch));
+            });
         }
 
         //编译期遍历全部节点类型：对每个类型 T 调用一次 f.template operator()<T>()
@@ -442,3 +457,4 @@ namespace CHelper {
 }// namespace CHelper
 
 #undef CHELPER_FORCEINLINE
+#undef CHELPER_NOINLINE

@@ -1113,7 +1113,7 @@ namespace CHelper::Parser {
             throw std::runtime_error("node data is null");
         }
 #endif
-        return Node::dispatchNodeType(node.nodeTypeId, [&]<class NodeType>() {
+        return Node::dispatchRecursiveNodeType(node.nodeTypeId, [&]<class NodeType>() {
             return Parser<NodeType>::getASTNode(*reinterpret_cast<const NodeType *>(node.data), tokenReader);
         });
     }

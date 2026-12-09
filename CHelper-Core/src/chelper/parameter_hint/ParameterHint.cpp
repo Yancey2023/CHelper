@@ -95,7 +95,7 @@ namespace CHelper::ParameterHint {
             return std::nullopt;
         }
         if (!astNode.isAllSpaceError()) [[unlikely]] {
-            std::optional<std::u16string> parameterHint = Node::dispatchNodeType(astNode.node.nodeTypeId, [&]<class NodeType>() {
+            std::optional<std::u16string> parameterHint = Node::dispatchRecursiveNodeType(astNode.node.nodeTypeId, [&]<class NodeType>() {
                 return ParameterHint<NodeType>::getHint(astNode);
             });
             if (parameterHint.has_value()) {

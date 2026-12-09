@@ -61,7 +61,14 @@ export async function getCore(branch: Branch, signal?: AbortSignal): Promise<CHe
     }),
   ])
   if (signal?.aborted) throw signal.reason ?? new DOMException('已取消资源包加载', 'AbortError')
-  return new Core(cpack)
+  try {
+    return new Core(cpack)
+  } catch (error) {
+    if (cpackCache[branch] === cpack) delete cpackCache[branch]
+    const version = bundledPacks.get(branch)!.version
+    const detail = error instanceof Error ? error.message : String(error)
+    throw new Error(`资源包初始化失败（${branchLabels[branch]} ${version}）\n${detail}`)
+  }
 }
 
 async function loadCPack(branch: Branch, signal?: AbortSignal): Promise<Uint8Array> {

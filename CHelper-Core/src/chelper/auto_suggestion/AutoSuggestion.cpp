@@ -544,7 +544,7 @@ namespace CHelper::AutoSuggestion {
             return;
         }
         if (!astNode.isAllSpaceError()) [[unlikely]] {
-            bool isDirty = Node::dispatchNodeType(astNode.node.nodeTypeId, [&]<class NodeType>() {
+            bool isDirty = Node::dispatchRecursiveNodeType(astNode.node.nodeTypeId, [&]<class NodeType>() {
                 return AutoSuggestion<NodeType>::collectSuggestions(astNode, index, suggestions);
             });
             if (isDirty) [[unlikely]] {

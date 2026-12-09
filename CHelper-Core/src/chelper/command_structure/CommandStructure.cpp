@@ -387,7 +387,7 @@ namespace CHelper::CommandStructure {
 
     template<class Builder>
     bool collectNodeStructure(const ASTNode *astNode, const Node::NodeWithType &node, Builder &structure, bool isMustHave) {
-        return Node::dispatchNodeType(node.nodeTypeId, [&]<class NodeType>() {
+        return Node::dispatchRecursiveNodeType(node.nodeTypeId, [&]<class NodeType>() {
             return CommandStructure<NodeType>::collectStructure(astNode,
                                                                 *reinterpret_cast<NodeType *>(node.data),
                                                                 structure, isMustHave);

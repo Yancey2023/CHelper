@@ -208,7 +208,7 @@ namespace CHelper::Linter {
         const ASTNode *next = &astNode;
         while (true) {
             const auto &current = *next;
-            bool isDirty = Node::dispatchNodeType(current.node.nodeTypeId, [&]<class NodeType>() {
+            bool isDirty = Node::dispatchRecursiveNodeType(current.node.nodeTypeId, [&]<class NodeType>() {
                 if constexpr (requires { Linter<NodeType>::lint(current, errorReasons, state); }) {
                     // 容器、分支和符号等节点没有语义检查，不读取其结构诊断列表。
                     return !current.isAllSpaceError() && Linter<NodeType>::lint(current, errorReasons, state);

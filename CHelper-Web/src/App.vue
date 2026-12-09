@@ -28,12 +28,18 @@ const branchOptions = ALL_BRANCH.map((value, index) => ({
   value,
   label: ALL_BRANCH_CHINESE[index],
 }))
+const failureTitles = {
+  load: 'CHelper 内核加载失败',
+  analyze: '命令分析失败',
+  suggestions: '读取补全建议失败',
+  apply: '应用补全失败',
+}
 const { store: theme, state: effectiveTheme } = useColorMode({
   storageKey: 'chelper-web-theme',
 })
 const {
   activeBranch,
-  loadError,
+  failure,
   structure,
   paramHint,
   errorReason,
@@ -96,12 +102,13 @@ async function copy(): Promise<void> {
           >
             {{ errorReason }}
           </Alert>
-          <Alert v-if="loadError" variant="destructive" class="p-(--card-padding) ring-inset">
+          <Alert v-if="failure" variant="destructive" class="p-(--card-padding) ring-inset">
             <CircleAlert aria-hidden="true" />
-            <AlertTitle>CHelper 内核加载失败</AlertTitle>
+            <AlertTitle>{{ failureTitles[failure.operation] }}</AlertTitle>
             <AlertDescription class="wrap-anywhere">
-              <p>{{ loadError }}</p>
-              <p>请检查网络后重试，或在底栏切换分支。</p>
+              <p class="whitespace-pre-wrap">{{ failure.message }}</p>
+              <p v-if="failure.operation === 'load'">可以重试，或在底栏切换资源分支。</p>
+              <p v-else>重试会重新加载内核，并保留当前命令。</p>
               <Button
                 type="button"
                 size="sm"

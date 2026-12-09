@@ -565,7 +565,7 @@ namespace CHelper::Node {
     };
 
     void initNode(Node::NodeWithType node, const CPack &cpack) {
-        Node::dispatchNodeType(node.nodeTypeId, [&]<class NodeType>() {
+        Node::dispatchRecursiveNodeType(node.nodeTypeId, [&]<class NodeType>() {
             auto *typedNode = reinterpret_cast<NodeType *>(node.data);
             applyTypeDefault(*typedNode);
             NodeInitialization<NodeType>::init(*typedNode, cpack);

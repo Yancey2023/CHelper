@@ -9,6 +9,12 @@ import type { EditorCompletion, EditorValue } from '@/types'
 
 type Analysis = NonNullable<CommandAnalysisCalls['analyze']['result']>
 
+interface CommandFailure {
+  operation: keyof CommandAnalysisCalls
+  branch: Branch
+  message: string
+}
+
 interface SuggestionList {
   revision: number
   indices: number[]
@@ -18,7 +24,7 @@ interface SuggestionList {
 
 export function useCommandAnalysis() {
   const activeBranch = ref<Branch>()
-  const loadError = ref('')
+  const failure = shallowRef<CommandFailure>()
   const structure = ref('CHelper正在加载中，请稍候')
   const paramHint = ref('作者：Yancey')
   const errorReason = ref('')
@@ -32,17 +38,23 @@ export function useCommandAnalysis() {
   let session: number | undefined
   let loadRequest = 0
   let requestedBranch = DEFAULT_BRANCH
-  let failedBranch: Branch | undefined
   let documentVersion = 0
   let analyzedDocument: number | undefined
   let revision = 0
   let analyzing = false
   let disposed = false
 
-  function showFailure(branch: Branch, error: unknown): void {
-    if (session === undefined) structure.value = 'CHelper加载失败'
-    failedBranch = branch
-    loadError.value = error instanceof Error ? error.message : String(error)
+  function showFailure(
+    operation: CommandFailure['operation'],
+    branch: Branch,
+    error: unknown,
+  ): void {
+    if (operation === 'load' && session === undefined) structure.value = 'CHelper加载失败'
+    failure.value = {
+      operation,
+      branch,
+      message: error instanceof Error ? error.message : String(error),
+    }
   }
 
   function closeClient(): void {
@@ -85,7 +97,7 @@ export function useCommandAnalysis() {
   async function loadBranch(branch: Branch): Promise<void> {
     const request = ++loadRequest
     requestedBranch = branch
-    loadError.value = ''
+    failure.value = undefined
     if (session === undefined) structure.value = 'CHelper正在加载中，请稍候'
     try {
       const current = await getClient()
@@ -95,11 +107,11 @@ export function useCommandAnalysis() {
       session = next
       activeBranch.value = branch
       analyzedDocument = undefined
-      failedBranch = undefined
+      failure.value = undefined
       if (!editorValue.value.text) showWelcome()
       invalidateQuery()
     } catch (error) {
-      if (!disposed && request === loadRequest) showFailure(branch, error)
+      if (!disposed && request === loadRequest) showFailure('load', branch, error)
     }
   }
 
@@ -128,7 +140,7 @@ export function useCommandAnalysis() {
       } catch (error) {
         if (!isCurrent()) return
         suggestions.value = undefined
-        showFailure(activeBranch.value ?? requestedBranch, error)
+        showFailure('suggestions', activeBranch.value ?? requestedBranch, error)
       }
     }
 
@@ -152,6 +164,7 @@ export function useCommandAnalysis() {
 
   function invalidateQuery(): void {
     revision++
+    if (failure.value && failure.value.operation !== 'load') failure.value = undefined
     suggestions.value = undefined
     void analyzeLatest()
   }
@@ -185,7 +198,7 @@ export function useCommandAnalysis() {
       }
     } catch (error) {
       if (owner === client && currentSession === session && key.revision === revision) {
-        showFailure(activeBranch.value ?? requestedBranch, error)
+        showFailure('analyze', activeBranch.value ?? requestedBranch, error)
       }
     } finally {
       analyzing = false
@@ -221,7 +234,7 @@ export function useCommandAnalysis() {
       if (query === suggestions.value && currentSession === session) return result
     } catch (error) {
       if (query === suggestions.value && currentSession === session) {
-        showFailure(activeBranch.value ?? requestedBranch, error)
+        showFailure('apply', activeBranch.value ?? requestedBranch, error)
       }
     }
     return null
@@ -235,7 +248,7 @@ export function useCommandAnalysis() {
 
   return {
     activeBranch,
-    loadError,
+    failure,
     structure,
     paramHint,
     errorReason,
@@ -243,7 +256,7 @@ export function useCommandAnalysis() {
     editorValue,
     syntaxTokens,
     loadBranch,
-    retryLoad: () => loadBranch(failedBranch ?? requestedBranch),
+    retryLoad: () => loadBranch(failure.value?.branch ?? requestedBranch),
     onEditorValueChanged,
     applySuggestion,
   }

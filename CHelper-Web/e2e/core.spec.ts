@@ -33,6 +33,74 @@ test('expands legal block state values before selecting a property', async ({ pa
   await expect(list.getByText('（默认值）没有红石信号', { exact: true })).toBeVisible()
 })
 
+for (const mode of ['lock_in_inventory', 'lock_in_slot']) {
+  test(`applies the ${mode} item lock completion in Wasm`, async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+    const editor = page.getByRole('textbox', { name: '命令输入' })
+    const list = page.getByRole('listbox', { name: '命令补全' })
+    const command = 'give @p acacia_boat 1 0 {"minecraft:item_lock":{"mode":"'
+
+    await editor.fill(command)
+    await list.getByText(mode, { exact: true }).click()
+    await expect(editor).toHaveText(command + mode)
+    await expect(list.getByText('"', { exact: true })).toBeVisible()
+    await expect(page.getByText('CHelper 内核加载失败')).toBeHidden()
+  })
+}
+
+test('reports a completion error with its own title and preserves the command on retry', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const send = Worker.prototype.postMessage
+    Worker.prototype.postMessage = function (...args: Parameters<Worker['postMessage']>) {
+      const { id, kind } = args[0] as { id: number; kind: string }
+      if (kind === 'apply') {
+        Worker.prototype.postMessage = send
+        queueMicrotask(() => {
+          this.dispatchEvent(
+            new MessageEvent('message', { data: { id, error: 'memory access out of bounds' } }),
+          )
+        })
+        return
+      }
+      Reflect.apply(send, this, args)
+    }
+  })
+  await page.goto('/')
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+  const editor = page.getByRole('textbox', { name: '命令输入' })
+  const command = 'give @s minecraft:diam'
+  await editor.fill(command)
+  await page
+    .getByRole('option', { name: /minecraft:diamond/ })
+    .first()
+    .click()
+
+  const alert = page.getByRole('alert').filter({ hasText: '应用补全失败' })
+  await expect(alert).toContainText('memory access out of bounds')
+  await expect(page.getByText('CHelper 内核加载失败')).toBeHidden()
+  await expect(editor).toHaveText(command)
+  await alert.getByRole('button', { name: '重试' }).click()
+  await expect(alert).toBeHidden()
+  await expect(editor).toHaveText(command)
+})
+
+test('identifies the failed resource branch and retries with a fresh pack', async ({ page }) => {
+  await page.route(
+    '**/*.cpack',
+    (route) => route.fulfill({ body: Buffer.from([0]), contentType: 'application/octet-stream' }),
+    { times: 1 },
+  )
+  await page.goto('/')
+  const alert = page.getByRole('alert').filter({ hasText: 'CHelper 内核加载失败' })
+  await expect(alert).toContainText(/资源包初始化失败（正式版-实验性玩法 .+）/)
+  await alert.getByRole('button', { name: '重试' }).click()
+  await expect(page.getByText('欢迎使用CHelper')).toBeVisible()
+  await expect(alert).toBeHidden()
+})
+
 test('retries failed Wasm initialization without reloading the page', async ({ page }) => {
   await page.addInitScript(() => {
     const send = Worker.prototype.postMessage

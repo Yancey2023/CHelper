@@ -204,7 +204,7 @@ export class CHelperCore {
     this._corePtr = wasmModule._init(cpackPtr, cpack.byteLength)
     wasmModule._free(cpackPtr)
     if (this._corePtr === 0) {
-      throw 'fail to init CHelper core'
+      throw new Error('内核无法读取该资源包')
     }
   }
 
@@ -254,7 +254,7 @@ export class CommandContext {
     this._contextPtr = wasmModule._createCommandContext(corePtr, ptr)
     wasmModule._free(ptr)
     if (this._contextPtr === 0) {
-      throw 'fail to create CommandContext'
+      throw new Error('无法创建命令解析上下文')
     }
   }
 

@@ -220,7 +220,7 @@ namespace CHelper::SyntaxHighlight {
         const ASTNode *next = &astNode;
         while (true) {
             const auto &current = *next;
-            bool isDirty = Node::dispatchNodeType(current.node.nodeTypeId, [&]<class NodeType>() {
+            bool isDirty = Node::dispatchRecursiveNodeType(current.node.nodeTypeId, [&]<class NodeType>() {
                 return SyntaxToken<NodeType>::collectSyntax(current, syntaxResult);
             });
             if (isDirty) [[unlikely]]
