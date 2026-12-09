@@ -27,6 +27,7 @@ namespace CHelper {
     // Keep sibling ranges in visit order, with one range per branching ancestor.
     class ASTTraversal {
         std::span<const ASTNode> current;
+        std::span<const ASTNode> outerSiblings;
         std::vector<std::span<const ASTNode>> siblings;
 
     public:
@@ -34,9 +35,15 @@ namespace CHelper {
 
         [[nodiscard]] const ASTNode *next() {
             if (current.empty()) {
-                if (siblings.empty()) return nullptr;
-                current = siblings.back();
-                siblings.pop_back();
+                if (!siblings.empty()) {
+                    current = siblings.back();
+                    siblings.pop_back();
+                } else if (!outerSiblings.empty()) {
+                    current = outerSiblings;
+                    outerSiblings = {};
+                } else {
+                    return nullptr;
+                }
             }
             const auto *node = &current.front();
             current = current.subspan(1);
@@ -45,7 +52,13 @@ namespace CHelper {
 
         void visit(std::span<const ASTNode> children) {
             if (children.empty()) return;
-            if (!current.empty()) siblings.push_back(current);
+            if (!current.empty()) {
+                if (outerSiblings.empty()) {
+                    outerSiblings = current;
+                } else {
+                    siblings.push_back(current);
+                }
+            }
             current = children;
         }
 

@@ -21,11 +21,13 @@
 #include <chelper/command_structure/CommandStructure.h>
 #include <chelper/linter/Linter.h>
 #include <chelper/parameter_hint/ParameterHint.h>
+#include <chelper/parser/ASTTraversal.h>
 #include <chelper/parser/Parser.h>
 #include <chelper/syntax_highlight/SyntaxHighlight.h>
 #include <cstddef>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -51,20 +53,19 @@ namespace CHelper {
     }// namespace
 
     size_t countSemanticNodes(const ASTNode &astNode) {
-        std::vector<const ASTNode *> pending;
-        const auto *current = &astNode;
+        ASTTraversal traversal(astNode);
         size_t result = 0;
-        for (;;) {
+        while (const auto *current = traversal.next()) {
             const auto &children = current->childNodes;
             if (current->node.nodeTypeId == Node::NodeTypeId::WRAPPED) {
                 if (!children.empty()) {
-                    for (size_t i = children.size(); i > 1; --i) pending.push_back(&children[i - 1]);
+                    traversal.visit(std::span<const ASTNode>(children).subspan(1));
                     const auto &inner = children.front();
                     switch (inner.node.nodeTypeId) {
                         case Node::NodeTypeId::COMMAND:
                         case Node::NodeTypeId::REPEAT:
-                            current = &inner;
-                            continue;
+                            traversal.visit(inner);
+                            break;
                         case Node::NodeTypeId::LF:
                             break;
                         default:
@@ -79,19 +80,13 @@ namespace CHelper {
                        current->id != ASTNodeId::NODE_COMMAND_COMMAND || children.size() >= 2) {
                 // 未知命令只有命令名子节点，不计入已匹配节点。
                 if (current->mode == ASTNodeMode::OR && current->whichBest < children.size()) {
-                    current = &current->getBestNode();
-                    continue;
-                }
-                if (current->mode == ASTNodeMode::AND && !children.empty()) {
-                    for (size_t i = children.size(); i > 1; --i) pending.push_back(&children[i - 1]);
-                    current = &children.front();
-                    continue;
+                    traversal.visit(current->getBestNode());
+                } else if (current->mode == ASTNodeMode::AND) {
+                    traversal.visit(children);
                 }
             }
-            if (pending.empty()) return result;
-            current = pending.back();
-            pending.pop_back();
         }
+        return result;
     }
 
     CommandContext::CommandContext(std::shared_ptr<const CPack> cpack, std::u16string_view command)

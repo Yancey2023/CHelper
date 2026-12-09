@@ -38,18 +38,29 @@
 namespace CHelper::Linter {
 
     struct QueryState : IdMatchCache {
-        struct InnerString {
-            ASTTraversal outerTraversal;
+        struct StringMapping {
             JsonUtil::DecodedStringView decoded;
             size_t offset;
+
+            void apply(ErrorReason &reason) const {
+                reason.start = decoded.convert(reason.start) + offset;
+                reason.end = decoded.convert(reason.end) + offset;
+            }
         };
+
+        struct InnerString {
+            ASTTraversal outerTraversal;
+            StringMapping mapping;
+        };
+
+        const StringMapping *outerMapping = nullptr;
         std::vector<InnerString> innerStrings;
 
         void add(std::vector<std::shared_ptr<const ErrorReason>> &output, std::shared_ptr<ErrorReason> reason) const {
             for (auto it = innerStrings.rbegin(); it != innerStrings.rend(); ++it) {
-                reason->start = it->decoded.convert(reason->start) + it->offset;
-                reason->end = it->decoded.convert(reason->end) + it->offset;
+                it->mapping.apply(*reason);
             }
+            if (outerMapping != nullptr) outerMapping->apply(*reason);
             output.push_back(std::move(reason));
         }
     };
@@ -191,7 +202,8 @@ namespace CHelper::Linter {
         }
     };
 
-    void lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state) {
+    void lint(const ASTNode &astNode, std::vector<std::shared_ptr<const ErrorReason>> &errorReasons, QueryState &state,
+              bool allowDirect = true) {
         ASTTraversal traversal(astNode);
         for (;;) {
             while (const auto *node = traversal.next()) {
@@ -200,10 +212,16 @@ namespace CHelper::Linter {
                     if constexpr (std::is_same_v<NodeType, Node::NodeJsonString>) {
                         if (current.isAllSpaceError()) return false;
                         if (current.id == ASTNodeId::NODE_STRING_INNER) {
-                            state.innerStrings.emplace_back(std::move(traversal),
-                                                            JsonUtil::DecodedStringView(current.tokens.string()),
-                                                            current.tokens.startIndex);
-                            traversal = ASTTraversal(current.childNodes[0]);
+                            QueryState::StringMapping mapping{JsonUtil::DecodedStringView(current.tokens.string()),
+                                                              current.tokens.startIndex};
+                            if (allowDirect) {
+                                state.outerMapping = &mapping;
+                                lint(current.childNodes[0], errorReasons, state, false);
+                                state.outerMapping = nullptr;
+                            } else {
+                                state.innerStrings.emplace_back(std::move(traversal), std::move(mapping));
+                                traversal = ASTTraversal(current.childNodes[0]);
+                            }
                         }
                         return true;
                     } else if constexpr (requires { Linter<NodeType>::lint(current, errorReasons, state); }) {

@@ -538,7 +538,13 @@ namespace CHelper::AutoSuggestion {
             std::optional<JsonUtil::DecodedStringView> decoded;
         };
 
-        void enterJsonSuggestions(const ASTNode &node, SuggestionQuery &query, std::vector<InnerSuggestion> &pending) {
+        Suggestions suggestionsFor(const ASTNode &astNode, size_t index, bool allowDirect);
+
+        void mergeJsonSuggestions(SuggestionQuery &parent, const ASTNode &node,
+                                  const JsonUtil::DecodedStringView &decoded, Suggestions &child);
+
+        void enterJsonSuggestions(const ASTNode &node, SuggestionQuery &query, std::vector<InnerSuggestion> &pending,
+                                  bool allowDirect) {
             const size_t index = query.index;
             if (node.tokens.isEmpty()) [[unlikely]] {
                 query.suggestions.addSymbolSuggestion({index, index, false, doubleQuoteMask});
@@ -549,8 +555,13 @@ namespace CHelper::AutoSuggestion {
             if (node.id == ASTNodeId::NODE_STRING_INNER) [[unlikely]] {
                 const auto prefix = JsonUtil::DecodedStringView(text.substr(0, index - node.tokens.startIndex));
                 if (prefix.errorReason == nullptr) {
-                    pending.emplace_back(std::move(query), &node, std::move(decoded));
-                    query.enter(node.childNodes[0], prefix.string().size());
+                    if (allowDirect) {
+                        auto child = suggestionsFor(node.childNodes[0], prefix.string().size(), false);
+                        mergeJsonSuggestions(query, node, decoded, child);
+                    } else {
+                        pending.emplace_back(std::move(query), &node, std::move(decoded));
+                        query.enter(node.childNodes[0], prefix.string().size());
+                    }
                     return;
                 }
             }
@@ -559,10 +570,8 @@ namespace CHelper::AutoSuggestion {
             }
         }
 
-        void mergeJsonSuggestions(InnerSuggestion &scope, Suggestions &child) {
-            const auto &node = *scope.wrapper;
-            const auto &decoded = *scope.decoded;
-            auto &parent = scope.parent;
+        void mergeJsonSuggestions(SuggestionQuery &parent, const ASTNode &node,
+                                  const JsonUtil::DecodedStringView &decoded, Suggestions &child) {
             parent.suggestions.combine(child, [&](Suggestion &suggestion) {
                 auto escaped = JsonUtil::string2jsonString(suggestion.content->name);
                 suggestion.start = decoded.convert(suggestion.start) + node.tokens.startIndex;
@@ -580,10 +589,9 @@ namespace CHelper::AutoSuggestion {
             }
         }
 
-        void mergeOptionalSuggestions(InnerSuggestion &scope, Suggestions &child) {
-            const size_t index = scope.parent.index;
-            const size_t childIndex = scope.wrapper->childNodes[1].tokens.startIndex;
-            scope.parent.suggestions.combine(child, [index, childIndex](Suggestion &suggestion) {
+        void mergeOptionalSuggestions(SuggestionQuery &parent, size_t childIndex, Suggestions &child) {
+            const size_t index = parent.index;
+            parent.suggestions.combine(child, [index, childIndex](Suggestion &suggestion) {
                 if (suggestion.start != childIndex || suggestion.end != childIndex) return false;
                 suggestion.start = index;
                 suggestion.end = index;
@@ -591,17 +599,23 @@ namespace CHelper::AutoSuggestion {
             });
         }
 
-        bool enterOptionalSuggestions(const ASTNode &node, SuggestionQuery &query, std::vector<InnerSuggestion> &pending) {
+        bool enterOptionalSuggestions(const ASTNode &node, SuggestionQuery &query, std::vector<InnerSuggestion> &pending,
+                                      bool allowDirect) {
             if (node.mode != ASTNodeMode::OR || node.tokens.startIndex != query.index) return false;
             // 先合并偏移后的补全，再按原顺序访问 OPTIONAL 的分支。
             query.traversal.visit(node.childNodes);
-            pending.emplace_back(std::move(query), &node, std::nullopt);
             const auto &child = node.childNodes[1];
-            query.enter(child, child.tokens.startIndex);
+            if (allowDirect) {
+                auto suggestions = suggestionsFor(child, child.tokens.startIndex, false);
+                mergeOptionalSuggestions(query, child.tokens.startIndex, suggestions);
+            } else {
+                pending.emplace_back(std::move(query), &node, std::nullopt);
+                query.enter(child, child.tokens.startIndex);
+            }
             return true;
         }
 
-        Suggestions suggestionsFor(const ASTNode &astNode, size_t index) {
+        Suggestions suggestionsFor(const ASTNode &astNode, size_t index, bool allowDirect) {
             SuggestionQuery query(astNode, index);
             std::vector<InnerSuggestion> pending;
             for (;;) {
@@ -610,10 +624,10 @@ namespace CHelper::AutoSuggestion {
                     if (!current->isAllSpaceError()) {
                         const bool isDirty = Node::dispatchNodeType(current->node.nodeTypeId, [&]<class NodeType>() {
                             if constexpr (std::is_same_v<NodeType, Node::NodeJsonString>) {
-                                enterJsonSuggestions(*current, query, pending);
+                                enterJsonSuggestions(*current, query, pending, allowDirect);
                                 return true;
                             } else if constexpr (std::is_same_v<NodeType, Node::NodeOptional>) {
-                                return enterOptionalSuggestions(*current, query, pending);
+                                return enterOptionalSuggestions(*current, query, pending, allowDirect);
                             } else {
                                 return AutoSuggestion<NodeType>::collectSuggestions(*current, query.index, query.suggestions);
                             }
@@ -626,9 +640,9 @@ namespace CHelper::AutoSuggestion {
 
                 auto &scope = pending.back();
                 if (scope.decoded.has_value()) {
-                    mergeJsonSuggestions(scope, query.suggestions);
+                    mergeJsonSuggestions(scope.parent, *scope.wrapper, *scope.decoded, query.suggestions);
                 } else {
-                    mergeOptionalSuggestions(scope, query.suggestions);
+                    mergeOptionalSuggestions(scope.parent, scope.wrapper->childNodes[1].tokens.startIndex, query.suggestions);
                 }
                 query = std::move(scope.parent);
                 pending.pop_back();
@@ -640,7 +654,7 @@ namespace CHelper::AutoSuggestion {
     Suggestions getSuggestions(const ASTNode &astNode, size_t index) {
         // 查询可能发生在另一次解析或加载的内存作用域内，新补全文本可以离开该作用域。
         const DefaultCPackMemoryScope memoryScope;
-        return suggestionsFor(astNode, index);
+        return suggestionsFor(astNode, index, true);
     }
 
 }// namespace CHelper::AutoSuggestion

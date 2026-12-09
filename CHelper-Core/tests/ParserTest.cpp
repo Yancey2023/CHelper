@@ -306,6 +306,32 @@ namespace CHelper::Test {
         EXPECT_EQ(symbols[1].tokens.endIndex, 1u);
     }
 
+    TEST(ParserTest, DeepJsonCanReenterWithoutWrappedNodes) {
+        constexpr size_t depth = 1024;
+        const std::u16string input = std::u16string(depth, u'[') + u"0" + std::u16string(depth, u']');
+        const auto ast = Parser::parse(input, Node::NodeJsonElement::getNodeJsonElement());
+        ASSERT_FALSE(ast.isError());
+        EXPECT_EQ(ast.tokens.string(), input);
+
+        const ASTNode *node = &ast;
+        size_t lists = 0;
+        for (;;) {
+            if (node->id == ASTNodeId::NODE_JSON_ALL_LIST) ++lists;
+            if (node->mode == ASTNodeMode::OR) {
+                node = &node->getBestNode();
+            } else if (node->node.nodeTypeId == Node::NodeTypeId::LIST) {
+                ASSERT_GE(node->childNodes.size(), 2u);
+                node = &node->childNodes[1];
+            } else if (node->childNodes.size() == 1) {
+                node = &node->childNodes.front();
+            } else {
+                break;
+            }
+        }
+        EXPECT_EQ(lists, depth);
+        EXPECT_EQ(node->tokens.string(), u"0");
+    }
+
     TEST(ParserTest, ListsPreserveQuotedDelimitersNestedListsAndCustomSeparators) {
         Node::NodeSingleSymbol left(u'[', u"左括号"), comma(u',', u"分隔符"), right(u']', u"右括号"), pipe(u'|', u"分隔符");
         Node::NodeJsonString string;

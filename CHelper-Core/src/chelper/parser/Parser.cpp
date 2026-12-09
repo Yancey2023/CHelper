@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <chelper/lexer/Lexer.h>
 #include <chelper/node/NodeType.h>
 #include <chelper/parser/ErrorReasonFactory.h>
@@ -25,7 +26,6 @@
 #include <chelper/resources/CPack.h>
 #include <chelper/util/JsonUtil.h>
 #include <chelper/util/Logging.h>
-#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <fmt/format.h>
@@ -96,11 +96,7 @@ namespace CHelper::Parser {
             }
 #endif
         }
-    }// namespace
 
-    using LeafParser = ASTNode (*)(const Node::NodeWithType &, TokenReader &);
-
-    namespace {
         // 调用前收集诊断参数，进入函数后才移动子树，避免参数求值顺序影响 token 视图。
         ASTNode wrapWithError(const Node::NodeWithType &node, ASTNode &&child,
                               std::shared_ptr<ErrorReason> errorReason) {
@@ -112,398 +108,41 @@ namespace CHelper::Parser {
                                  std::shared_ptr<ErrorReason> errorReason) {
             return ASTNode::simpleNode(node, std::move(result.tokens), std::move(errorReason));
         }
-    }// namespace
 
-    ASTNode wrapChild(const Node::NodeWithType &node, ASTNode &&child,
-                      ASTNodeId::ASTNodeId astNodeId = ASTNodeId::NONE) {
-        TokensView tokens = child.tokens;
-        return ASTNode::andNode(node, ASTNode::children(std::move(child)), std::move(tokens), nullptr, astNodeId);
-    }
-
-    template<class NodeType>
-    struct Parser {
-    };
-
-    template<>
-    struct Parser<Node::NodeWildcardArgument> {
-        static std::optional<ASTNode> tryParseWildcard(const Node::NodeWildcardArgument &node, TokenReader &tokenReader,
-                                                       bool allowQuoted = false) {
-            if (!node.wildcard) {
-                return std::nullopt;
-            }
-            const auto start = tokenReader.index;
-            auto tokens = tokenReader.readTokenView();
-            const auto literal = tokens.string();
-            if (literal == u"*" || (allowQuoted && literal == u"\"*\"")) {
-                return ASTNode::simpleNode(*node.wildcard, std::move(tokens));
-            }
-            tokenReader.index = start;
-            return std::nullopt;
+        ASTNode wrapChild(const Node::NodeWithType &node, ASTNode &&child,
+                          ASTNodeId::ASTNodeId astNodeId = ASTNodeId::NONE) {
+            TokensView tokens = child.tokens;
+            return ASTNode::andNode(node, ASTNode::children(std::move(child)), std::move(tokens), nullptr, astNodeId);
         }
-    };
-
-    template<>
-    struct Parser<Node::NodeJsonNull> {
-        static ASTNode getASTNode(const Node::NodeJsonNull &node, TokenReader &tokenReader) {
-            tokenReader.push();
-            auto result = tokenReader.readStringASTNode(node);
-            tokenReader.pop();
-            std::u16string_view str = result.tokens.string();
-            if (str.empty()) [[likely]] {
-                return wrapWithError(node, std::move(result), ErrorReasons::emptyNull(ErrorReasonLevel::CONTENT_ERROR, result.tokens));
-            } else if (str != u"null") [[likely]] {
-                return wrapWithError(node, std::move(result), ErrorReasons::invalidNull(ErrorReasonLevel::CONTENT_ERROR, result.tokens, str));
-            }
-            return result;
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeCommandName> {
-        static ASTNode getASTNode(const Node::NodeCommandName &node, TokenReader &tokenReader) {
-            return tokenReader.readStringASTNode(node);
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeLF> {
-        static ASTNode getASTNode(const Node::NodeLF &node, TokenReader &tokenReader) {
-            tokenReader.push();
-            tokenReader.skipToLF();
-            TokensView tokens = tokenReader.collect();
-            std::shared_ptr<ErrorReason> errorReason;
-            if (tokens.hasValue()) [[unlikely]] {
-                errorReason = ErrorReasons::excess(ErrorReasonLevel::EXCESS, tokens, tokens.string());
-            }
-            return ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason));
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeNamespaceId> {
-        static ASTNode getASTNode(const Node::NodeNamespaceId &node, TokenReader &tokenReader) {
-            // namespace:id
-            // 字符串中已经包含冒号，因为冒号不是结束字符
-            size_t index = tokenReader.indexStack.size();
-            auto result = tokenReader.readStringASTNode(node);
-            debugCheckTokenIndex(node, index, tokenReader);
-            if (result.tokens.isEmpty()) [[unlikely]] {
-                return wrapWithError(node, std::move(result), ErrorReasons::incomplete(ErrorReasonLevel::INCOMPLETE, result.tokens));
-            }
-            if (!node.ignoreError.value_or(false)) [[unlikely]] {
-                const TokensView &tokens = result.tokens;
-                std::u16string_view str = tokens.string();
-                XXH64_hash_t strHash = XXH3_64bits(str.data(), str.size() * sizeof(decltype(str)::value_type));
-                if (!node.containsId(tokenReader.idMatches, strHash)) [[unlikely]] {
-                    return wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::INCOMPLETE, tokens, str));
-                }
-            }
-            return result;
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeNormalId> : Parser<Node::NodeWildcardArgument> {
-        static ASTNode getASTNode(const Node::NodeNormalId &node, TokenReader &tokenReader) {
-            if (auto wildcard = tryParseWildcard(node, tokenReader, true)) {
-                return std::move(*wildcard);
-            }
-            tokenReader.push();
-            size_t index = tokenReader.indexStack.size();
-            ASTNode result = node.getNormalIdASTNode(node, tokenReader);
-            debugCheckTokenIndex(node, index, tokenReader);
-            if (node.allowMissingID) [[unlikely]] {
-                if (result.isError()) [[unlikely]] {
-                    tokenReader.restore();
-                    tokenReader.push();
-                    return ASTNode::simpleNode(node, tokenReader.collect());
-                }
-                tokenReader.pop();
-                return result;
-            }
-            tokenReader.pop();
-            if (result.tokens.isEmpty()) [[unlikely]] {
-                return wrapWithError(node, std::move(result), ErrorReasons::incomplete(ErrorReasonLevel::INCOMPLETE, result.tokens));
-            }
-            if (!node.ignoreError.value_or(true)) [[unlikely]] {
-                const TokensView &tokens = result.tokens;
-                std::u16string_view str = tokens.string();
-                XXH64_hash_t strHash = XXH3_64bits(str.data(), str.size() * sizeof(decltype(str)::value_type));
-                if (!tokenReader.idMatches.containsId(node.customContents, strHash)) [[unlikely]] {
-                    return wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::INCOMPLETE, tokens, str));
-                }
-            }
-            return result;
-        }
-    };
-
-    namespace NodeRelativeFloatType {
-        enum NodeRelativeFloatType : uint8_t {
-            ABSOLUTE_COORDINATE,
-            RELATIVE_WORLD_COORDINATE,
-            LOCAL_COORDINATE,
-        };
-    }// namespace NodeRelativeFloatType
-
-    std::pair<NodeRelativeFloatType::NodeRelativeFloatType, ASTNode>
-    finishRelativeFloat(const Node::NodeWithType &node, TokenReader &tokenReader, ASTNode &&preSymbol) {
-        std::pmr::vector<ASTNode> childNodes(getASTMemoryResource());
-        NodeRelativeFloatType::NodeRelativeFloatType type;
-        if (preSymbol.isError()) [[unlikely]] {
-            type = NodeRelativeFloatType::ABSOLUTE_COORDINATE;
-            tokenReader.restore();
-        } else {
-            if (preSymbol.childNodes[1].isError()) [[likely]] {
-                type = NodeRelativeFloatType::RELATIVE_WORLD_COORDINATE;
-            } else {
-                type = NodeRelativeFloatType::LOCAL_COORDINATE;
-            }
-            tokenReader.pop();
-            //空格检测
-            if (tokenReader.ready() && tokenReader.peek()->type == TokenType::SPACE) [[unlikely]] {
-                childNodes.push_back(std::move(preSymbol));
-                return {type, ASTNode::andNode(node, std::move(childNodes), tokenReader.collect())};
-            }
-            // 有前缀且没有在空格处结束时，最终必定保留前缀和数值两个子节点。
-            childNodes.reserve(2);
-            childNodes.push_back(preSymbol);
-        }
-        //数值部分
-        tokenReader.push();
-        ASTNode number = tokenReader.readFloatASTNode(node, ASTNodeId::NODE_RELATIVE_FLOAT_NUMBER);
-        std::shared_ptr<ErrorReason> errorReason;
-        if (!number.isError()) [[likely]] {
-            tokenReader.pop();
-        } else if (childNodes.empty()) [[unlikely]] {
-            tokenReader.pop();
-            const TokensView &tokens = number.tokens;
-            errorReason = ErrorReasons::invalidCoordinate(ErrorReasonLevel::TYPE_ERROR, tokens, tokens.string());
-        } else {
-            tokenReader.restore();
-        }
-        childNodes.push_back(std::move(number));
-        ASTNode result = ASTNode::andNode(node, std::move(childNodes), tokenReader.collect(), std::move(errorReason));
-        // 为了获取补全提示，再嵌套一层or节点
-        return {type, ASTNode::orNode(node, ASTNode::children(std::move(result), std::move(preSymbol)), nullptr)};
-    }
-
-    std::shared_ptr<ErrorReason> checkNumber(const TokensView &tokens, std::u16string_view str) {
-        if (str.empty()) [[unlikely]] {
-            return ErrorReasons::emptyRange(ErrorReasonLevel::CONTENT_ERROR, tokens);
-        }
-        for (size_t i = 0; i < str.length(); ++i) {
-            size_t ch = str[i];
-            if ((ch < '0' || ch > '9') && (i != 0 || (ch != '-' && ch != '+'))) [[unlikely]] {
-                return ErrorReasons::invalidRange(ErrorReasonLevel::CONTENT_ERROR, tokens);
-            }
-        }
-        return nullptr;
-    }
-
-    template<>
-    struct Parser<Node::NodeRange> {
-        static ASTNode getASTNode(const Node::NodeRange &node, TokenReader &tokenReader) {
-            TokensView tokens = tokenReader.readTokenView();
-            std::u16string_view str = tokens.string();
-            std::shared_ptr<ErrorReason> errorReason;
-            size_t index = str.find(u"..");
-            if (index == std::u16string::npos) [[likely]] {
-                errorReason = checkNumber(tokens, str);
-            } else if (index == 0) [[unlikely]] {
-                errorReason = checkNumber(tokens, std::u16string_view(str).substr(2));
-            } else {
-                errorReason = checkNumber(tokens, std::u16string_view(str).substr(0, index));
-                if (errorReason == nullptr && index + 2 < str.length()) [[unlikely]] {
-                    errorReason = checkNumber(tokens, std::u16string_view(str).substr(index + 2));
-                }
-            }
-            return ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason));
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeString> {
-        static ASTNode getASTNode(const Node::NodeString &node, TokenReader &tokenReader) {
-            if (node.ignoreLater) [[unlikely]] {
-                //后面的所有内容都算作这个字符串
-                tokenReader.push();
-                tokenReader.skipToLF();
-                TokensView tokens = tokenReader.collect();
-                if (!node.allowMissingString && tokens.isEmpty()) [[unlikely]] {
-                    auto errorReason = ErrorReasons::emptyString(ErrorReasonLevel::INCOMPLETE, tokens);
-                    return ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason));
-                } else {
-                    return ASTNode::simpleNode(node, std::move(tokens));
-                }
-            }
-            tokenReader.push();
-            ASTNode result = tokenReader.readStringASTNode(node);
-            if (node.allowMissingString && result.isError()) [[unlikely]] {
-                tokenReader.restore();
-                tokenReader.push();
-                return ASTNode::simpleNode(node, tokenReader.collect());
-            }
-            tokenReader.pop();
-            if (!node.allowMissingString && result.tokens.isEmpty()) [[unlikely]] {
-                return replaceWithError(node, std::move(result), ErrorReasons::emptyString(ErrorReasonLevel::INCOMPLETE, result.tokens));
-            }
-            if (!node.canContainSpace) [[unlikely]] {
-                if (result.tokens.string().find(' ') != std::u16string::npos) [[unlikely]] {
-                    return replaceWithError(node, std::move(result), ErrorReasons::stringContainsSpace(ErrorReasonLevel::CONTENT_ERROR, result.tokens));
-                }
-                return result;
-            }
-            std::u16string_view str = result.tokens.string();
-            if (str.empty() || str[0] != '"') [[likely]] {
-                return result;
-            }
-            auto convertResult = JsonUtil::DecodedStringView(str);
-            if (convertResult.errorReason != nullptr) [[unlikely]] {
-                convertResult.errorReason->start += result.tokens.startIndex;
-                convertResult.errorReason->end += result.tokens.startIndex;
-                return replaceWithError(node, std::move(result), std::move(convertResult.errorReason));
-            }
-            if (!convertResult.isComplete) [[unlikely]] {
-                return replaceWithError(node, std::move(result), ErrorReasons::unclosedString(ErrorReasonLevel::CONTENT_ERROR, result.tokens, str));
-            }
-            return result;
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeText> {
-        static ASTNode getASTNode(const Node::NodeText &node, TokenReader &tokenReader) {
-            tokenReader.skipSpace();
-            size_t index = tokenReader.indexStack.size();
-            auto result = node.getTextASTNode(node, tokenReader);
-            debugCheckTokenIndex(node, index, tokenReader);
-            std::u16string_view str = result.tokens.string();
-            if (str != node.data->name) [[unlikely]] {
-                if (str.empty()) [[unlikely]] {
-                    return wrapWithError(node, std::move(result), ErrorReasons::incomplete(ErrorReasonLevel::CONTENT_ERROR, result.tokens));
-                } else {
-                    return wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::CONTENT_ERROR, result.tokens, str));
-                }
-            }
-            return result;
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeSingleSymbol> {
-        static ASTNode getASTNode(const Node::NodeSingleSymbol &node, TokenReader &tokenReader) {
-            // 直接生成符号诊断，避免先构造通用类型错误的 AST，再用符号错误替换。
-            TokensView tokens = tokenReader.readTokenView();
-            const Token *token = tokens.isEmpty() ? nullptr : &tokens[0];
-            std::shared_ptr<ErrorReason> errorReason;
-            if (token == nullptr) [[unlikely]] {
-                errorReason = ErrorReasons::requireSymbol(ErrorReasonLevel::INCOMPLETE, tokens, node.symbol);
-            } else if (token->type != TokenType::SYMBOL) [[unlikely]] {
-                errorReason = ErrorReasons::symbolTypeMismatch(ErrorReasonLevel::TYPE_ERROR, tokens, node.symbol, token->content);
-            } else if (token->content.size() != 1 || token->content[0] != node.symbol) [[unlikely]] {
-                errorReason = ErrorReasons::symbolContentMismatch(ErrorReasonLevel::CONTENT_ERROR, tokens, node.symbol, token->content);
-            }
-            return ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason));
-        }
-    };
-
-    template<bool isJson>
-    struct Parser<Node::NodeTemplateBoolean<isJson>> {
-        static ASTNode getASTNode(const Node::NodeTemplateBoolean<isJson> &node, TokenReader &tokenReader) {
-            ASTNode astNode = tokenReader.readStringASTNode(node);
-            std::u16string_view str = astNode.tokens.string();
-            if (str == u"true" || str == u"false") [[likely]] {
-                return astNode;
-            }
-            return wrapWithError(node, std::move(astNode), ErrorReasons::invalidBoolean(ErrorReasonLevel::CONTENT_ERROR, astNode.tokens, str));
-        }
-    };
-
-    template<class T, bool isJson>
-    struct Parser<Node::NodeTemplateNumber<T, isJson>> {
-        static ASTNode getASTNode(const Node::NodeTemplateNumber<T, isJson> &node, TokenReader &tokenReader) {
-            if constexpr (std::numeric_limits<T>::is_integer) {
-                return tokenReader.readIntegerASTNode(node);
-            } else {
-                return tokenReader.readFloatASTNode(node);
-            }
-        }
-    };
-
-    template<>
-    struct Parser<Node::NodeInteger> : Parser<Node::NodeWildcardArgument> {
-        static ASTNode getASTNode(const Node::NodeInteger &node, TokenReader &tokenReader) {
-            if (auto wildcard = tryParseWildcard(node, tokenReader)) {
-                return std::move(*wildcard);
-            }
-            return tokenReader.readIntegerASTNode(node);
-        }
-    };
-
-    std::optional<size_t> countListChildren(const Node::NodeList &node, const TokenReader &reader) {
-        if (node.nodeLeft.nodeTypeId != Node::NodeTypeId::SINGLE_SYMBOL ||
-            node.nodeRight.nodeTypeId != Node::NodeTypeId::SINGLE_SYMBOL ||
-            node.nodeSeparator.nodeTypeId != Node::NodeTypeId::SINGLE_SYMBOL) return std::nullopt;
-        const auto left = static_cast<const Node::NodeSingleSymbol *>(node.nodeLeft.data)->symbol;
-        const auto right = static_cast<const Node::NodeSingleSymbol *>(node.nodeRight.data)->symbol;
-        const auto separator = static_cast<const Node::NodeSingleSymbol *>(node.nodeSeparator.data)->symbol;
-        if (!((left == u'[' && right == u']') || (left == u'{' && right == u'}')) || separator != u',') return std::nullopt;
-
-        // 首项已成功，剩余每个顶层逗号对应分隔符和元素两项，最后是右括号。
-        // 引号内的逗号和括号是 STRING token，不参与计数。异常括号或深层嵌套
-        // 保留原来的增长路径；不按输入字符数预估容量，也不改变解析游标。
-        std::array<char16_t, 32> openings;
-        size_t depth = 0, separators = 0;
-        const auto &tokens = reader.lexerResult->allTokens;
-        for (size_t i = reader.index; i < tokens.size(); ++i) {
-            const auto &token = tokens[i];
-            if (token.type == TokenType::LF) return std::nullopt;
-            if (token.type != TokenType::SYMBOL) continue;
-            const auto ch = token.content[0];
-            if (depth == 0 && ch == right) return separators * 2 + 3;
-            if (ch == u'[' || ch == u'{') {
-                if (depth == openings.size()) return std::nullopt;
-                openings[depth++] = ch;
-            } else if (ch == u']' || ch == u'}') {
-                if (depth == 0 || (openings[depth - 1] == u'[' ? ch != u']' : ch != u'}')) return std::nullopt;
-                --depth;
-            } else if (depth == 0 && ch == separator) {
-                ++separators;
-            }
-        }
-        return std::nullopt;
-    }
-
-    namespace {
 
         template<class NodeType>
         const NodeType &asNode(const Node::NodeWithType &node) {
             return *static_cast<const NodeType *>(node.data);
         }
 
-        constexpr auto leafParsers = [] {
-            std::array<LeafParser, Node::NodeTypeId::NodeTypeIdCount> result{};
-            Node::forEachNodeType([&]<class NodeType>() {
-                if constexpr (requires(const NodeType &node, TokenReader &reader) {
-                                  { Parser<NodeType>::getASTNode(node, reader) } -> std::same_as<ASTNode>;
-                              }) {
-                    result[NodeType::nodeTypeId] = +[](const Node::NodeWithType &node, TokenReader &reader) {
-                        return Parser<NodeType>::getASTNode(asNode<NodeType>(node), reader);
-                    };
-                }
-            });
-            return result;
-        }();
-
         struct ParseRequest {
             Node::NodeWithType node;
             bool requireSpace = false;
         };
 
-        // Each frame stores only the continuation and partial syntax tree.
-        // Frames, saved children, and branch cursors are shared by the whole
-        // run. A child request never calls its parser on the current C++ stack.
-        struct ParseMachine {
+        struct ParseMachine;
+        using StartNode = void (*)(ParseMachine &, ParseRequest);
+
+        // 立即完成的节点只读当前输入并生成结果，无法在 C++ 调用栈上再调度节点。
+        struct ParseOutput {
+            TokenReader *currentInput;
+            std::optional<ASTNode> result;
+
+            explicit ParseOutput(TokenReader &reader) : currentInput(&reader) {}
+
+            TokenReader &reader() const noexcept { return *currentInput; }
+
+            void complete(ASTNode &&node) { result.emplace(std::move(node)); }
+        };
+
+        // 同一段直接调用内，每种处理器最多出现一次。只有要回到已活动的
+        // 处理器时才交还给循环，并保存这段调用仍需恢复的父节点。
+        struct ParseMachine : ParseOutput {
             struct Frame {
                 using Resume = void (*)(ParseMachine &, Frame &);
 
@@ -514,6 +153,45 @@ namespace CHelper::Parser {
                 size_t mark = 0;
                 size_t tokenDepth = 0;
                 bool requireSpace = false;
+            };
+
+            class Frames {
+                using Slot = std::optional<Frame>;
+                static constexpr size_t firstBlockShift = 5;
+                static constexpr size_t firstBlockSize = size_t{1} << firstBlockShift;
+
+                // 分块扩容保持已挂起续帧的地址稳定。
+                std::vector<std::unique_ptr<Slot[]>> blocks;
+                size_t used = 0;
+                size_t capacity = 0;
+
+                Slot &at(size_t index) {
+                    const auto block = std::bit_width((index >> firstBlockShift) + 1) - 1;
+                    const auto start = (firstBlockSize << block) - firstBlockSize;
+                    return blocks[block][index - start];
+                }
+
+            public:
+                [[nodiscard]] bool empty() const { return used == 0; }
+
+                size_t reservePending(size_t count) {
+                    const auto end = used + count;
+                    while (end > capacity) {
+                        const auto size = capacity + firstBlockSize;
+                        blocks.push_back(std::make_unique<Slot[]>(size));
+                        capacity += size;
+                    }
+                    used = end;
+                    return end;
+                }
+
+                void store(size_t index, std::optional<Frame> &&frame) {
+                    if (frame) at(index).emplace(std::move(*frame));
+                }
+
+                Slot &back() { return at(used - 1); }
+
+                void pop() { --used; }
             };
 
             struct InnerInput {
@@ -532,26 +210,27 @@ namespace CHelper::Parser {
                       error(std::move(error)) {}
             };
 
-            TokenReader *currentInput;
             const Node::NodeCommand *lastCommandOwner = nullptr;
             const Node::NodePerCommand *lastCommand = nullptr;
             std::u16string_view lastCommandName;
-            std::vector<Frame> frames;
+            Frames frames;
             std::vector<ASTNode> saved;
             std::vector<size_t> branchEnds;
             std::vector<Node::NodeWithType> linkedNodes;
             std::vector<std::unique_ptr<InnerInput>> innerInputs;
-            std::optional<ParseRequest> request;
-            std::optional<ASTNode> result;
+            ParseRequest request;
+            StartNode pending = nullptr;
+            std::optional<Frame> *currentFrame = nullptr;
+            uint64_t activeTypes = 0;
+            size_t nextSuspendedSlot = 0;
+            bool resuming = false;
 
-            explicit ParseMachine(TokenReader &reader) : currentInput(&reader) {}
+            explicit ParseMachine(TokenReader &reader) : ParseOutput(reader) {}
 
             ~ParseMachine() {
                 // 词法和诊断作用域通过线程局部指针串接，异常时也必须从内向外退出。
                 while (!innerInputs.empty()) innerInputs.pop_back();
             }
-
-            TokenReader &reader() const noexcept { return *currentInput; }
 
             void enterInput(Node::NodeWithType node, JsonUtil::DecodedStringView &&decoded, TokensView &&tokens,
                             std::shared_ptr<ErrorReason> &&error) {
@@ -573,25 +252,13 @@ namespace CHelper::Parser {
             }
 
             Frame &begin(const Node::NodeWithType &node, Frame::Resume resume) {
-                return frames.emplace_back(node, resume);
+                return currentFrame->emplace(node, resume);
             }
 
-            void read(const Node::NodeWithType &node, bool requireSpace = false) {
-                const auto type = node.nodeTypeId;
-#if CHelperDebug
-                if (type >= leafParsers.size()) [[unlikely]]
-                    throw std::runtime_error("invalid nodeTypeId");
-                if (node.data == nullptr) [[unlikely]]
-                    throw std::runtime_error("node data is null");
-#endif
-                // 叶节点不挂起，直接把结果交给当前续帧。只有复合节点进入循环。
-                if (const auto leaf = leafParsers[type]) {
-                    result.emplace(leaf(node, reader()));
-                } else {
-                    result.reset();
-                    request.emplace(node, requireSpace);
-                }
-            }
+            // 返回 true 时结果已就绪，否则子节点将在循环中执行。
+            bool read(const Node::NodeWithType &node, bool requireSpace = false);
+
+            ASTNode run(const Node::NodeWithType &root);
 
             void save() { saved.push_back(std::move(*result)); }
 
@@ -602,14 +269,350 @@ namespace CHelper::Parser {
             }
 
             void finish(ASTNode &&node) {
-                frames.pop_back();
-                result.emplace(std::move(node));
+                currentFrame->reset();
+                complete(std::move(node));
             }
 
             void finishAnd(Frame &frame) {
                 finish(ASTNode::andNode(frame.node, std::move(frame.children), reader().collect()));
             }
+
+        private:
+            static_assert(Node::NodeTypeId::NodeTypeIdCount <= std::numeric_limits<uint64_t>::digits);
+
+            static uint64_t typeBit(Node::NodeTypeId::NodeTypeId type) {
+                return uint64_t{1} << type;
+            }
+
+            void startDirectly(StartNode start, ParseRequest next, uint64_t bit);
+            void resumeDirectly();
+            void continueFrame(std::optional<Frame> &frame);
         };
+
+        std::optional<ASTNode> tryParseWildcard(const Node::NodeWildcardArgument &node, TokenReader &tokenReader,
+                                                bool allowQuoted = false) {
+            if (!node.wildcard) {
+                return std::nullopt;
+            }
+            const auto start = tokenReader.index;
+            auto tokens = tokenReader.readTokenView();
+            const auto literal = tokens.string();
+            if (literal == u"*" || (allowQuoted && literal == u"\"*\"")) {
+                return ASTNode::simpleNode(*node.wildcard, std::move(tokens));
+            }
+            tokenReader.index = start;
+            return std::nullopt;
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeJsonNull &node) {
+            auto &tokenReader = output.reader();
+            tokenReader.push();
+            auto result = tokenReader.readStringASTNode(node);
+            tokenReader.pop();
+            std::u16string_view str = result.tokens.string();
+            if (str.empty()) [[likely]] {
+                return output.complete(wrapWithError(node, std::move(result), ErrorReasons::emptyNull(ErrorReasonLevel::CONTENT_ERROR, result.tokens)));
+            } else if (str != u"null") [[likely]] {
+                return output.complete(wrapWithError(node, std::move(result), ErrorReasons::invalidNull(ErrorReasonLevel::CONTENT_ERROR, result.tokens, str)));
+            }
+            output.complete(std::move(result));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeCommandName &node) {
+            auto &tokenReader = output.reader();
+            output.complete(tokenReader.readStringASTNode(node));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeLF &node) {
+            auto &tokenReader = output.reader();
+            tokenReader.push();
+            tokenReader.skipToLF();
+            TokensView tokens = tokenReader.collect();
+            std::shared_ptr<ErrorReason> errorReason;
+            if (tokens.hasValue()) [[unlikely]] {
+                errorReason = ErrorReasons::excess(ErrorReasonLevel::EXCESS, tokens, tokens.string());
+            }
+            output.complete(ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason)));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeNamespaceId &node) {
+            auto &tokenReader = output.reader();
+            // namespace:id
+            // 字符串中已经包含冒号，因为冒号不是结束字符
+            size_t index = tokenReader.indexStack.size();
+            auto result = tokenReader.readStringASTNode(node);
+            debugCheckTokenIndex(node, index, tokenReader);
+            if (result.tokens.isEmpty()) [[unlikely]] {
+                return output.complete(wrapWithError(node, std::move(result), ErrorReasons::incomplete(ErrorReasonLevel::INCOMPLETE, result.tokens)));
+            }
+            if (!node.ignoreError.value_or(false)) [[unlikely]] {
+                const TokensView &tokens = result.tokens;
+                std::u16string_view str = tokens.string();
+                XXH64_hash_t strHash = XXH3_64bits(str.data(), str.size() * sizeof(decltype(str)::value_type));
+                if (!node.containsId(tokenReader.idMatches, strHash)) [[unlikely]] {
+                    return output.complete(wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::INCOMPLETE, tokens, str)));
+                }
+            }
+            output.complete(std::move(result));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeNormalId &node) {
+            auto &tokenReader = output.reader();
+            if (auto wildcard = tryParseWildcard(node, tokenReader, true)) {
+                return output.complete(std::move(*wildcard));
+            }
+            tokenReader.push();
+            size_t index = tokenReader.indexStack.size();
+            ASTNode result = node.getNormalIdASTNode(node, tokenReader);
+            debugCheckTokenIndex(node, index, tokenReader);
+            if (node.allowMissingID) [[unlikely]] {
+                if (result.isError()) [[unlikely]] {
+                    tokenReader.restore();
+                    tokenReader.push();
+                    return output.complete(ASTNode::simpleNode(node, tokenReader.collect()));
+                }
+                tokenReader.pop();
+                return output.complete(std::move(result));
+            }
+            tokenReader.pop();
+            if (result.tokens.isEmpty()) [[unlikely]] {
+                return output.complete(wrapWithError(node, std::move(result), ErrorReasons::incomplete(ErrorReasonLevel::INCOMPLETE, result.tokens)));
+            }
+            if (!node.ignoreError.value_or(true)) [[unlikely]] {
+                const TokensView &tokens = result.tokens;
+                std::u16string_view str = tokens.string();
+                XXH64_hash_t strHash = XXH3_64bits(str.data(), str.size() * sizeof(decltype(str)::value_type));
+                if (!tokenReader.idMatches.containsId(node.customContents, strHash)) [[unlikely]] {
+                    return output.complete(wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::INCOMPLETE, tokens, str)));
+                }
+            }
+            output.complete(std::move(result));
+        }
+
+        namespace NodeRelativeFloatType {
+            enum NodeRelativeFloatType : uint8_t {
+                ABSOLUTE_COORDINATE,
+                RELATIVE_WORLD_COORDINATE,
+                LOCAL_COORDINATE,
+            };
+        }// namespace NodeRelativeFloatType
+
+        std::pair<NodeRelativeFloatType::NodeRelativeFloatType, ASTNode>
+        finishRelativeFloat(const Node::NodeWithType &node, TokenReader &tokenReader, ASTNode &&preSymbol) {
+            std::pmr::vector<ASTNode> childNodes(getASTMemoryResource());
+            NodeRelativeFloatType::NodeRelativeFloatType type;
+            if (preSymbol.isError()) [[unlikely]] {
+                type = NodeRelativeFloatType::ABSOLUTE_COORDINATE;
+                tokenReader.restore();
+            } else {
+                if (preSymbol.childNodes[1].isError()) [[likely]] {
+                    type = NodeRelativeFloatType::RELATIVE_WORLD_COORDINATE;
+                } else {
+                    type = NodeRelativeFloatType::LOCAL_COORDINATE;
+                }
+                tokenReader.pop();
+                //空格检测
+                if (tokenReader.ready() && tokenReader.peek()->type == TokenType::SPACE) [[unlikely]] {
+                    childNodes.push_back(std::move(preSymbol));
+                    return {type, ASTNode::andNode(node, std::move(childNodes), tokenReader.collect())};
+                }
+                // 有前缀且没有在空格处结束时，最终必定保留前缀和数值两个子节点。
+                childNodes.reserve(2);
+                childNodes.push_back(preSymbol);
+            }
+            //数值部分
+            tokenReader.push();
+            ASTNode number = tokenReader.readFloatASTNode(node, ASTNodeId::NODE_RELATIVE_FLOAT_NUMBER);
+            std::shared_ptr<ErrorReason> errorReason;
+            if (!number.isError()) [[likely]] {
+                tokenReader.pop();
+            } else if (childNodes.empty()) [[unlikely]] {
+                tokenReader.pop();
+                const TokensView &tokens = number.tokens;
+                errorReason = ErrorReasons::invalidCoordinate(ErrorReasonLevel::TYPE_ERROR, tokens, tokens.string());
+            } else {
+                tokenReader.restore();
+            }
+            childNodes.push_back(std::move(number));
+            ASTNode result = ASTNode::andNode(node, std::move(childNodes), tokenReader.collect(), std::move(errorReason));
+            // 为了获取补全提示，再嵌套一层or节点
+            return {type, ASTNode::orNode(node, ASTNode::children(std::move(result), std::move(preSymbol)), nullptr)};
+        }
+
+        std::shared_ptr<ErrorReason> checkNumber(const TokensView &tokens, std::u16string_view str) {
+            if (str.empty()) [[unlikely]] {
+                return ErrorReasons::emptyRange(ErrorReasonLevel::CONTENT_ERROR, tokens);
+            }
+            for (size_t i = 0; i < str.length(); ++i) {
+                size_t ch = str[i];
+                if ((ch < '0' || ch > '9') && (i != 0 || (ch != '-' && ch != '+'))) [[unlikely]] {
+                    return ErrorReasons::invalidRange(ErrorReasonLevel::CONTENT_ERROR, tokens);
+                }
+            }
+            return nullptr;
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeRange &node) {
+            auto &tokenReader = output.reader();
+            TokensView tokens = tokenReader.readTokenView();
+            std::u16string_view str = tokens.string();
+            std::shared_ptr<ErrorReason> errorReason;
+            size_t index = str.find(u"..");
+            if (index == std::u16string::npos) [[likely]] {
+                errorReason = checkNumber(tokens, str);
+            } else if (index == 0) [[unlikely]] {
+                errorReason = checkNumber(tokens, std::u16string_view(str).substr(2));
+            } else {
+                errorReason = checkNumber(tokens, std::u16string_view(str).substr(0, index));
+                if (errorReason == nullptr && index + 2 < str.length()) [[unlikely]] {
+                    errorReason = checkNumber(tokens, std::u16string_view(str).substr(index + 2));
+                }
+            }
+            output.complete(ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason)));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeString &node) {
+            auto &tokenReader = output.reader();
+            if (node.ignoreLater) [[unlikely]] {
+                //后面的所有内容都算作这个字符串
+                tokenReader.push();
+                tokenReader.skipToLF();
+                TokensView tokens = tokenReader.collect();
+                if (!node.allowMissingString && tokens.isEmpty()) [[unlikely]] {
+                    auto errorReason = ErrorReasons::emptyString(ErrorReasonLevel::INCOMPLETE, tokens);
+                    return output.complete(ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason)));
+                } else {
+                    return output.complete(ASTNode::simpleNode(node, std::move(tokens)));
+                }
+            }
+            tokenReader.push();
+            ASTNode result = tokenReader.readStringASTNode(node);
+            if (node.allowMissingString && result.isError()) [[unlikely]] {
+                tokenReader.restore();
+                tokenReader.push();
+                return output.complete(ASTNode::simpleNode(node, tokenReader.collect()));
+            }
+            tokenReader.pop();
+            if (!node.allowMissingString && result.tokens.isEmpty()) [[unlikely]] {
+                return output.complete(replaceWithError(node, std::move(result), ErrorReasons::emptyString(ErrorReasonLevel::INCOMPLETE, result.tokens)));
+            }
+            if (!node.canContainSpace) [[unlikely]] {
+                if (result.tokens.string().find(' ') != std::u16string::npos) [[unlikely]] {
+                    return output.complete(replaceWithError(node, std::move(result), ErrorReasons::stringContainsSpace(ErrorReasonLevel::CONTENT_ERROR, result.tokens)));
+                }
+                return output.complete(std::move(result));
+            }
+            std::u16string_view str = result.tokens.string();
+            if (str.empty() || str[0] != '"') [[likely]] {
+                return output.complete(std::move(result));
+            }
+            auto convertResult = JsonUtil::DecodedStringView(str);
+            if (convertResult.errorReason != nullptr) [[unlikely]] {
+                convertResult.errorReason->start += result.tokens.startIndex;
+                convertResult.errorReason->end += result.tokens.startIndex;
+                return output.complete(replaceWithError(node, std::move(result), std::move(convertResult.errorReason)));
+            }
+            if (!convertResult.isComplete) [[unlikely]] {
+                return output.complete(replaceWithError(node, std::move(result), ErrorReasons::unclosedString(ErrorReasonLevel::CONTENT_ERROR, result.tokens, str)));
+            }
+            output.complete(std::move(result));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeText &node) {
+            auto &tokenReader = output.reader();
+            tokenReader.skipSpace();
+            size_t index = tokenReader.indexStack.size();
+            auto result = node.getTextASTNode(node, tokenReader);
+            debugCheckTokenIndex(node, index, tokenReader);
+            std::u16string_view str = result.tokens.string();
+            if (str != node.data->name) [[unlikely]] {
+                if (str.empty()) [[unlikely]] {
+                    return output.complete(wrapWithError(node, std::move(result), ErrorReasons::incomplete(ErrorReasonLevel::CONTENT_ERROR, result.tokens)));
+                } else {
+                    return output.complete(wrapWithError(node, std::move(result), ErrorReasons::unknownMeaning(ErrorReasonLevel::CONTENT_ERROR, result.tokens, str)));
+                }
+            }
+            output.complete(std::move(result));
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeSingleSymbol &node) {
+            auto &tokenReader = output.reader();
+            // 直接生成符号诊断，避免先构造通用类型错误的 AST，再用符号错误替换。
+            TokensView tokens = tokenReader.readTokenView();
+            const Token *token = tokens.isEmpty() ? nullptr : &tokens[0];
+            std::shared_ptr<ErrorReason> errorReason;
+            if (token == nullptr) [[unlikely]] {
+                errorReason = ErrorReasons::requireSymbol(ErrorReasonLevel::INCOMPLETE, tokens, node.symbol);
+            } else if (token->type != TokenType::SYMBOL) [[unlikely]] {
+                errorReason = ErrorReasons::symbolTypeMismatch(ErrorReasonLevel::TYPE_ERROR, tokens, node.symbol, token->content);
+            } else if (token->content.size() != 1 || token->content[0] != node.symbol) [[unlikely]] {
+                errorReason = ErrorReasons::symbolContentMismatch(ErrorReasonLevel::CONTENT_ERROR, tokens, node.symbol, token->content);
+            }
+            output.complete(ASTNode::simpleNode(node, std::move(tokens), std::move(errorReason)));
+        }
+
+        template<bool isJson>
+        void startNode(ParseOutput &output, const Node::NodeTemplateBoolean<isJson> &node) {
+            auto &tokenReader = output.reader();
+            ASTNode astNode = tokenReader.readStringASTNode(node);
+            std::u16string_view str = astNode.tokens.string();
+            if (str == u"true" || str == u"false") [[likely]] {
+                return output.complete(std::move(astNode));
+            }
+            output.complete(wrapWithError(node, std::move(astNode), ErrorReasons::invalidBoolean(ErrorReasonLevel::CONTENT_ERROR, astNode.tokens, str)));
+        }
+
+        template<class T, bool isJson>
+        void startNode(ParseOutput &output, const Node::NodeTemplateNumber<T, isJson> &node) {
+            auto &tokenReader = output.reader();
+            if constexpr (std::numeric_limits<T>::is_integer) {
+                return output.complete(tokenReader.readIntegerASTNode(node));
+            } else {
+                return output.complete(tokenReader.readFloatASTNode(node));
+            }
+        }
+
+        void startNode(ParseOutput &output, const Node::NodeInteger &node) {
+            auto &tokenReader = output.reader();
+            if (auto wildcard = tryParseWildcard(node, tokenReader)) {
+                return output.complete(std::move(*wildcard));
+            }
+            output.complete(tokenReader.readIntegerASTNode(node));
+        }
+
+        std::optional<size_t> countListChildren(const Node::NodeList &node, const TokenReader &reader) {
+            if (node.nodeLeft.nodeTypeId != Node::NodeTypeId::SINGLE_SYMBOL ||
+                node.nodeRight.nodeTypeId != Node::NodeTypeId::SINGLE_SYMBOL ||
+                node.nodeSeparator.nodeTypeId != Node::NodeTypeId::SINGLE_SYMBOL) return std::nullopt;
+            const auto left = static_cast<const Node::NodeSingleSymbol *>(node.nodeLeft.data)->symbol;
+            const auto right = static_cast<const Node::NodeSingleSymbol *>(node.nodeRight.data)->symbol;
+            const auto separator = static_cast<const Node::NodeSingleSymbol *>(node.nodeSeparator.data)->symbol;
+            if (!((left == u'[' && right == u']') || (left == u'{' && right == u'}')) || separator != u',') return std::nullopt;
+
+            // 首项已成功，剩余每个顶层逗号对应分隔符和元素两项，最后是右括号。
+            // 引号内的逗号和括号是 STRING token，不参与计数。异常括号或深层嵌套
+            // 保留原来的增长路径；不按输入字符数预估容量，也不改变解析游标。
+            std::array<char16_t, 32> openings;
+            size_t depth = 0, separators = 0;
+            const auto &tokens = reader.lexerResult->allTokens;
+            for (size_t i = reader.index; i < tokens.size(); ++i) {
+                const auto &token = tokens[i];
+                if (token.type == TokenType::LF) return std::nullopt;
+                if (token.type != TokenType::SYMBOL) continue;
+                const auto ch = token.content[0];
+                if (depth == 0 && ch == right) return separators * 2 + 3;
+                if (ch == u'[' || ch == u'{') {
+                    if (depth == openings.size()) return std::nullopt;
+                    openings[depth++] = ch;
+                } else if (ch == u']' || ch == u'}') {
+                    if (depth == 0 || (openings[depth - 1] == u'[' ? ch != u']' : ch != u'}')) return std::nullopt;
+                    --depth;
+                } else if (depth == 0 && ch == separator) {
+                    ++separators;
+                }
+            }
+            return std::nullopt;
+        }
 
         using Frame = ParseMachine::Frame;
 
@@ -659,28 +662,21 @@ namespace CHelper::Parser {
             return ASTNode::simpleNode(node, std::move(tokens), std::move(error));
         }
 
-        ASTNode parseWrappedLeaf(const Node::NodeWrapped &node, TokenReader &reader, LeafParser leaf) {
-            const auto expectedDepth = reader.indexStack.size();
-            auto result = leaf(node.innerNode, reader);
-            debugCheckTokenIndex(node.innerNode, expectedDepth, reader);
-            return result;
-        }
-
-        void startWrapped(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeWrapped>(request.node);
+        void startNode(ParseMachine &m, const Node::NodeWrapped &node, bool requireSpace) {
             const bool requireSpaceAfter = node.getNodeSerializable().getIsMustAfterSpace();
-            if (!consumeWrappedSpace(node, m.reader(), request.requireSpace || requireSpaceAfter)) {
-                m.result.emplace(missingWrappedSpace(node, m.reader()));
+            if (!consumeWrappedSpace(node, m.reader(), requireSpace || requireSpaceAfter)) {
+                m.complete(missingWrappedSpace(node, m.reader()));
                 return;
             }
             m.reader().push();
-            if (const auto leaf = leafParsers[node.innerNode.nodeTypeId]) {
-                auto child = parseWrappedLeaf(node, m.reader(), leaf);
-                if (child.isError() || node.nextNodes.empty()) {
-                    m.result.emplace(ASTNode::andNode(node, ASTNode::children(std::move(child)), m.reader().collect()));
+            const auto expectedDepth = m.reader().indexStack.size();
+            if (m.read(node.innerNode)) {
+                debugCheckTokenIndex(node.innerNode, expectedDepth, m.reader());
+                if (m.result->isError() || node.nextNodes.empty()) {
+                    m.complete(ASTNode::andNode(node, ASTNode::children(std::move(*m.result)), m.reader().collect()));
                     return;
                 }
-                m.saved.push_back(std::move(child));
+                m.save();
                 auto &frame = m.begin(node, resumeWrappedBranch);
                 frame.requireSpace = requireSpaceAfter;
                 frame.children.reserve(node.nextNodes.size());
@@ -689,8 +685,7 @@ namespace CHelper::Parser {
             }
             auto &frame = m.begin(node, resumeWrappedValue);
             frame.requireSpace = requireSpaceAfter;
-            frame.tokenDepth = m.reader().indexStack.size();
-            m.read(node.innerNode);
+            frame.tokenDepth = expectedDepth;
         }
 
         void resumeCommand(ParseMachine &m, Frame &frame) {
@@ -699,8 +694,7 @@ namespace CHelper::Parser {
                                       m.reader().collect(), nullptr, ASTNodeId::NODE_COMMAND_COMMAND));
         }
 
-        void startCommand(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeCommand>(request.node);
+        void startNode(ParseMachine &m, const Node::NodeCommand &node) {
             auto &reader = m.reader();
             reader.push();
             const size_t start = reader.index;
@@ -717,8 +711,8 @@ namespace CHelper::Parser {
             if (name.tokens.isEmpty()) {
                 auto tokens = reader.collect();
                 auto error = ErrorReasons::emptyCommandName(ErrorReasonLevel::CONTENT_ERROR, tokens);
-                m.result.emplace(ASTNode::andNode(node, ASTNode::children(std::move(name)), std::move(tokens),
-                                                  std::move(error), ASTNodeId::NODE_COMMAND_COMMAND));
+                m.complete(ASTNode::andNode(node, ASTNode::children(std::move(name)), std::move(tokens),
+                                            std::move(error), ASTNodeId::NODE_COMMAND_COMMAND));
                 return;
             }
 
@@ -747,8 +741,8 @@ namespace CHelper::Parser {
             }
             auto tokens = reader.collect();
             auto error = ErrorReasons::unknownCommand(ErrorReasonLevel::CONTENT_ERROR, tokens, text);
-            m.result.emplace(ASTNode::andNode(node, ASTNode::children(std::move(name)), std::move(tokens),
-                                              std::move(error), ASTNodeId::NODE_COMMAND_COMMAND));
+            m.complete(ASTNode::andNode(node, ASTNode::children(std::move(name)), std::move(tokens),
+                                        std::move(error), ASTNodeId::NODE_COMMAND_COMMAND));
         }
 
         void nextCommandVariant(ParseMachine &m, Frame &frame);
@@ -774,8 +768,7 @@ namespace CHelper::Parser {
             m.read(*node.startNodes[frame.children.size()], true);
         }
 
-        void startCommandVariants(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodePerCommand>(request.node);
+        void startNode(ParseMachine &m, const Node::NodePerCommand &node) {
             auto &frame = m.begin(node, resumeCommandVariant);
             frame.children.reserve(node.startNodes.size());
             nextCommandVariant(m, frame);
@@ -796,8 +789,7 @@ namespace CHelper::Parser {
             m.read(node.nodeElement);
         }
 
-        void startRepeat(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeRepeat>(request.node);
+        void startNode(ParseMachine &m, const Node::NodeRepeat &node) {
             m.reader().push();
             m.begin(node, resumeRepeat).cursor = m.reader().index;
             m.read(node.nodeElement);
@@ -834,103 +826,104 @@ namespace CHelper::Parser {
             }
         }
 
-        std::optional<ASTNode> readFirstLeaf(const Node::NodeWithType &first, TokenReader &reader) {
-            if (first.nodeTypeId == Node::NodeTypeId::WRAPPED) {
-                const auto &wrapped = asNode<Node::NodeWrapped>(first);
-                if (wrapped.nextNodes.empty()) {
-                    if (const auto leaf = leafParsers[wrapped.innerNode.nodeTypeId]) {
-                        if (!consumeWrappedSpace(wrapped, reader, wrapped.getNodeSerializable().getIsMustAfterSpace())) {
-                            return missingWrappedSpace(wrapped, reader);
-                        }
-                        reader.push();
-                        auto child = parseWrappedLeaf(wrapped, reader, leaf);
-                        return ASTNode::andNode(wrapped, ASTNode::children(std::move(child)), reader.collect());
-                    }
-                }
-            } else if (auto leaf = leafParsers[first.nodeTypeId]) {
-                return leaf(first, reader);
-            }
-            return std::nullopt;
-        }
-
-        void startAnd(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeAnd>(request.node);
+        void startNode(ParseMachine &m, const Node::NodeAnd &node) {
             m.reader().push();
             if (node.childNodes.empty()) {
-                m.result.emplace(ASTNode::andNode(node, ASTNode::children(), m.reader().collect()));
+                m.complete(ASTNode::andNode(node, ASTNode::children(), m.reader().collect()));
                 return;
             }
             const auto &first = node.childNodes.front();
-            if (auto result = readFirstLeaf(first, m.reader())) {
-                // 首个叶节点失败时保留原诊断和子树，并直接结束该候选。
-                if (result->isError()) {
-                    m.result.emplace(ASTNode::andNode(node, ASTNode::children(std::move(*result)), m.reader().collect()));
+            if (m.read(first)) {
+                // 首个子节点当场失败时，直接结束当前分支并保留原诊断。
+                if (m.result->isError()) {
+                    m.complete(ASTNode::andNode(node, ASTNode::children(std::move(*m.result)), m.reader().collect()));
                     return;
                 }
-                m.result.emplace(std::move(*result));
                 auto &frame = m.begin(node, resumeAnd);
                 resumeAnd(m, frame);
             } else {
                 m.begin(node, resumeAnd);
-                m.read(first);
             }
         }
 
-        void resumeOr(ParseMachine &m, Frame &frame) {
-            const auto &node = asNode<Node::NodeOr>(frame.node);
+        bool addOrBranch(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &children) {
             const bool accepted = node.isUseFirst && !m.result->isError();
-            frame.children.push_back(std::move(*m.result));
+            children.push_back(std::move(*m.result));
             if (!node.isAttachToEnd) m.branchEnds.push_back(m.reader().index);
             m.reader().restore();
-            if (!accepted && frame.children.size() < node.childNodes.size()) {
+            return !accepted && children.size() < node.childNodes.size();
+        }
+
+        // 连续处理立即得到结果的分支，遇到复合子节点时才返回解析循环。
+        bool readOrBranches(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &children) {
+            do {
                 m.reader().push();
-                m.read(node.childNodes[frame.children.size()]);
-                return;
-            }
+                if (!m.read(node.childNodes[children.size()])) return false;
+            } while (addOrBranch(m, node, children));
+            return true;
+        }
+
+        ASTNode makeOrResult(ParseMachine &m, const Node::NodeOr &node, std::pmr::vector<ASTNode> &&children, size_t mark) {
             if (node.isAttachToEnd) {
                 m.reader().push();
                 m.reader().skipToLF();
                 const auto tokens = m.reader().collect();
-                m.finish(ASTNode::orNode(node, std::move(frame.children), tokens, node.defaultErrorReason, node.nodeId));
-            } else {
-                auto result = ASTNode::orNode(node, std::move(frame.children), nullptr, node.defaultErrorReason, node.nodeId);
-                m.reader().index = m.branchEnds[frame.mark + result.whichBest];
-                m.branchEnds.resize(frame.mark);
-                m.finish(std::move(result));
+                return ASTNode::orNode(node, std::move(children), tokens, node.defaultErrorReason, node.nodeId);
+            }
+            auto result = ASTNode::orNode(node, std::move(children), nullptr, node.defaultErrorReason, node.nodeId);
+            m.reader().index = m.branchEnds[mark + result.whichBest];
+            m.branchEnds.resize(mark);
+            return result;
+        }
+
+        void resumeOr(ParseMachine &m, Frame &frame) {
+            const auto &node = asNode<Node::NodeOr>(frame.node);
+            if (!addOrBranch(m, node, frame.children) || readOrBranches(m, node, frame.children)) {
+                m.finish(makeOrResult(m, node, std::move(frame.children), frame.mark));
             }
         }
 
-        void resumeSingleOr(ParseMachine &m, Frame &frame) {
-            const auto &node = asNode<Node::NodeOr>(frame.node);
+        ASTNode makeSingleOrResult(ParseMachine &m, const Node::NodeOr &node) {
             auto child = ASTNode::children(std::move(*m.result));
             if (node.isAttachToEnd) {
                 m.reader().restore();
                 m.reader().push();
                 m.reader().skipToLF();
                 const auto tokens = m.reader().collect();
-                m.finish(ASTNode::orNode(node, std::move(child), tokens, node.defaultErrorReason, node.nodeId));
-            } else {
-                // 唯一分支的结束位置就是最终游标。
-                m.reader().pop();
-                m.finish(ASTNode::orNode(node, std::move(child), nullptr, node.defaultErrorReason, node.nodeId));
+                return ASTNode::orNode(node, std::move(child), tokens, node.defaultErrorReason, node.nodeId);
             }
+            m.reader().pop();
+            return ASTNode::orNode(node, std::move(child), nullptr, node.defaultErrorReason, node.nodeId);
         }
 
-        void startOr(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeOr>(request.node);
+        void resumeSingleOr(ParseMachine &m, Frame &frame) {
+            m.finish(makeSingleOrResult(m, asNode<Node::NodeOr>(frame.node)));
+        }
+
+        void startNode(ParseMachine &m, const Node::NodeOr &node) {
 #if CHelperDebug
             if (node.childNodes.empty()) [[unlikely]]
                 throw std::runtime_error("OR node must have at least one child node");
 #endif
             if (node.childNodes.size() == 1) {
-                m.begin(node, resumeSingleOr);
+                m.reader().push();
+                if (m.read(node.childNodes.front())) {
+                    m.complete(makeSingleOrResult(m, node));
+                } else {
+                    m.begin(node, resumeSingleOr);
+                }
+                return;
+            }
+            const auto mark = m.branchEnds.size();
+            auto children = ASTNode::children();
+            if (!node.isUseFirst) children.reserve(node.childNodes.size());
+            if (readOrBranches(m, node, children)) {
+                m.complete(makeOrResult(m, node, std::move(children), mark));
             } else {
                 auto &frame = m.begin(node, resumeOr);
-                frame.mark = m.branchEnds.size();
-                if (!node.isUseFirst) frame.children.reserve(node.childNodes.size());
+                frame.mark = mark;
+                frame.children = std::move(children);
             }
-            m.reader().push();
-            m.read(node.childNodes.front());
         }
 
         void resumeListSeparator(ParseMachine &m, Frame &frame);
@@ -1012,10 +1005,10 @@ namespace CHelper::Parser {
             m.read(asNode<Node::NodeList>(frame.node).nodeElementOrRight);
         }
 
-        void startList(ParseMachine &m, ParseRequest request) {
+        void startNode(ParseMachine &m, const Node::NodeList &node) {
             m.reader().push();
-            m.begin(request.node, resumeListLeft);
-            m.read(asNode<Node::NodeList>(request.node).nodeLeft);
+            m.begin(node, resumeListLeft);
+            m.read(node.nodeLeft);
         }
 
         void resumeWrapper(ParseMachine &m, Frame &frame) {
@@ -1023,34 +1016,36 @@ namespace CHelper::Parser {
         }
 
         void startWrapper(ParseMachine &m, const Node::NodeWithType &wrapper, const Node::NodeWithType &child) {
-            m.begin(wrapper, resumeWrapper);
-            m.read(child);
+            if (m.read(child)) {
+                m.complete(wrapChild(wrapper, std::move(*m.result)));
+            } else {
+                m.begin(wrapper, resumeWrapper);
+            }
         }
 
-        void startJsonElement(ParseMachine &m, ParseRequest request) {
-            startWrapper(m, request.node, asNode<Node::NodeJsonElement>(request.node).start);
+        void startNode(ParseMachine &m, const Node::NodeJsonElement &node) {
+            startWrapper(m, node, node.start);
         }
 
-        void startJsonObject(ParseMachine &m, ParseRequest request) {
-            startWrapper(m, request.node, asNode<Node::NodeJsonObject>(request.node).nodeList);
+        void startNode(ParseMachine &m, const Node::NodeJsonObject &node) {
+            startWrapper(m, node, node.nodeList);
         }
 
-        void startJson(ParseMachine &m, ParseRequest request) {
-            startWrapper(m, request.node, asNode<Node::NodeJson>(request.node).nodeJson);
+        void startNode(ParseMachine &m, const Node::NodeJson &node) {
+            startWrapper(m, node, node.nodeJson);
         }
 
-        void startIntegerWithUnit(ParseMachine &m, ParseRequest request) {
-            startWrapper(m, request.node, asNode<Node::NodeIntegerWithUnit>(request.node).nodeIntegerMaybeHaveUnit);
+        void startNode(ParseMachine &m, const Node::NodeIntegerWithUnit &node) {
+            startWrapper(m, node, node.nodeIntegerMaybeHaveUnit);
         }
 
-        void startAny(ParseMachine &m, ParseRequest request) {
-            startWrapper(m, request.node, asNode<Node::NodeAny>(request.node).nodeAny);
+        void startNode(ParseMachine &m, const Node::NodeAny &node) {
+            startWrapper(m, node, node.nodeAny);
         }
 
-        void startSelector(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeTargetSelector>(request.node);
-            if (auto wildcard = Parser<Node::NodeWildcardArgument>::tryParseWildcard(node, m.reader())) {
-                m.result.emplace(std::move(*wildcard));
+        void startNode(ParseMachine &m, const Node::NodeTargetSelector &node) {
+            if (auto wildcard = tryParseWildcard(node, m.reader())) {
+                m.complete(std::move(*wildcard));
                 return;
             }
             startWrapper(m, node, node.nodeTargetSelector);
@@ -1082,8 +1077,7 @@ namespace CHelper::Parser {
             m.read(Node::NodeJsonList::nodeAllList);
         }
 
-        void startJsonList(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeJsonList>(request.node);
+        void startNode(ParseMachine &m, const Node::NodeJsonList &node) {
             if (node.nodeList.has_value()) {
                 m.reader().push();
                 m.begin(node, resumeSpecifiedJsonList);
@@ -1135,30 +1129,44 @@ namespace CHelper::Parser {
             m.read(entryFor(frame.node).nodeSeparator);
         }
 
-        void startEntry(ParseMachine &m, ParseRequest request) {
+        void startEntry(ParseMachine &m, const Node::NodeWithType &node) {
             m.reader().push();
-            m.begin(request.node, resumeEntryKey);
-            m.read(entryFor(request.node).nodeKey);
+            m.begin(node, resumeEntryKey);
+            m.read(entryFor(node).nodeKey);
         }
 
-        void resumeOptional(ParseMachine &m, Frame &frame) {
+        void startNode(ParseMachine &m, const Node::NodeEntry &node) {
+            startEntry(m, node);
+        }
+
+        void startNode(ParseMachine &m, const Node::NodeJsonEntry &node) {
+            startEntry(m, node);
+        }
+
+        ASTNode makeOptionalResult(ParseMachine &m, const Node::NodeWithType &node) {
             const auto &value = *m.result;
             if (!value.isError() || std::ranges::any_of(value.errorReasons, [&](const auto &error) {
                     return error->start > value.tokens.startIndex;
                 })) {
-                m.finish(ASTNode::andNode(frame.node, ASTNode::children(std::move(*m.result)), m.reader().collect()));
-                return;
+                return ASTNode::andNode(node, ASTNode::children(std::move(*m.result)), m.reader().collect());
             }
             m.reader().restore();
             TokensView tokens(m.reader().lexerResult, m.reader().index, m.reader().index);
-            m.finish(ASTNode::orNode(frame.node, ASTNode::children(ASTNode::simpleNode(frame.node, tokens), std::move(*m.result)), tokens));
+            return ASTNode::orNode(node, ASTNode::children(ASTNode::simpleNode(node, tokens), std::move(*m.result)), tokens);
         }
 
-        void startOptional(ParseMachine &m, ParseRequest request) {
+        void resumeOptional(ParseMachine &m, Frame &frame) {
+            m.finish(makeOptionalResult(m, frame.node));
+        }
+
+        void startNode(ParseMachine &m, const Node::NodeOptional &node) {
             m.reader().push();
             m.reader().skipSpace();
-            m.begin(request.node, resumeOptional);
-            m.read(asNode<Node::NodeOptional>(request.node).optionalNode);
+            if (m.read(node.optionalNode)) {
+                m.complete(makeOptionalResult(m, node));
+            } else {
+                m.begin(node, resumeOptional);
+            }
         }
 
         void resumeBlockState(ParseMachine &m, Frame &frame) {
@@ -1203,10 +1211,10 @@ namespace CHelper::Parser {
             m.read(Node::NodeBlock::nodeBlockStateLeftBracket);
         }
 
-        void startBlock(ParseMachine &m, ParseRequest request) {
+        void startNode(ParseMachine &m, const Node::NodeBlock &node) {
             m.reader().push();
-            m.begin(request.node, resumeBlockId);
-            m.read(asNode<Node::NodeBlock>(request.node).nodeBlockId);
+            m.begin(node, resumeBlockId);
+            m.read(node.nodeBlockId);
         }
 
         void nextItemOption(ParseMachine &m, Frame &frame);
@@ -1279,10 +1287,10 @@ namespace CHelper::Parser {
             nextItemOption(m, frame);
         }
 
-        void startItem(ParseMachine &m, ParseRequest request) {
+        void startNode(ParseMachine &m, const Node::NodeItem &node) {
             m.reader().push();
-            m.begin(request.node, resumeItemId);
-            m.read(asNode<Node::NodeItem>(request.node).nodeItemId);
+            m.begin(node, resumeItemId);
+            m.read(node.nodeItemId);
         }
 
         void resumeEqualValue(ParseMachine &m, Frame &frame) {
@@ -1324,10 +1332,10 @@ namespace CHelper::Parser {
                                                      : Node::NodeWithType(Node::NodeEqualEntry::nodeEqual));
         }
 
-        void startEqualEntry(ParseMachine &m, ParseRequest request) {
+        void startNode(ParseMachine &m, const Node::NodeEqualEntry &node) {
             m.reader().push();
-            m.begin(request.node, resumeEqualKey);
-            m.read(asNode<Node::NodeEqualEntry>(request.node).nodeKey);
+            m.begin(node, resumeEqualKey);
+            m.read(node.nodeKey);
         }
 
         void readCoordinatePrefix(ParseMachine &m) {
@@ -1347,8 +1355,8 @@ namespace CHelper::Parser {
             }
         }
 
-        void startRelativeFloat(ParseMachine &m, ParseRequest request) {
-            m.begin(request.node, resumeRelativeFloat);
+        void startNode(ParseMachine &m, const Node::NodeRelativeFloat &node) {
+            m.begin(node, resumeRelativeFloat);
             readCoordinatePrefix(m);
         }
 
@@ -1376,9 +1384,9 @@ namespace CHelper::Parser {
             }
         }
 
-        void startPosition(ParseMachine &m, ParseRequest request) {
+        void startNode(ParseMachine &m, const Node::NodePosition &node) {
             m.reader().push();
-            m.begin(request.node, resumePosition).children.reserve(3);
+            m.begin(node, resumePosition).children.reserve(3);
             readCoordinatePrefix(m);
         }
 
@@ -1402,8 +1410,7 @@ namespace CHelper::Parser {
             m.readInput();
         }
 
-        void startJsonString(ParseMachine &m, ParseRequest request) {
-            const auto &node = asNode<Node::NodeJsonString>(request.node);
+        void startNode(ParseMachine &m, const Node::NodeJsonString &node) {
             auto tokens = m.reader().readTokenView();
             const auto text = tokens.string();
             std::shared_ptr<ErrorReason> error;
@@ -1413,7 +1420,7 @@ namespace CHelper::Parser {
                 error = ErrorReasons::quotedStringRequired(ErrorReasonLevel::CONTENT_ERROR, tokens, text);
             }
             if (text.empty() || text[0] != '"' || !node.data.has_value() || node.data->nodes.empty()) {
-                m.result.emplace(ASTNode::simpleNode(node, std::move(tokens), std::move(error)));
+                m.complete(ASTNode::simpleNode(node, std::move(tokens), std::move(error)));
                 return;
             }
 
@@ -1422,68 +1429,121 @@ namespace CHelper::Parser {
                 decoded.errorReason->start += tokens.startIndex;
                 decoded.errorReason->end += tokens.startIndex;
                 auto child = ASTNode::simpleNode(node, tokens, decoded.errorReason);
-                m.result.emplace(ASTNode::andNode(node, ASTNode::children(std::move(child)), std::move(tokens),
-                                                  std::move(error), ASTNodeId::NODE_STRING_INNER));
+                m.complete(ASTNode::andNode(node, ASTNode::children(std::move(child)), std::move(tokens),
+                                            std::move(error), ASTNodeId::NODE_STRING_INNER));
                 return;
             }
-            m.begin(request.node, readDecodedInput);
+            m.begin(node, readDecodedInput);
             m.enterInput(node.nodeData, std::move(decoded), std::move(tokens), std::move(error));
         }
 
+        struct NodeHandler {
+            StartNode start;
+            bool immediate;
+        };
 
-        using Start = void (*)(ParseMachine &, ParseRequest);
+        template<class NodeType>
+        constexpr NodeHandler makeNodeHandler() {
+            using Immediate = void (*)(ParseOutput &, const NodeType &);
+            using Deferred = void (*)(ParseMachine &, const NodeType &);
+            using WithSpace = void (*)(ParseMachine &, const NodeType &, bool);
+            constexpr bool immediate = requires { static_cast<Immediate>(startNode); };
+            constexpr bool deferred = requires { static_cast<Deferred>(startNode); };
+            constexpr bool withSpace = requires { static_cast<WithSpace>(startNode); };
+            static_assert(immediate + deferred + withSpace == 1, "Each grammar node must have exactly one parser");
+            return {+[](ParseMachine &machine, ParseRequest request) {
+                        const auto &node = asNode<NodeType>(request.node);
+                        if constexpr (immediate) {
+                            startNode(static_cast<ParseOutput &>(machine), node);
+                        } else if constexpr (withSpace) {
+                            startNode(machine, node, request.requireSpace);
+                        } else {
+                            startNode(machine, node);
+                        }
+                    },
+                    immediate};
+        }
 
-        constexpr auto compositeParsers = [] {
-            using namespace Node::NodeTypeId;
-            std::array<Start, NodeTypeIdCount> result{};
-            result[WRAPPED] = startWrapped;
-            result[COMMAND] = startCommand;
-            result[PER_COMMAND] = startCommandVariants;
-            result[REPEAT] = startRepeat;
-            result[AND] = startAnd;
-            result[OR] = startOr;
-            result[LIST] = startList;
-            result[JSON_ELEMENT] = startJsonElement;
-            result[JSON_OBJECT] = startJsonObject;
-            result[JSON] = startJson;
-            result[INTEGER_WITH_UNIT] = startIntegerWithUnit;
-            result[ANY] = startAny;
-            result[TARGET_SELECTOR] = startSelector;
-            result[JSON_LIST] = startJsonList;
-            result[ENTRY] = startEntry;
-            result[JSON_ENTRY] = startEntry;
-            result[OPTIONAL] = startOptional;
-            result[BLOCK] = startBlock;
-            result[ITEM] = startItem;
-            result[EQUAL_ENTRY] = startEqualEntry;
-            result[RELATIVE_FLOAT] = startRelativeFloat;
-            result[POSITION] = startPosition;
-            result[JSON_STRING] = startJsonString;
-            return result;
+        constexpr auto nodeHandlers = [] {
+            std::array<NodeHandler, Node::NodeTypeId::NodeTypeIdCount> handlers{};
+            Node::forEachNodeType([&]<class NodeType>() {
+                handlers[NodeType::nodeTypeId] = makeNodeHandler<NodeType>();
+            });
+            return handlers;
         }();
 
-        static_assert([] {
-            for (size_t i = 0; i < leafParsers.size(); ++i) {
-                if ((leafParsers[i] == nullptr) == (compositeParsers[i] == nullptr)) return false;
-            }
-            return true;
-        }(),
-                      "Each grammar node must have exactly one parser");
+        const NodeHandler &handlerFor(const Node::NodeWithType &node) {
+#if CHelperDebug
+            if (node.nodeTypeId >= nodeHandlers.size()) [[unlikely]]
+                throw std::runtime_error("invalid nodeTypeId");
+            if (node.data == nullptr) [[unlikely]]
+                throw std::runtime_error("node data is null");
+#endif
+            return nodeHandlers[node.nodeTypeId];
+        }
 
-        ASTNode parseNodes(const Node::NodeWithType &root, TokenReader &reader) {
-            ParseMachine machine(reader);
-            machine.read(root);
-            while (machine.request.has_value() || !machine.frames.empty()) {
-                if (machine.request.has_value()) {
-                    const auto request = *machine.request;
-                    machine.request.reset();
-                    compositeParsers[request.node.nodeTypeId](machine, request);
+        bool ParseMachine::read(const Node::NodeWithType &node, bool requireSpace) {
+            const auto &handler = handlerFor(node);
+            if (handler.immediate) {
+                handler.start(*this, {node, requireSpace});
+                return true;
+            }
+            result.reset();
+            const auto bit = typeBit(node.nodeTypeId);
+            if ((activeTypes & bit) != 0) {
+                request = {node, requireSpace};
+                // 调用退出的顺序是从内到外。先留出连续槽位，按倒序填入。
+                // 正在恢复的最外层续帧已经占有槽位，不重复保存。
+                const auto directCount = static_cast<size_t>(std::popcount(activeTypes)) - resuming;
+                nextSuspendedSlot = frames.reservePending(directCount);
+                pending = handler.start;
+                return false;
+            }
+            startDirectly(handler.start, {node, requireSpace}, bit);
+            return pending == nullptr;
+        }
+
+        void ParseMachine::continueFrame(std::optional<Frame> &frame) {
+            while (frame && pending == nullptr) {
+                frame->resume(*this, *frame);
+            }
+        }
+
+        void ParseMachine::startDirectly(StartNode start, ParseRequest next, uint64_t bit) {
+            std::optional<Frame> frame;
+            auto *parent = std::exchange(currentFrame, &frame);
+            activeTypes |= bit;
+            start(*this, next);
+            continueFrame(frame);
+            if (pending != nullptr) frames.store(--nextSuspendedSlot, std::move(frame));
+            activeTypes &= ~bit;
+            currentFrame = parent;
+        }
+
+        void ParseMachine::resumeDirectly() {
+            auto &frame = frames.back();
+            if (frame) {
+                currentFrame = &frame;
+                activeTypes = typeBit(frame->node.nodeTypeId);
+                resuming = true;
+                continueFrame(frame);
+                resuming = false;
+                activeTypes = 0;
+                currentFrame = nullptr;
+            }
+            if (pending == nullptr) frames.pop();
+        }
+
+        ASTNode ParseMachine::run(const Node::NodeWithType &root) {
+            read(root);
+            while (pending != nullptr || !frames.empty()) {
+                if (const auto start = std::exchange(pending, nullptr)) {
+                    startDirectly(start, request, typeBit(request.node.nodeTypeId));
                 } else {
-                    auto &frame = machine.frames.back();
-                    frame.resume(machine, frame);
+                    resumeDirectly();
                 }
             }
-            return std::move(*machine.result);
+            return std::move(*result);
         }
 
     }// namespace
@@ -1493,7 +1553,7 @@ namespace CHelper::Parser {
         InnerLexerScope lexerScope;
         TokenReader tokenReader(lexerScope.lex(content));
         const size_t index = tokenReader.indexStack.size();
-        auto result = parseNodes(mainNode, tokenReader);
+        auto result = ParseMachine(tokenReader).run(mainNode);
         debugCheckTokenIndex(mainNode, index, tokenReader);
         return result;
     }
