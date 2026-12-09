@@ -123,11 +123,12 @@ namespace CHelper {
 
     std::optional<std::pair<std::u16string, size_t>>
     CommandContext::applySuggestion(size_t index, size_t which) const {
-        std::vector<AutoSuggestion::Suggestion> suggestions = getSuggestions(index);
-        if (which >= suggestions.size()) [[unlikely]] {
+        const auto suggestions = AutoSuggestion::getSuggestions(astNode, index);
+        const auto *suggestion = suggestions.get(which);
+        if (suggestion == nullptr) [[unlikely]] {
             return std::nullopt;
         }
-        return applySuggestion(suggestions[which]);
+        return applySuggestion(*suggestion);
     }
 
     std::pair<std::u16string, size_t> CommandContext::applySuggestion(const AutoSuggestion::Suggestion &suggestion) const {

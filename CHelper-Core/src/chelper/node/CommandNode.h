@@ -156,16 +156,20 @@ namespace CHelper {
                   min(min),
                   max(max) {}
 
-            static auto str2number(const std::string &str, char *&end) {
+            static auto str2number(const char *str, char *&end) {
                 if constexpr (std::numeric_limits<T>::is_integer) {
-                    return std::strtoimax(str.c_str(), &end, 10);
+                    return std::strtoimax(str, &end, 10);
                 } else if constexpr (std::is_same<T, float>()) {
-                    return std::strtof(str.c_str(), &end);
+                    return std::strtof(str, &end);
                 } else if constexpr (std::is_same<T, double>()) {
-                    return std::strtod(str.c_str(), &end);
+                    return std::strtod(str, &end);
                 } else if constexpr (std::is_same<T, long double>()) {
-                    return std::strtold(str.c_str(), &end);
+                    return std::strtold(str, &end);
                 }
+            }
+
+            static auto str2number(const std::string &str, char *&end) {
+                return str2number(str.c_str(), end);
             }
         };
 

@@ -393,7 +393,7 @@ namespace CHelper::serialization {
             NodeReadContext ctx;
             ctx.createStage = Node::NodeCreateStage::JSON_NODE;
             ctx.cpackMemory = cpackMemory;
-            CPackData cpackData;
+            std::pmr::vector<GrammarEntry> grammar{CPackMemoryRouter::getAllocationResource()};
             auto it = data.data();
             const auto end = it + data.size();
             //段名条目压入后随作用域自动弹出：解析失败时 trail 末尾即出错段，
@@ -406,33 +406,25 @@ namespace CHelper::serialization {
                 }
             };
             // 先读旧格式的公共前缀；Grammar 作为尾部资源读取，因而旧二进制仍可被识别到资源末尾。
-            readSection(cpackData.manifest, "manifest");
-            readSection(cpackData.normalIds, "normal id data");
-            readSection(cpackData.namespaceIds, "namespace id data");
-            readSection(cpackData.itemIds, "item id data");
-            readSection(cpackData.blockIds, "block id data");
-            readSection(cpackData.jsonNodes, "json data");
-            readSection(cpackData.repeatNodeData, "repeat data");
-            readSection(cpackData.commands, "command data");
+            readSection(cpack->manifest, "manifest");
+            readSection(cpack->normalIds, "normal id data");
+            readSection(cpack->namespaceIds, "namespace id data");
+            readSection(cpack->itemIds, "item id data");
+            readSection(cpack->blockIds, "block id data");
+            readSection(cpack->jsonNodes, "json data");
+            readSection(cpack->repeatNodeData, "repeat data");
+            readSection(cpack->commands, "command data");
             if (it < end) {
-                readSection(cpackData.grammar, "grammar data");
+                readSection(grammar, "grammar data");
             }
             if (it < end) {
                 readSection(cpack->suggestionMedia, "suggestion media");
             }
             if (it != end) throw std::runtime_error("unexpected trailing bytes in binary CPack");
-            cpack->manifest = std::move(cpackData.manifest);
-            cpack->normalIds = std::move(cpackData.normalIds);
-            cpack->namespaceIds = std::move(cpackData.namespaceIds);
-            cpack->itemIds = std::move(cpackData.itemIds);
-            cpack->blockIds = std::move(cpackData.blockIds);
-            cpack->jsonNodes = std::move(cpackData.jsonNodes);
-            cpack->repeatNodeData = std::move(cpackData.repeatNodeData);
-            cpack->commands = std::move(cpackData.commands);
             cpack->initializeIds();
-            cpack->grammarGraphs.reserve(cpackData.grammar.size());
-            cpack->grammarNodes.reserve(cpackData.grammar.size());
-            for (auto &entry: cpackData.grammar) {
+            cpack->grammarGraphs.reserve(grammar.size());
+            cpack->grammarNodes.reserve(grammar.size());
+            for (auto &entry: grammar) {
                 cpack->applyGrammar(std::move(entry), trail);
             }
             cpack->afterApply(trail);

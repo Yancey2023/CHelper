@@ -59,6 +59,14 @@ namespace CHelper::AutoSuggestion {
         idSuggestions.reserve(idSuggestions.size() + suggestions.idSuggestions.size());
     }
 
+    const Suggestion *Suggestions::get(size_t index) const {
+        for (const auto *group: {&spaceSuggestions, &symbolSuggestions, &literalSuggestions, &idSuggestions}) {
+            if (index < group->size()) return &(*group)[index];
+            index -= group->size();
+        }
+        return nullptr;
+    }
+
     std::vector<Suggestion> Suggestions::collect() {
         const size_t size = spaceSuggestions.size() + symbolSuggestions.size() + literalSuggestions.size() + idSuggestions.size();
         // 只有一个分组时直接交出其缓冲区，避免再分配和逐条移动 shared_ptr。

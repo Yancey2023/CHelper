@@ -48,7 +48,8 @@ namespace CHelper {
         const size_t pos;
         const std::u16string_view content;
 
-        Token(TokenType::TokenType type, const size_t &pos, std::u16string_view content CHELPER_LIFETIME_BOUND);
+        Token(TokenType::TokenType type, const size_t &pos, std::u16string_view content CHELPER_LIFETIME_BOUND) noexcept
+            : type(type), pos(pos), content(content) {}
 
         [[nodiscard]] size_t getStartIndex() const {
             return pos;

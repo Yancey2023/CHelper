@@ -87,15 +87,12 @@ namespace {
         return align4(address) - address;
     }
 
-    // 把 buffer 扩容到能容纳 contentSize 字节内容（不含起始 padding），返回起始 padding。
-    // 先预留 contentSize + 3 字节把 data() 地址定住，再收缩到实际大小，
-    // 保证 prepare 之后 buffer 不会再扩容、data() 地址不再变化。
-    // 起始 padding 是协议的一部分，必须真实存在于 buffer 中。
+    // 按最大响应大小复用缓冲区。每种响应都带有自己的长度，查询间交替返回
+    // 大小不同的响应时，可以跳过收缩后再扩张产生的重复清零。
     static size_t prepareBuffer(size_t contentSize) {
-        buffer.resize(contentSize + 3);
-        size_t padding = startPadding();
-        buffer.resize(padding + contentSize);
-        return padding;
+        const size_t required = contentSize + 3;
+        if (buffer.size() < required) buffer.resize(required);
+        return startPadding();
     }
 
     // 在 buffer 的 offset 处写入一个 4 字节无符号整数；

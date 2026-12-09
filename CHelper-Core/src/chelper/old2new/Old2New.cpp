@@ -621,22 +621,25 @@ namespace CHelper::Old2New {
     }
 
     std::u16string old2new(const BlockFixData &blockFixData, std::u16string old) {
-        TokenReader tokenReader(Lexer::lex(std::move(old)));
+        TokenReader tokenReader(Lexer::lex(old));
         std::vector<DataFix> dataFixList;
         expectCommand(blockFixData, tokenReader, dataFixList);
+        if (dataFixList.empty()) return old;
         std::ranges::sort(dataFixList, [](const DataFix &dataFix1, const DataFix &dataFix2) {
             return dataFix1.start < dataFix2.start;
         });
         std::u16string result;
+        result.reserve(old.size());
+        const std::u16string_view original = tokenReader.lexerResult->content;
         size_t index = 0;
         for (const auto &item: dataFixList) {
             if (item.start > index) {
-                result.append(tokenReader.lexerResult->content.substr(index, item.start - index));
+                result.append(original.substr(index, item.start - index));
             }
             result.append(item.content);
             index = item.end;
         }
-        result.append(tokenReader.lexerResult->content.substr(index));
+        result.append(original.substr(index));
         return result;
     }
 

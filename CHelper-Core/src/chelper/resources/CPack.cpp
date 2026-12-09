@@ -153,8 +153,12 @@ namespace CHelper {
 
     void CPack::afterApply(LoadTrail &trail) {
         for (const auto &item: jsonNodes) {
-            LoadTrail::Scope jsonScope(trail, fmt::format(R"(json "{}")", item.id.value_or("?")));
-            Node::initNode(item, *this);
+            try {
+                Node::initNode(item, *this);
+            } catch (...) {
+                trail.push(R"(json "{}")", item.id.value_or("?"));
+                throw;
+            }
         }
         size_t cachedNodeCount = 0;
         for (const auto &item: repeatNodeData) {
@@ -213,9 +217,12 @@ namespace CHelper {
             }
         }
         for (const auto &item: *commands) {
-            LoadTrail::Scope commandScope(trail, fmt::format(
-                                                         R"(command "{}")", utf8::utf16to8(fmt::format(u"{}", fmt::join(item.name, u",")))));
-            Node::initNode(item, *this);
+            try {
+                Node::initNode(item, *this);
+            } catch (...) {
+                trail.push(R"(command "{}")", utf8::utf16to8(fmt::format(u"{}", fmt::join(item.name, u","))));
+                throw;
+            }
         }
         // 解析阶段只读共享的 CPack。提前完成所有惰性缓存，避免第一次解析时
         // 把 CPack 内部节点或 ID 缓存分配到调用方的临时内存资源中。

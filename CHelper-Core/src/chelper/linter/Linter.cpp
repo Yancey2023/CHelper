@@ -17,6 +17,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <chelper/linter/Linter.h>
 #include <chelper/node/NodeType.h>
 #include <chelper/parser/ASTTraversal.h>
@@ -27,6 +28,7 @@
 #include <cstdint>
 #include <limits>
 #include <memory>
+#include <span>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -187,10 +189,27 @@ namespace CHelper::Linter {
                 return true;
             }
             auto &node = *static_cast<const Node::NodeTemplateNumber<T, isJson> *>(astNode.node.data);
-            std::string str = utf8::utf16to8(astNode.tokens.string());
+            const auto text = astNode.tokens.string();
+            std::array<char, 32> buffer;
+            std::string utf8;
+            const char *str;
+            size_t asciiLength = 0;
+            if (text.size() < buffer.size()) {
+                for (const auto ch: text) {
+                    if (ch > 0x7f) break;
+                    buffer[asciiLength++] = static_cast<char>(ch);
+                }
+            }
+            if (asciiLength == text.size()) {
+                buffer[asciiLength] = '\0';
+                str = buffer.data();
+            } else {
+                utf8 = utf8::utf16to8(text);
+                str = utf8.c_str();
+            }
             char *end;
             auto value = Node::NodeTemplateNumber<T, isJson>::str2number(str, end);
-            if (end == str.c_str() || *end != '\0' ||
+            if (end == str || *end != '\0' ||
                 (std::numeric_limits<T>::has_infinity &&
                  (value == std::numeric_limits<T>::infinity() ||
                   value == -std::numeric_limits<T>::infinity())) ||
@@ -248,20 +267,25 @@ namespace CHelper::Linter {
             })) {
             return std::move(input);
         }
-        // 错误等级是固定的7个桶；按桶扫描保持同等级错误的原有顺序，时间复杂度为O(7n)=O(n)。
-        std::vector<std::shared_ptr<const ErrorReason>> output;
-        output.reserve(input.size());
-        uint8_t level = ErrorReasonLevel::maxLevel;
-        while (true) {
-            for (auto &item: input) {
-                if (item->level == level) [[unlikely]] {
-                    output.push_back(item);
-                }
-            }
-            if (level == 0) [[unlikely]] {
-                break;
-            }
-            --level;
+        // 从高到低分配每个等级的区间，再按原顺序移入同一等级的错误。
+        std::array<size_t, ErrorReasonLevel::ID_ERROR + 1> standardOffsets{};
+        std::vector<size_t> extraOffsets;
+        const size_t levelCount = static_cast<size_t>(ErrorReasonLevel::maxLevel) + 1;
+        std::span<size_t> offsets = standardOffsets;
+        if (levelCount > offsets.size()) [[unlikely]] {
+            extraOffsets.resize(levelCount);
+            offsets = extraOffsets;
+        }
+        for (const auto &item: input) {
+            if (item->level <= ErrorReasonLevel::maxLevel) ++offsets[item->level];
+        }
+        size_t count = 0;
+        for (auto it = offsets.rbegin(); it != offsets.rend(); ++it) {
+            count += std::exchange(*it, count);
+        }
+        std::vector<std::shared_ptr<const ErrorReason>> output(count);
+        for (auto &item: input) {
+            if (item->level <= ErrorReasonLevel::maxLevel) output[offsets[item->level]++] = std::move(item);
         }
         return output;
     }

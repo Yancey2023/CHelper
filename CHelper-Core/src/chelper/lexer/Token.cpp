@@ -48,11 +48,4 @@ namespace CHelper {
 
     }// namespace TokenType
 
-    Token::Token(TokenType::TokenType type,
-                 const size_t &pos,
-                 std::u16string_view content)
-        : type(type),
-          pos(pos),
-          content(content) {}
-
 }// namespace CHelper

@@ -20,6 +20,7 @@
 
 #include <chelper/auto_suggestion/Suggestion.h>
 #include <chelper/util/HashContainer.h>
+#include <chelper/util/LifetimeBound.h>
 #include <concepts>
 #include <cstddef>
 #include <functional>
@@ -88,6 +89,7 @@ namespace CHelper::AutoSuggestion {
             }
         }
 
+        [[nodiscard]] const Suggestion *get(size_t index) const CHELPER_LIFETIME_BOUND;
         std::vector<Suggestion> collect();
     };
 

@@ -16,90 +16,66 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <array>
 #include <chelper/node/NodeType.h>
 #include <chelper/parameter_hint/ParameterHint.h>
 #include <chelper/parser/ASTTraversal.h>
 #include <cstddef>
 #include <optional>
+#include <stdexcept>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
 namespace CHelper::ParameterHint {
 
-    template<class NodeType, class = void>
-    struct ParameterHint {
-        static std::optional<std::u16string> getHint(const ASTNode &astNode) {
-            return std::nullopt;
-        }
-    };
+    constexpr auto hasDescription = [] {
+        std::array<bool, Node::NodeTypeId::NodeTypeIdCount> result{};
+        Node::forEachNodeType([&]<class NodeType>() {
+            result[NodeType::nodeTypeId] = std::is_base_of_v<Node::NodeSerializable, NodeType>;
+        });
+        return result;
+    }();
 
-    template<class NodeType>
-    struct ParameterHint<NodeType, std::enable_if_t<std::is_base_of_v<Node::NodeSerializable, NodeType>>> {
-        static std::optional<std::u16string> getHint(const ASTNode &astNode) {
-            const auto &description = static_cast<const NodeType *>(astNode.node.data)->description;
-            if (description.has_value()) {
-                return std::u16string(description->data(), description->size());
-            }
-            return std::nullopt;
-        }
-    };
-
-    template<>
-    struct ParameterHint<Node::NodeBlock> {
-        static std::optional<std::u16string> getHint(const ASTNode &astNode) {
-            if (astNode.id == ASTNodeId::NODE_BLOCK_BLOCK_ID) {
-                return u"方块ID";
-            } else if (astNode.id == ASTNodeId::NODE_BLOCK_BLOCK_STATE) {
-                return u"方块状态";
-            } else {
+    std::optional<std::u16string_view> getHint(const ASTNode &astNode) {
+        const auto id = astNode.node.nodeTypeId;
+        switch (id) {
+            case Node::NodeTypeId::BLOCK:
+                if (astNode.id == ASTNodeId::NODE_BLOCK_BLOCK_ID) return u"方块ID";
+                if (astNode.id == ASTNodeId::NODE_BLOCK_BLOCK_STATE) return u"方块状态";
                 return std::nullopt;
-            }
-        }
-    };
-
-    template<>
-    struct ParameterHint<Node::NodeCommand> {
-        static std::optional<std::u16string> getHint(const ASTNode &astNode) {
-            if (astNode.id == ASTNodeId::NODE_COMMAND_COMMAND_NAME) {
-                return u"命令的名字";
-            } else {
+            case Node::NodeTypeId::COMMAND:
+                if (astNode.id == ASTNodeId::NODE_COMMAND_COMMAND_NAME) return u"命令的名字";
                 return std::nullopt;
-            }
-        }
-    };
-
-    template<>
-    struct ParameterHint<Node::NodeItem> {
-        static std::optional<std::u16string> getHint(const ASTNode &astNode) {
-            return std::nullopt;
-        }
-    };
-
-    template<>
-    struct ParameterHint<Node::NodeRepeat> {
-        static std::optional<std::u16string> getHint(const ASTNode &astNode) {
-            if (astNode.tokens.isEmpty()) [[unlikely]] {
-                const auto &description = reinterpret_cast<const Node::NodeRepeat *>(astNode.node.data)->description;
-                if (description.has_value()) {
-                    return std::u16string(description->data(), description->size());
-                }
+            case Node::NodeTypeId::ITEM:
                 return std::nullopt;
-            } else {
-                return std::nullopt;
-            }
+            case Node::NodeTypeId::REPEAT:
+                if (!astNode.tokens.isEmpty()) return std::nullopt;
+                break;
+            default:
+                break;
         }
-    };
+        if (id >= hasDescription.size()) [[unlikely]] {
+#if CHelperDebug
+            throw std::runtime_error("invalid nodeTypeId");
+#else
+            std::unreachable();
+#endif
+        }
+        if (hasDescription[id]) {
+            const auto &description = static_cast<const Node::NodeSerializable *>(astNode.node.data)->description;
+            if (description) return std::u16string_view(*description);
+        }
+        return std::nullopt;
+    }
 
     std::optional<std::u16string> getParameterHint(const ASTNode &astNode, size_t index) {
         ASTTraversal traversal(astNode);
         while (const auto *current = traversal.next()) {
             if (index < current->tokens.startIndex || index > current->tokens.endIndex) continue;
             if (!current->isAllSpaceError()) {
-                auto hint = Node::dispatchNodeType(current->node.nodeTypeId, [&]<class NodeType>() {
-                    return ParameterHint<NodeType>::getHint(*current);
-                });
-                if (hint.has_value()) return hint;
+                if (const auto hint = getHint(*current)) return std::u16string(*hint);
             }
             if (current->mode == ASTNodeMode::AND) traversal.visit(current->childNodes);
             if (current->mode == ASTNodeMode::OR) traversal.visit(current->getBestNode());

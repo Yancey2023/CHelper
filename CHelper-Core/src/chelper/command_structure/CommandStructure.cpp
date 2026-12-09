@@ -29,7 +29,6 @@
 
 namespace CHelper::CommandStructure {
 
-    template<class Builder>
     class StructureWork {
         struct Entry {
             const ASTNode *astNode;
@@ -43,7 +42,7 @@ namespace CHelper::CommandStructure {
 
         static uint64_t typeBit(Node::NodeTypeId::NodeTypeId type) { return uint64_t{1} << type; }
 
-        Builder &structure;
+        StructureBuilder &structure;
         std::vector<Entry> pending;
         uint64_t activeTypes = 0;
         size_t orderedStart = 0;
@@ -51,7 +50,7 @@ namespace CHelper::CommandStructure {
         void emit(const Entry &entry);
 
     public:
-        explicit StructureWork(Builder &structure) : structure(structure) {}
+        explicit StructureWork(StructureBuilder &structure) : structure(structure) {}
 
         void add(const ASTNode *astNode, const Node::NodeWithType &node, bool isMustHave, bool appendUnknown = false) {
             const Entry entry{astNode, node, isMustHave, appendUnknown};
@@ -75,16 +74,14 @@ namespace CHelper::CommandStructure {
 
     template<class NodeType, class = void>
     struct CommandStructure {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const NodeType &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const NodeType &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             return false;
         }
     };
 
     template<bool isJson>
     struct CommandStructure<Node::NodeTemplateBoolean<isJson>> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeTemplateBoolean<isJson> &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeTemplateBoolean<isJson> &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -98,8 +95,7 @@ namespace CHelper::CommandStructure {
 
     template<class T, bool isJson>
     struct CommandStructure<Node::NodeTemplateNumber<T, isJson>> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeTemplateNumber<T, isJson> &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeTemplateNumber<T, isJson> &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             constexpr auto defaultStr = std::numeric_limits<T>::is_integer ? u"整数" : u"数字";
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
@@ -114,8 +110,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeBlock> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeBlock &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeBlock &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             structure.appendStringWithBracket(isMustHave, u"方块ID");
             if (node.nodeBlockType == Node::NodeBlockType::BLOCK_WITH_BLOCK_STATE) [[likely]] {
                 structure.appendStringWithBracket(false, u"方块状态");
@@ -126,8 +121,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeCommand> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeCommand &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeCommand &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (astNode == nullptr || astNode->childNodes.size() < 2 || astNode->tokens.size() < 2) {
                 structure.appendStringWithBracket(isMustHave, u"命令");
             } else {
@@ -141,8 +135,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeCommandName> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeCommandName &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeCommandName &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else {
@@ -154,8 +147,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeIntegerWithUnit> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeIntegerWithUnit &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeIntegerWithUnit &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -169,8 +161,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeItem> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeItem &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeItem &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             switch (node.nodeItemType) {
                 case Node::NodeItemType::ITEM_GIVE:
                     work.add(nullptr, node.nodeItemId, isMustHave, true);
@@ -196,8 +187,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeJson> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeJson &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeJson &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -211,8 +201,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeLF> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeLF &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeLF &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             structure.appendSymbol(u'\n');
             return true;
         }
@@ -220,8 +209,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeNamespaceId> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeNamespaceId &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeNamespaceId &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -235,8 +223,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeNormalId> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeNormalId &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeNormalId &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -250,8 +237,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodePerCommand> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodePerCommand &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodePerCommand &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             const auto &bestNode = astNode->getBestNode();
             work.add(&bestNode, bestNode.node, isMustHave, true);
             return true;
@@ -260,8 +246,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodePosition> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodePosition &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodePosition &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else {
@@ -273,8 +258,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeRange> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeRange &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeRange &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -288,8 +272,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeRelativeFloat> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeRelativeFloat &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeRelativeFloat &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -303,8 +286,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeRepeat> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeRepeat &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeRepeat &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             bool isAddMoreSymbol = false;
             bool isAddMiddle = false;
             if (astNode != nullptr) {
@@ -353,8 +335,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeString> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeString &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeString &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else if (node.description.has_value()) {
@@ -368,8 +349,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeTargetSelector> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeTargetSelector &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeTargetSelector &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (node.brief.has_value()) {
                 structure.appendStringWithBracket(isMustHave, node.brief.value());
             } else {
@@ -381,8 +361,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeText> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeText &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeText &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             structure.appendSpace().appendString(node.data->name);
             return true;
         }
@@ -390,8 +369,7 @@ namespace CHelper::CommandStructure {
 
     template<>
     struct CommandStructure<Node::NodeWrapped> {
-        template<class Builder>
-        static bool collectStructure(const ASTNode *astNode, const Node::NodeWrapped &node, Builder &structure, bool isMustHave, StructureWork<Builder> &work, bool appendUnknown) {
+        static bool collectStructure(const ASTNode *astNode, const Node::NodeWrapped &node, StructureBuilder &structure, bool isMustHave, StructureWork &work, bool appendUnknown) {
             if (astNode == nullptr || (astNode->mode == ASTNodeMode::NONE && astNode->isAllSpaceError())) {
                 work.add(nullptr, node.innerNode, isMustHave, true);
                 if (isMustHave) {
@@ -424,8 +402,7 @@ namespace CHelper::CommandStructure {
         }
     };
 
-    template<class Builder>
-    void StructureWork<Builder>::emit(const Entry &entry) {
+    void StructureWork::emit(const Entry &entry) {
         if (entry.ellipsis) {
             structure.appendSpace().appendString(u"...");
             return;
@@ -443,8 +420,7 @@ namespace CHelper::CommandStructure {
         orderedStart = previous;
     }
 
-    template<class Builder>
-    void StructureWork<Builder>::run(const ASTNode &astNode) {
+    void StructureWork::run(const ASTNode &astNode) {
         add(&astNode, astNode.node, true);
         std::ranges::reverse(pending);
         while (!pending.empty()) {
@@ -458,14 +434,12 @@ namespace CHelper::CommandStructure {
     }
 
     std::u16string getStructure(const ASTNode &astNode) {
-        // 先按同一套输出规则精确计长，包含尚未输入的参数、空格和括号；
-        // 计长阶段不构造字符串，写入阶段直接使用一次分配的缓冲区。
-        StructureLengthBuilder lengthBuilder;
-        StructureWork(lengthBuilder).run(astNode);
-        std::u16string result(lengthBuilder.size(), u'\0');
-        StructureBuilder structureBuilder(result.data());
-        StructureWork(structureBuilder).run(astNode);
-        while (!result.empty() && result[result.size() - 1] == '\n') [[unlikely]] {
+        std::u16string result;
+        const size_t length = astNode.tokens.endIndex - astNode.tokens.startIndex;
+        result.reserve(std::min<size_t>(length, 1024));
+        StructureBuilder structure(result);
+        StructureWork(structure).run(astNode);
+        while (!result.empty() && result.back() == u'\n') [[unlikely]] {
             result.pop_back();
         }
         return result;

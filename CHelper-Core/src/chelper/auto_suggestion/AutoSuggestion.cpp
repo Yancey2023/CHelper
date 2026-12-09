@@ -211,7 +211,28 @@ namespace CHelper::AutoSuggestion {
     struct AutoSuggestion<Node::NodeNamespaceId> {
         static bool collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
             const auto &node = *reinterpret_cast<const Node::NodeNamespaceId *>(astNode.node.data);
-            KMPMatcher kmpMatcher(astNode.tokens.string().substr(0, index - astNode.tokens.startIndex));
+            const auto prefix = astNode.tokens.string().substr(0, index - astNode.tokens.startIndex);
+            const size_t start = astNode.tokens.startIndex;
+            const size_t end = astNode.tokens.endIndex;
+            const bool addSpace = node.getIsMustAfterSpace();
+            constexpr std::u16string_view defaultNamespace = u"minecraft";
+            if (prefix.empty()) {
+                const auto literalCount = node.literalContents ? node.literalContents->size() : 0;
+                suggestions.reserveIdSuggestion(literalCount + 2 * node.customContents->size());
+                if (node.literalContents) {
+                    for (const auto &item: *node.literalContents) suggestions.addIdSuggestion({start, end, addSpace, item});
+                }
+                for (const auto &item: *node.customContents) {
+                    if (!item->idNamespace || *item->idNamespace == defaultNamespace) {
+                        suggestions.addIdSuggestion({start, end, addSpace, item});
+                    }
+                }
+                for (const auto &item: *node.customContents) {
+                    suggestions.addIdSuggestion({start, end, addSpace, item->getIdWithNamespace()});
+                }
+                return true;
+            }
+            KMPMatcher kmpMatcher(prefix);
             std::vector<std::shared_ptr<NormalId>> nameStartOf, nameContain;
             std::vector<std::shared_ptr<NormalId>> namespaceStartOf, namespaceContain;
             std::vector<std::shared_ptr<NamespaceId>> descriptionContain;
@@ -238,7 +259,6 @@ namespace CHelper::AutoSuggestion {
                     //省略minecraft命名空间
                     //注意std::size(u"minecraft")包含结尾的'\0'，长度必须从字符串视图获取；
                     //先比较size再比较内容，Debug下比直接比较更快
-                    constexpr std::u16string_view defaultNamespace = u"minecraft";
                     constexpr std::u16string_view defaultNamespacePrefix = u"minecraft:";
                     if (!item->idNamespace.has_value() ||
                         (item->idNamespace.value().size() == defaultNamespace.size() && item->idNamespace.value() == defaultNamespace)) [[likely]] {
@@ -262,8 +282,6 @@ namespace CHelper::AutoSuggestion {
                     descriptionContain.push_back(item);
                 }
             }
-            size_t start = astNode.tokens.startIndex;
-            size_t end = astNode.tokens.endIndex;
             suggestions.reserveIdSuggestion(nameStartOf.size() + nameContain.size() +
                                             namespaceStartOf.size() + namespaceContain.size() +
                                             2 * descriptionContain.size());
@@ -294,7 +312,17 @@ namespace CHelper::AutoSuggestion {
         static bool collectSuggestions(const ASTNode &astNode, size_t index, Suggestions &suggestions) {
             addSymbolSuggestion(astNode, index, suggestions);
             const auto &node = *reinterpret_cast<const Node::NodeNormalId *>(astNode.node.data);
-            KMPMatcher kmpMatcher(astNode.tokens.string().substr(0, index - astNode.tokens.startIndex));
+            const auto prefix = astNode.tokens.string().substr(0, index - astNode.tokens.startIndex);
+            const size_t start = astNode.tokens.startIndex;
+            const size_t end = astNode.tokens.endIndex;
+            if (prefix.empty()) {
+                suggestions.reserveIdSuggestion(node.customContents->size());
+                for (const auto &item: *node.customContents) {
+                    suggestions.addIdSuggestion({start, end, node.getIsMustAfterSpace(), item});
+                }
+                return true;
+            }
+            KMPMatcher kmpMatcher(prefix);
             std::vector<std::shared_ptr<NormalId>> nameStartOf, nameContain, descriptionContain;
             for (const auto &item: *node.customContents) {
                 //通过名字进行搜索
@@ -312,8 +340,6 @@ namespace CHelper::AutoSuggestion {
                     descriptionContain.push_back(item);
                 }
             }
-            size_t start = astNode.tokens.startIndex;
-            size_t end = astNode.tokens.endIndex;
             suggestions.reserveIdSuggestion(nameStartOf.size() + nameContain.size() + descriptionContain.size());
             for (const auto &item: nameStartOf) {
                 suggestions.addIdSuggestion({start, end, node.getIsMustAfterSpace(), item});

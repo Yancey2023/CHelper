@@ -23,6 +23,7 @@
 #include <chelper/syntax_highlight/SyntaxHighlight.h>
 #include <chelper/util/JsonUtil.h>
 #include <cstddef>
+#include <cstring>
 #include <limits>
 #include <span>
 #include <string_view>
@@ -193,6 +194,11 @@ namespace CHelper::SyntaxHighlight {
     };
 
     void colorBrackets(const TokensView &tokens, SyntaxResultView &syntaxResult) {
+        const auto text = tokens.string();
+        const size_t bytes = text.size() * sizeof(char16_t);
+        // 只有左括号可以开始配色。按字节预查允许误命中，但不会漏掉 ASCII 左括号。
+        if (std::memchr(text.data(), '{', bytes) == nullptr &&
+            std::memchr(text.data(), '[', bytes) == nullptr) return;
         std::array<char16_t, 32> brackets;
         std::vector<char16_t> overflow;
         size_t depth = 0;
