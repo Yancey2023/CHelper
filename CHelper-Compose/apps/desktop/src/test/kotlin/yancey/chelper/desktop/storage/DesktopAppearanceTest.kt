@@ -5,12 +5,13 @@ import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
 
 class DesktopAppearanceTest {
     @Test
-    fun restoreSupersedesAnOlderImageThatIsStillDecoding() = runBlocking {
+    fun restoreSupersedesAnOlderImageThatIsStillDecoding() = runTest {
         val root = Files.createTempDirectory("CHelper-background-order-").toFile()
         val started = CompletableDeferred<Unit>()
         val release = CompletableDeferred<Unit>()
@@ -23,13 +24,11 @@ class DesktopAppearanceTest {
         try {
             val source = File(root, "selected.bin").apply { writeText("image") }
             val first = async { appearance.replace(source) }
-            withTimeout(2000) { started.await() }
+            started.await()
             val restore = async(start = CoroutineStart.UNDISPATCHED) { appearance.restore() }
             release.complete(Unit)
-            withTimeout(2000) {
-                first.await()
-                restore.await()
-            }
+            first.await()
+            restore.await()
             assertNull(appearance.background.first())
             assertFalse(File(root, "background.image").exists())
         } finally {
@@ -40,7 +39,7 @@ class DesktopAppearanceTest {
     }
 
     @Test
-    fun closingWaitsForASelectedBackgroundEvenAfterItsScreenScopeWasCancelled() = runBlocking {
+    fun closingWaitsForASelectedBackgroundEvenAfterItsScreenScopeWasCancelled() = runTest {
         val root = Files.createTempDirectory("CHelper-background-close-").toFile()
         val started = CompletableDeferred<Unit>()
         val release = CompletableDeferred<Unit>()
@@ -53,12 +52,12 @@ class DesktopAppearanceTest {
         try {
             val source = File(root, "selected.bin").apply { writeText("image") }
             val editor = launch { appearance.replace(source) }
-            withTimeout(2000) { started.await() }
+            started.await()
             editor.cancelAndJoin()
             val flushing = async(start = CoroutineStart.UNDISPATCHED) { appearance.awaitSaved() }
             assertFalse(flushing.isCompleted)
             release.complete(Unit)
-            withTimeout(2000) { flushing.await() }
+            flushing.await()
             assertEquals("image", File(root, "background.image").readText())
             assertNotNull(appearance.background.first())
         } finally {

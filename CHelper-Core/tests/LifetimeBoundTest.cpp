@@ -30,7 +30,10 @@ namespace CHelper::LifetimeBoundTest {
     ASTNode makeAst();
     TokenReader makeTokenReader();
     TokensView makeTokensView();
+#ifndef __apple_build_version__
+    // AppleClang 17 misses lifetime diagnostics through these implicit view conversions.
     const Node::NodeInteger &borrowInteger(const Node::NodeInteger &node CHELPER_LIFETIME_BOUND);
+#endif
 
     void borrowsFromTemporaryOwners() {
         // expected-warning@+1 {{temporary}}
@@ -59,13 +62,17 @@ namespace CHelper::LifetimeBoundTest {
         [[maybe_unused]] const auto highlights = SyntaxHighlight::getSyntaxResult(makeAst());
         // expected-warning@+1 {{temporary}}
         [[maybe_unused]] const auto view = SyntaxHighlight::SyntaxResult(u"say hi").view();
+#ifndef __apple_build_version__
         // expected-warning@+1 {{full-expression}}
         [[maybe_unused]] const auto grammarAst = Parser::parse(u"42", borrowInteger(Node::NodeInteger{}));
+#endif
+        std::u16string structure;
         // expected-warning@+1 {{full-expression}}
-        [[maybe_unused]] const auto *builder = &CommandStructure::StructureLengthBuilder{}.appendSymbol(u'[');
+        [[maybe_unused]] const auto *builder = &CommandStructure::StructureBuilder(structure).appendSymbol(u'[');
     }
 
     void borrowsFromTemporaryText() {
+#ifndef __apple_build_version__
         // expected-warning@+1 {{full-expression}}
         [[maybe_unused]] const Token token(TokenType::STRING, 0, std::u16string(u"hi"));
         // expected-warning@+1 {{full-expression}}
@@ -74,6 +81,7 @@ namespace CHelper::LifetimeBoundTest {
         [[maybe_unused]] const SyntaxHighlight::SyntaxResult syntax(std::u16string(u"say hi"));
         // expected-warning@+1 {{full-expression}}
         [[maybe_unused]] const JsonUtil::DecodedStringView decoded(std::u16string(u"\"hi\""));
+#endif
         // expected-warning@+1 {{full-expression}}
         [[maybe_unused]] const auto escaped = JsonUtil::DecodedStringView(u"\"h\\u0069\"").string();
     }
